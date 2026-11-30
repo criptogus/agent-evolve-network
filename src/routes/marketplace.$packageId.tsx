@@ -28,6 +28,7 @@ import { PackageGallery } from "@/components/marketplace/PackageGallery";
 import { PackagedExecutionInstructions } from "@/components/marketplace/PackagedExecutionInstructions";
 import { packagedExecution } from "@/lib/marketplace/package-execution";
 import { StatLine } from "@/components/marketplace/StatLine";
+import { buildProductJsonLd } from "@/lib/seo/product-jsonld";
 import {
   AGENT_PLUGINS_SITE,
   AGENT_PLUGINS_SPEC_VERSION,
@@ -60,14 +61,17 @@ export const Route = createFileRoute("/marketplace/$packageId")({
       scripts: [
         {
           type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Product",
-            name: loaderData.pkg.name,
-            description: loaderData.pkg.description,
-            url,
-            brand: { "@type": "Brand", name: loaderData.pkg.author ?? "Super Agent Skill" },
-          }),
+          children: JSON.stringify(
+            buildProductJsonLd({
+              name: loaderData.pkg.name,
+              description: loaderData.pkg.description,
+              url,
+              author: loaderData.pkg.author,
+              priceCredits: loaderData.pkg.priceCredits,
+              rating: loaderData.pkg.rating,
+              reviewCount: loaderData.pkg.reviews,
+            }),
+          ),
         },
       ],
     };

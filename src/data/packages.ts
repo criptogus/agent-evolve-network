@@ -39,4 +39,5 @@ export interface Package {
   vertical?: string;
   reviewStatus?: string;
   systemPrompt?: string;
+  priceCredits?: number;
 }

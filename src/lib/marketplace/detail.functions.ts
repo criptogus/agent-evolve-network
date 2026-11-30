@@ -143,6 +143,7 @@ export const getPackageDetail = createServerFn({ method: "GET" })
         vertical: pkg.vertical ?? undefined,
         reviewStatus: (pkg.review_status as string) ?? undefined,
         systemPrompt,
+        priceCredits: pkg.price_credits ?? 0,
       };
       return { pkg: out };
     });
