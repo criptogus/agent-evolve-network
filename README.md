@@ -9,7 +9,7 @@
 > **Hundreds of packages, with tooling for adversarial evaluation, Ed25519 signing and evidence-based Trust Scores. Check each version’s report: publication does not mean verification.**
 > (Live count on [superagentskill.com/marketplace](https://superagentskill.com/marketplace).)
 
-**Skills, playbooks, souls (drop-in expert personas) and guardrails — one MCP endpoint or `npx super-agent install` away from any AI agent.**
+**Skills, playbooks, souls (drop-in expert personas) and guardrails — one MCP endpoint or one `super-agent install` away from any AI agent.**
 
 Think of it as a **library of verifiable expertise** for AI: pick a skill, beam it in, and your agent suddenly knows OWASP, MEDDPICC, ECG triage, SOC 2 evidence collection, or whatever your domain demands. Built for teams that have to **stand behind** what their AI does — security, fintech, healthcare, SOC 2 and DevOps. Works with Claude, Cursor, ChatGPT, Continue, Cline. No fine-tuning. No vendor lock-in.
 
@@ -86,11 +86,22 @@ git clone https://github.com/criptogus/agent-evolve-network.git
 
 Drop the YAML into your agent's system prompt. Done.
 
-### Option C — Need a skill that doesn't exist yet?
+### Option C — Install skills with the `super-agent` CLI
+
+The CLI is one file and needs only Node.js 18 or newer. It is not on npm yet, so download it from this repository:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/criptogus/agent-evolve-network/main/cli/super-agent.js -o super-agent.mjs
+node super-agent.mjs install code-reviewer
+```
+
+It writes the skill for Claude, Cursor, Continue and Cline. Run `node super-agent.mjs --help` for every command, including `connect` for a one-step MCP login. See [cli/README.md](cli/README.md).
+
+### Option D — Need a skill that doesn't exist yet?
 
 Go to **[superagentskill.com](https://superagentskill.com)**, describe what your agent should do (e.g. *"triage cardiology patients using the GRACE score"*) and the **Forge** will research, draft, adversarially test and publish a production-grade package — usually in under 5 minutes.
 
-### Option D — Run the whole platform locally
+### Option E — Run the whole platform locally
 
 ```bash
 bun install && bun run dev
@@ -109,7 +120,7 @@ bun install && bun run dev
 - 🧾 **Signed per-package trust attestations.** `npm run trust:attest` binds a package's exact content hash + version to its adversarial result and signs it with the release key. Your security team runs `npm run trust:verify -- --attestation pkg.trust.json --pkg pkg.yaml --pubkey pub.pem` and confirms offline that *this exact file* passed *N* adversarial cases — no need to trust the hosted Trust Score endpoint.
 - 📊 **Public, verifiable Trust Score.** A transparent weighted formula over adversarial robustness, real-world success rate, signed releases and package age. Embed the badge in your README; reviewers see the same number you do.
 - 🏛 **Verticalized Souls.** Fintech compliance officer (FINRA / Reg E / PCI-DSS), HIPAA-aware clinical liaison, SOC 2 auditor (TSC-mapped), Kubernetes SRE (blast-radius-first). Souls that cite the rule before the recommendation.
-- 🔌 **One MCP endpoint, every IDE.** Claude, Cursor, ChatGPT, Continue, Cline — same URL, same `npx super-agent install <slug>` command. No SDK, no glue code.
+- 🔌 **One MCP endpoint, every IDE.** Claude, Cursor, ChatGPT, Continue, Cline — same URL, same `super-agent install <slug>` command. No SDK, no glue code.
 - 🛠 **SkillForge evolution loop.** Re-scores published skills against the live adversarial suite + telemetry; proposes patches automatically when robustness drops.
 
 > *Other registries hand you prompts. We hand you proof.*
@@ -132,7 +143,7 @@ Every package also has a public Trust page at `superagentskill.com/marketplace/t
 | 🚢 **Eng leadership shipping AI features** | Trust Score on the deploy checklist instead of a Notion doc. Real-world success rate per skill. |
 | 🔒 **Security / compliance officer** | Offline-verifiable signatures. Adversarial pass rate broken down by attack class. Upload-time injection-guard audit log. |
 | 🏥 **Fintech / healthcare / SOC 2 team** | Souls that cite FINRA 2210, Reg E §1005.7, HIPAA Safe Harbor, TSC CC6.x. PII/PHI guardrails redact PAN/CVV/MRNs before output. |
-| 💻 **Solo builder using Claude, Cursor or Continue** | `npx super-agent install <slug>` drops the right file into every IDE you use. No login for public skills. |
+| 💻 **Solo builder using Claude, Cursor or Continue** | `super-agent install <slug>` ([get the CLI](#option-c--install-skills-with-the-super-agent-cli)) drops the right file into every IDE you use. No login for public skills. |
 | ✍️ **Skill author** | Premium revenue share, 12-month referral window, perpetual lineage cut on every fork, open bounties from companies. |
 
 ---

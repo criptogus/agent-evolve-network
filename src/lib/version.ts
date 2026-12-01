@@ -12,10 +12,10 @@
  * We are still pre-1.0: rapid evolution, no stability guarantees.
  */
 
-export const PLATFORM_VERSION = "0.9.13" as const;
+export const PLATFORM_VERSION = "0.9.15" as const;
 export const PLATFORM_CODENAME = "Genesis" as const;
 export const PLATFORM_STAGE: "alpha" | "beta" | "ga" = "alpha";
-export const PLATFORM_BUILD_DATE = "2026-11-30" as const;
+export const PLATFORM_BUILD_DATE = "2026-12-01" as const;
 
 export type ChangelogEntry = {
   version: string;
@@ -30,6 +30,20 @@ export type ChangelogEntry = {
  * Every deployed change appends a new entry (or amends the top one before shipping).
  */
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: "0.9.15",
+    date: "2026-12-01",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: ["resolve npm audit advisories (1 critical, 10 moderate) (#94)"],
+  },
+  {
+    version: "0.9.14",
+    date: "2026-12-01",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: ["install the super-agent CLI from the repository, not npm (#93)"],
+  },
   {
     version: "0.9.13",
     date: "2026-11-30",
