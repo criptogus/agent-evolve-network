@@ -11,6 +11,12 @@ Component artifacts are versioned and released independently via git tags:
 - **`super-agent` CLI** — `cli-v*` tags publish cross-platform binaries.
 - **`@superagentskill/sdk`** — versioned in `packages/sdk-ts/package.json`.
 
+## [0.9.14] — 2026-12-01 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- install the super-agent CLI from the repository, not npm (#93)
+
 ## [0.9.13] — 2026-11-30 — *Genesis* (alpha) — Maintenance release
 
 ### Changed
