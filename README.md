@@ -58,6 +58,10 @@ The open network feeds the premium layer. The premium layer funds the open netwo
 
 ---
 
+## Try the evidence challenge
+
+Run the same synthetic buyer scenario with and without a skill, then grade what the agent can support from the notes. [Get the challenge, scoring rubric and three open skills](docs/skill-evidence-challenge/README.md). No login is needed for the sample.
+
 ## ⚡ 60-second quickstart
 
 ### Option A — Plug it into your agent (recommended)
