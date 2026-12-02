@@ -18,6 +18,9 @@ export function useSubscription() {
   const { user } = useAuth();
   const [sub, setSub] = useState<Sub | null>(null);
   const [loading, setLoading] = useState(true);
+  // Id of the user whose subscription row was last read; lets callers wait for a
+  // fresh answer after sign-in instead of trusting the signed-out default.
+  const [checkedUserId, setCheckedUserId] = useState<string | null>(null);
 
   const env = getStripeEnvironmentSafe();
 
@@ -38,6 +41,7 @@ export function useSubscription() {
       .limit(1)
       .maybeSingle();
     setSub(data as Sub | null);
+    setCheckedUserId(user.id);
     setLoading(false);
   };
 
@@ -66,5 +70,12 @@ export function useSubscription() {
         sub.current_period_end &&
         new Date(sub.current_period_end) > new Date()));
 
-  return { subscription: sub, loading, isActive: !!isActive, environment: env, refetch };
+  return {
+    subscription: sub,
+    loading,
+    isActive: !!isActive,
+    checkedUserId,
+    environment: env,
+    refetch,
+  };
 }
