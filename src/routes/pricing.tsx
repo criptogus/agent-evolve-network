@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
@@ -34,8 +34,18 @@ export const Route = createFileRoute("/pricing")({
     ],
     links: [{ rel: "canonical", href: "https://superagentskill.com/pricing" }],
   }),
+  validateSearch: (s: Record<string, unknown>): { checkout?: CheckoutIntent } => ({
+    checkout: isCheckoutIntent(s.checkout) ? s.checkout : undefined,
+  }),
   component: Pricing,
 });
+
+// A visitor who clicks Get Pro or Agent Pass while signed out goes through signup and
+// comes back here with this intent, so checkout opens without a second click.
+type CheckoutIntent = "pro_yearly" | "pro_monthly" | "agent_pass";
+function isCheckoutIntent(value: unknown): value is CheckoutIntent {
+  return value === "pro_yearly" || value === "pro_monthly" || value === "agent_pass";
+}
 
 const FREE = [
   "Unlimited public skills, playbooks, souls and guardrails through the MCP gateway",
@@ -74,38 +84,64 @@ type Cadence = "yearly" | "monthly";
 
 function Pricing() {
   const { user } = useAuth();
-  const { isActive } = useSubscription();
+  const { isActive, checkedUserId: subscriptionCheckedFor } = useSubscription();
   const { openCheckout, checkoutElement, isOpen, closeCheckout } = useStripeCheckout();
   const [cadence, setCadence] = useState<Cadence>("yearly");
   const [agentQty, setAgentQty] = useState(1);
 
-  const requireAuth = () => {
+  const { checkout: checkoutIntent } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const resumedIntent = useRef(false);
+
+  const requireAuth = (intent: CheckoutIntent) => {
     if (!user) {
-      window.location.assign("/signup?next=/pricing");
+      const next = `/pricing?checkout=${intent}`;
+      window.location.assign(`/signup?next=${encodeURIComponent(next)}`);
       return false;
     }
     return true;
   };
 
-  const onGetPro = () => {
-    if (!requireAuth()) return;
+  const startPro = (proCadence: Cadence) => {
     if (isActive) return window.location.assign("/account/billing");
     openCheckout({
       // New SKUs — legacy agent_pass_pro_* are grandfather-only.
-      priceId: cadence === "yearly" ? "sak_pro_yearly" : "sak_pro_monthly",
+      priceId: proCadence === "yearly" ? "sak_pro_yearly" : "sak_pro_monthly",
       returnUrl: `${window.location.origin}/welcome?session_id={CHECKOUT_SESSION_ID}&plan=Pro`,
     });
   };
 
-  const onGetAgentPass = () => {
-    if (!requireAuth()) return;
+  const startAgentPass = (quantity: number) => {
     openCheckout({
       priceId: "sak_agent_pass_monthly",
-      quantity: agentQty,
+      quantity,
       adjustableQuantity: true,
       returnUrl: `${window.location.origin}/welcome?session_id={CHECKOUT_SESSION_ID}&plan=AgentPass`,
     });
   };
+
+  const onGetPro = () => {
+    if (!requireAuth(cadence === "yearly" ? "pro_yearly" : "pro_monthly")) return;
+    startPro(cadence);
+  };
+
+  const onGetAgentPass = () => {
+    if (!requireAuth("agent_pass")) return;
+    startAgentPass(agentQty);
+  };
+
+  // Resume the plan picked before signup once the subscription for this user is known.
+  useEffect(() => {
+    if (!checkoutIntent || resumedIntent.current) return;
+    if (!user || subscriptionCheckedFor !== user.id) return;
+    resumedIntent.current = true;
+    void navigate({ search: {}, replace: true });
+    if (checkoutIntent === "agent_pass") return startAgentPass(1);
+    const intentCadence: Cadence = checkoutIntent === "pro_monthly" ? "monthly" : "yearly";
+    setCadence(intentCadence);
+    startPro(intentCadence);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [checkoutIntent, user?.id, subscriptionCheckedFor]);
 
   const agentTotal = AGENT_PASS_PRICING.monthlyPerAgent * agentQty;
 
