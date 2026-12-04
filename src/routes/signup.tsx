@@ -168,7 +168,7 @@ function SignupPage() {
         <div className="w-full rounded-2xl border border-border bg-background p-7 shadow-elevated">
           <h1 className="text-2xl font-semibold tracking-tight">Create your account</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Start with the free Hacker plan. Upgrade anytime.
+            Start on the Free plan. Upgrade anytime.
           </p>
 
           <button
