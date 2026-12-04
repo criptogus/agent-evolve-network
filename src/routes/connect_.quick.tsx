@@ -8,7 +8,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { createMcpToken } from "@/lib/account/tokens.functions";
 import { recordFunnelEvent } from "@/lib/telemetry/funnel.functions";
 
-export const Route = createFileRoute("/connect/quick")({
+export const Route = createFileRoute("/connect_/quick")({
   head: () => ({
     meta: [
       { title: "Quick connect — token + config in 10 seconds" },

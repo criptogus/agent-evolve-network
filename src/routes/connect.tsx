@@ -1,4 +1,4 @@
-import { createFileRoute, Link, Outlet, useChildMatches } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { recordFunnelEvent } from "@/lib/telemetry/funnel.functions";
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/connect")({
     ],
   }),
 
-  component: ConnectRoute,
+  component: ConnectPage,
 });
 
 const ENDPOINT = "https://superagentskill.com/api/public/mcp";
@@ -536,14 +536,6 @@ function PromptGrid({ prompts }: { prompts: Prompt[] }) {
 }
 
 /* ---------------- page ---------------- */
-
-// /connect is also the parent of /connect/quick and /connect/$client, so it
-// must hand those paths to the child page instead of drawing itself again.
-function ConnectRoute() {
-  const childMatches = useChildMatches();
-  if (childMatches.length > 0) return <Outlet />;
-  return <ConnectPage />;
-}
 
 function ConnectPage() {
   const [activeClient, setActiveClient] = useState<string>(CLIENTS[0].id);
