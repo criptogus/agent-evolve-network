@@ -12,7 +12,7 @@
  * We are still pre-1.0: rapid evolution, no stability guarantees.
  */
 
-export const PLATFORM_VERSION = "0.9.17" as const;
+export const PLATFORM_VERSION = "0.9.18" as const;
 export const PLATFORM_CODENAME = "Genesis" as const;
 export const PLATFORM_STAGE: "alpha" | "beta" | "ga" = "alpha";
 export const PLATFORM_BUILD_DATE = "2026-12-04" as const;
@@ -30,6 +30,17 @@ export type ChangelogEntry = {
  * Every deployed change appends a new entry (or amends the top one before shipping).
  */
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: "0.9.18",
+    date: "2026-12-04",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: [
+      "keep main's formatting of the Supabase types with the live is_verified column",
+      "print the tail of each failed check in the job log",
+      "format the Lovable preview auth storage file for the lint gate",
+    ],
+  },
   {
     version: "0.9.17",
     date: "2026-12-04",

@@ -11,6 +11,14 @@ Component artifacts are versioned and released independently via git tags:
 - **`super-agent` CLI** — `cli-v*` tags publish cross-platform binaries.
 - **`@superagentskill/sdk`** — versioned in `packages/sdk-ts/package.json`.
 
+## [0.9.18] — 2026-12-04 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- keep main's formatting of the Supabase types with the live is_verified column
+- print the tail of each failed check in the job log
+- format the Lovable preview auth storage file for the lint gate
+
 ## [0.9.17] — 2026-12-04 — *Genesis* (alpha) — Maintenance release
 
 ### Changed
