@@ -105,8 +105,8 @@ import { Route as CollectionsIndexRouteImport } from './routes/collections.index
 import { Route as CollectionsSlugRouteImport } from './routes/collections.$slug'
 import { Route as CompareIndexRouteImport } from './routes/compare.index'
 import { Route as ComparePairRouteImport } from './routes/compare.$pair'
-import { Route as ConnectClientRouteImport } from './routes/connect.$client'
-import { Route as ConnectQuickRouteImport } from './routes/connect.quick'
+import { Route as ConnectClientRouteImport } from './routes/connect_.$client'
+import { Route as ConnectQuickRouteImport } from './routes/connect_.quick'
 import { Route as DocsMcpRouteImport } from './routes/docs.mcp'
 import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
 import { Route as LegalDisclaimersRouteImport } from './routes/legal.disclaimers'
@@ -677,14 +677,14 @@ const ComparePairRoute = ComparePairRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConnectClientRoute = ConnectClientRouteImport.update({
-  id: '/$client',
-  path: '/$client',
-  getParentRoute: () => ConnectRoute,
+  id: '/connect_/$client',
+  path: '/connect/$client',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ConnectQuickRoute = ConnectQuickRouteImport.update({
-  id: '/quick',
-  path: '/quick',
-  getParentRoute: () => ConnectRoute,
+  id: '/connect_/quick',
+  path: '/connect/quick',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const DocsMcpRoute = DocsMcpRouteImport.update({
   id: '/mcp',
@@ -1146,7 +1146,7 @@ export interface FileRoutesByFullPath {
   '/bounties': typeof BountiesRouteWithChildren
   '/certify': typeof CertifyRoute
   '/community': typeof CommunityRoute
-  '/connect': typeof ConnectRouteWithChildren
+  '/connect': typeof ConnectRoute
   '/contributor-faq': typeof ContributorFaqRoute
   '/curriculum': typeof CurriculumRoute
   '/diagnose': typeof DiagnoseRoute
@@ -1330,7 +1330,7 @@ export interface FileRoutesByTo {
   '/bounties': typeof BountiesRouteWithChildren
   '/certify': typeof CertifyRoute
   '/community': typeof CommunityRoute
-  '/connect': typeof ConnectRouteWithChildren
+  '/connect': typeof ConnectRoute
   '/contributor-faq': typeof ContributorFaqRoute
   '/curriculum': typeof CurriculumRoute
   '/diagnose': typeof DiagnoseRoute
@@ -1516,7 +1516,7 @@ export interface FileRoutesById {
   '/bounties': typeof BountiesRouteWithChildren
   '/certify': typeof CertifyRoute
   '/community': typeof CommunityRoute
-  '/connect': typeof ConnectRouteWithChildren
+  '/connect': typeof ConnectRoute
   '/contributor-faq': typeof ContributorFaqRoute
   '/curriculum': typeof CurriculumRoute
   '/diagnose': typeof DiagnoseRoute
@@ -1601,8 +1601,8 @@ export interface FileRoutesById {
   '/bounties/new': typeof BountiesNewRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/compare/$pair': typeof ComparePairRoute
-  '/connect/$client': typeof ConnectClientRoute
-  '/connect/quick': typeof ConnectQuickRoute
+  '/connect_/$client': typeof ConnectClientRoute
+  '/connect_/quick': typeof ConnectQuickRoute
   '/docs/mcp': typeof DocsMcpRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/legal/disclaimers': typeof LegalDisclaimersRoute
@@ -2157,8 +2157,8 @@ export interface FileRouteTypes {
     | '/bounties/new'
     | '/collections/$slug'
     | '/compare/$pair'
-    | '/connect/$client'
-    | '/connect/quick'
+    | '/connect_/$client'
+    | '/connect_/quick'
     | '/docs/mcp'
     | '/email/unsubscribe'
     | '/legal/disclaimers'
@@ -2258,7 +2258,7 @@ export interface RootRouteChildren {
   BountiesRoute: typeof BountiesRouteWithChildren
   CertifyRoute: typeof CertifyRoute
   CommunityRoute: typeof CommunityRoute
-  ConnectRoute: typeof ConnectRouteWithChildren
+  ConnectRoute: typeof ConnectRoute
   ContributorFaqRoute: typeof ContributorFaqRoute
   CurriculumRoute: typeof CurriculumRoute
   DiagnoseRoute: typeof DiagnoseRoute
@@ -2322,6 +2322,8 @@ export interface RootRouteChildren {
   ApiTelemetryRoute: typeof ApiTelemetryRoute
   CollectionsSlugRoute: typeof CollectionsSlugRoute
   ComparePairRoute: typeof ComparePairRoute
+  ConnectClientRoute: typeof ConnectClientRoute
+  ConnectQuickRoute: typeof ConnectQuickRoute
   EmailUnsubscribeRoute: typeof EmailUnsubscribeRoute
   LegalDisclaimersRoute: typeof LegalDisclaimersRoute
   MarketplacePackageIdRoute: typeof MarketplacePackageIdRoute
@@ -3070,19 +3072,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComparePairRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/connect/$client': {
-      id: '/connect/$client'
-      path: '/$client'
+    '/connect_/$client': {
+      id: '/connect_/$client'
+      path: '/connect/$client'
       fullPath: '/connect/$client'
       preLoaderRoute: typeof ConnectClientRouteImport
-      parentRoute: typeof ConnectRoute
+      parentRoute: typeof rootRouteImport
     }
-    '/connect/quick': {
-      id: '/connect/quick'
-      path: '/quick'
+    '/connect_/quick': {
+      id: '/connect_/quick'
+      path: '/connect/quick'
       fullPath: '/connect/quick'
       preLoaderRoute: typeof ConnectQuickRouteImport
-      parentRoute: typeof ConnectRoute
+      parentRoute: typeof rootRouteImport
     }
     '/docs/mcp': {
       id: '/docs/mcp'
@@ -3760,19 +3762,6 @@ const BountiesRouteWithChildren = BountiesRoute._addFileChildren(
   BountiesRouteChildren,
 )
 
-interface ConnectRouteChildren {
-  ConnectClientRoute: typeof ConnectClientRoute
-  ConnectQuickRoute: typeof ConnectQuickRoute
-}
-
-const ConnectRouteChildren: ConnectRouteChildren = {
-  ConnectClientRoute: ConnectClientRoute,
-  ConnectQuickRoute: ConnectQuickRoute,
-}
-
-const ConnectRouteWithChildren =
-  ConnectRoute._addFileChildren(ConnectRouteChildren)
-
 interface DocsRouteChildren {
   DocsMcpRoute: typeof DocsMcpRoute
 }
@@ -3899,7 +3888,7 @@ const rootRouteChildren: RootRouteChildren = {
   BountiesRoute: BountiesRouteWithChildren,
   CertifyRoute: CertifyRoute,
   CommunityRoute: CommunityRoute,
-  ConnectRoute: ConnectRouteWithChildren,
+  ConnectRoute: ConnectRoute,
   ContributorFaqRoute: ContributorFaqRoute,
   CurriculumRoute: CurriculumRoute,
   DiagnoseRoute: DiagnoseRoute,
@@ -3965,6 +3954,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiTelemetryRoute: ApiTelemetryRoute,
   CollectionsSlugRoute: CollectionsSlugRoute,
   ComparePairRoute: ComparePairRoute,
+  ConnectClientRoute: ConnectClientRoute,
+  ConnectQuickRoute: ConnectQuickRoute,
   EmailUnsubscribeRoute: EmailUnsubscribeRoute,
   LegalDisclaimersRoute: LegalDisclaimersRoute,
   MarketplacePackageIdRoute: MarketplacePackageIdRoute,
