@@ -3845,6 +3845,7 @@ export type Database = {
           experiment_key: string | null;
           human_intervention: boolean | null;
           id: string;
+          is_verified: boolean;
           latency_ms: number | null;
           model: string | null;
           package_id: string;
@@ -3868,6 +3869,7 @@ export type Database = {
           experiment_key?: string | null;
           human_intervention?: boolean | null;
           id?: string;
+          is_verified?: boolean;
           latency_ms?: number | null;
           model?: string | null;
           package_id: string;
@@ -3891,6 +3893,7 @@ export type Database = {
           experiment_key?: string | null;
           human_intervention?: boolean | null;
           id?: string;
+          is_verified?: boolean;
           latency_ms?: number | null;
           model?: string | null;
           package_id?: string;
