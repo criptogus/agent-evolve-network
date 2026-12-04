@@ -19,6 +19,9 @@ export function useSubscription() {
   const { user } = useAuth();
   const [subs, setSubs] = useState<Sub[]>([]);
   const [loading, setLoading] = useState(true);
+  // Id of the user whose subscription row was last read; lets callers wait for a
+  // fresh answer after sign-in instead of trusting the signed-out default.
+  const [checkedUserId, setCheckedUserId] = useState<string | null>(null);
 
   const env = getStripeEnvironmentSafe();
 
@@ -37,6 +40,7 @@ export function useSubscription() {
       .eq("environment", env)
       .order("created_at", { ascending: false });
     setSubs(data ?? []);
+    setCheckedUserId(user.id);
     setLoading(false);
   };
 
@@ -59,5 +63,12 @@ export function useSubscription() {
 
   const entitlements = getSubscriptionEntitlements(subs);
   // Existing feature consumers use isActive as their Pro gate.
-  return { ...entitlements, loading, isActive: entitlements.isPro, environment: env, refetch };
+  return {
+    ...entitlements,
+    loading,
+    isActive: entitlements.isPro,
+    checkedUserId,
+    environment: env,
+    refetch,
+  };
 }
