@@ -12,7 +12,7 @@
  * We are still pre-1.0: rapid evolution, no stability guarantees.
  */
 
-export const PLATFORM_VERSION = "0.9.16" as const;
+export const PLATFORM_VERSION = "0.9.17" as const;
 export const PLATFORM_CODENAME = "Genesis" as const;
 export const PLATFORM_STAGE: "alpha" | "beta" | "ga" = "alpha";
 export const PLATFORM_BUILD_DATE = "2026-12-04" as const;
@@ -30,6 +30,13 @@ export type ChangelogEntry = {
  * Every deployed change appends a new entry (or amends the top one before shipping).
  */
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: "0.9.17",
+    date: "2026-12-04",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: ["Contributor IP Assignment only when a skill is submitted for listing (#96)"],
+  },
   {
     version: "0.9.16",
     date: "2026-12-04",
