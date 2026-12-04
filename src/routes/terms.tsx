@@ -5,7 +5,7 @@ import { canonicalLink, SITE_URL } from "@/lib/seo/canonical";
 
 const SELLER = "Super Agent Skill, Inc.";
 const SUPPORT_EMAIL = "contact@zeroagency.ai";
-const EFFECTIVE = "May 10, 2026";
+const EFFECTIVE = "December 3, 2026";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
@@ -155,7 +155,7 @@ function TermsPage() {
             <div className="mt-2 space-y-3">
               <p>
                 <strong>
-                  By creating an account and by submitting any Contribution to the Service, you
+                  By submitting a Contribution for listing on the public marketplace, you
                   irrevocably assign to {SELLER} all right, title and interest — worldwide and for
                   the full term of protection — in and to that Contribution
                 </strong>
@@ -164,11 +164,18 @@ function TermsPage() {
               </p>
               <p>
                 <strong>“Contribution”</strong> means any skill, playbook, soul, guardrail, pack,
-                prompt, system prompt, evaluation, dataset, configuration, code, documentation,
-                feedback, idea or other material that you publish, upload, submit for review, submit
-                to be improved, or otherwise make available through the Service — whether in draft,
-                private, or public form, and whether originated by you or generated with the help of
-                the Service.
+                prompt, system prompt, evaluation, dataset, configuration, code or documentation
+                that you submit for review to be listed on the public marketplace, including later
+                versions you submit for the same listing, whether originated by you or generated
+                with the help of the Service. You accept this assignment in a separate confirmation
+                each time you submit a Contribution for listing.
+              </p>
+              <p>
+                <strong>What stays yours.</strong> Creating an account, subscribing to a paid plan
+                or using the Service assigns nothing. Private drafts, uploads you have not submitted
+                for listing, agents you build for your own use, and their outputs remain yours. You
+                grant {SELLER} a limited, non-exclusive licence to host, process and run that
+                material only as needed to provide the Service to you.
               </p>
               <p>
                 As assignee, {SELLER} may use, reproduce, modify, adapt, translate, fork, combine,
@@ -190,16 +197,16 @@ function TermsPage() {
                 the same primitives. To run the registry, ship updates, harden skills and resell
                 them on your behalf, {SELLER} needs unambiguous ownership of the assets in the
                 catalogue. This clause prevents disputes from contributors who later claim that an
-                improved version of a skill they uploaded was “copied”. By signing up you accept
-                that any work you place into the Service becomes platform IP, and you waive any
+                improved version of a skill they submitted was “copied”. By submitting a
+                Contribution for listing you accept that it becomes platform IP, and you waive any
                 claim of authorship, derivative-work infringement, or unfair competition based on
-                {SELLER}’s subsequent use of that work.
+                {SELLER}’s subsequent use of that Contribution.
               </p>
               <p>
                 <strong>Browsing remains free.</strong> You do not need an account to read, search
-                or evaluate listings. The assignment above only attaches to material you actively
-                submit while signed in. If you do not agree with this clause, do not create an
-                account and do not upload Contributions.
+                or evaluate listings. The assignment above only attaches to Contributions you submit
+                for listing on the public marketplace. If you do not agree with this clause, do not
+                submit Contributions for listing.
               </p>
               <p>
                 Further assurances: you agree to sign any additional documents and take any further

@@ -51,6 +51,8 @@ const PublishInput = z.object({
   // Required confirmation phrase when publishing — guards against agents flipping the flag.
   confirm_phrase: z.string().optional(),
   price_credits: z.number().int().min(0).max(100000).optional(),
+  // Contributor IP Assignment (Terms §6.1) is accepted here, per submission, not at signup.
+  accept_ip_assignment: z.boolean().optional(),
 });
 
 /**
@@ -92,6 +94,22 @@ export const setMyPackagePublished = createServerFn({ method: "POST" })
 
       const admin = await isAdmin(supabase, userId);
       if (!admin) {
+        if (data.accept_ip_assignment !== true) {
+          throw new Response(
+            "Accept the Contributor IP Assignment (Terms §6.1) to submit this skill for listing.",
+            { status: 400 },
+          );
+        }
+        // Record when this author accepted the assignment, alongside the submission itself.
+        const { data: authUser } = await supabaseAdmin.auth.admin.getUserById(userId);
+        const { error: metaErr } = await supabaseAdmin.auth.admin.updateUserById(userId, {
+          user_metadata: {
+            ...(authUser?.user?.user_metadata ?? {}),
+            accepted_ip_assignment: true,
+            ip_assignment_accepted_at: new Date().toISOString(),
+          },
+        });
+        if (metaErr) throw new Response("Could not record the IP assignment", { status: 500 });
         // Non-admin authors submit for review; they cannot self-publish.
         const update: import("@/integrations/supabase/database").Update<"packages"> = {
           review_status: "pending",
