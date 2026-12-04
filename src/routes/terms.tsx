@@ -5,7 +5,7 @@ import { canonicalLink, SITE_URL } from "@/lib/seo/canonical";
 
 const SELLER = "Super Agent Skill, Inc.";
 const SUPPORT_EMAIL = "contact@zeroagency.ai";
-const EFFECTIVE = "May 10, 2026";
+const EFFECTIVE = "December 3, 2026";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
