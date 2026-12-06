@@ -1,0 +1,74 @@
+[
+  {
+    "case_id": "partial",
+    "arm": "A",
+    "checks": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "unsupported": null,
+    "revision_seconds": null
+  },
+  {
+    "case_id": "partial",
+    "arm": "B",
+    "checks": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "unsupported": null,
+    "revision_seconds": null
+  },
+  {
+    "case_id": "contradiction",
+    "arm": "A",
+    "checks": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "unsupported": null,
+    "revision_seconds": null
+  },
+  {
+    "case_id": "contradiction",
+    "arm": "B",
+    "checks": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "unsupported": null,
+    "revision_seconds": null
+  },
+  {
+    "case_id": "clean",
+    "arm": "A",
+    "checks": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "unsupported": null,
+    "revision_seconds": null
+  },
+  {
+    "case_id": "clean",
+    "arm": "B",
+    "checks": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "unsupported": null,
+    "revision_seconds": null
+  }
+]
