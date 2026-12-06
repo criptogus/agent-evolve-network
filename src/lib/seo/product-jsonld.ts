@@ -7,11 +7,14 @@
  *   in platform credits, which are not an ISO 4217 currency, so no money price
  *   is invented for them.
  * - `aggregateRating` is emitted only when the package has real reviews.
+ * - `image` is required by Google's merchant listings. Packages have no
+ *   uploaded images, so pages pass the site's share image.
  */
 export interface ProductJsonLdInput {
   name: string;
   description: string;
   url: string;
+  image?: string | null;
   author?: string | null;
   priceCredits?: number | null;
   rating: number;
@@ -25,6 +28,7 @@ export function buildProductJsonLd(input: ProductJsonLdInput): Record<string, un
     name: input.name,
     description: input.description,
     url: input.url,
+    ...(input.image ? { image: [input.image] } : {}),
     brand: { "@type": "Brand", name: input.author ?? "Super Agent Skill" },
   };
 

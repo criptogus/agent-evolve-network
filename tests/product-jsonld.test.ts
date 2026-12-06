@@ -36,3 +36,17 @@ test("credit-priced package gets no money price", () => {
   const ld = buildProductJsonLd({ ...base, priceCredits: 250, rating: 0, reviewCount: 0 });
   assert.strictEqual(ld.offers, undefined);
 });
+
+test("image is emitted as an array when given and omitted otherwise", () => {
+  const img = "https://superagentskill.com/og-2026-07-31.jpg";
+  const withImg = buildProductJsonLd({
+    ...base,
+    image: img,
+    priceCredits: 0,
+    rating: 0,
+    reviewCount: 0,
+  });
+  assert.deepStrictEqual(withImg.image, [img]);
+  const without = buildProductJsonLd({ ...base, priceCredits: 0, rating: 0, reviewCount: 0 });
+  assert.strictEqual(without.image, undefined);
+});

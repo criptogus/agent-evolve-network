@@ -39,6 +39,9 @@ import {
   openSkillsUpdate,
 } from "@/lib/skills/open-skills";
 
+// Same share image the root layout sets as og:image; packages have no images of their own.
+const SITE_SHARE_IMAGE = "https://superagentskill.com/og-2026-07-31.jpg";
+
 export const Route = createFileRoute("/marketplace/$packageId")({
   loader: async ({ params }) => {
     const result = await getPackageDetail({ data: { slug: params.packageId } });
@@ -66,6 +69,7 @@ export const Route = createFileRoute("/marketplace/$packageId")({
               name: loaderData.pkg.name,
               description: loaderData.pkg.description,
               url,
+              image: SITE_SHARE_IMAGE,
               author: loaderData.pkg.author,
               priceCredits: loaderData.pkg.priceCredits,
               rating: loaderData.pkg.rating,
