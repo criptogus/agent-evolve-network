@@ -75,13 +75,24 @@ function toLastmod(v: unknown): string | undefined {
 async function fetchPackageUrls(): Promise<UrlEntry[]> {
   const { data, error } = await supabaseAdmin
     .from("packages")
-    .select("slug,updated_at")
+    .select("slug,updated_at,latest_version,package_versions(version)")
     .eq("is_published", true)
     .eq("review_status", "approved")
     .order("updated_at", { ascending: false })
     .limit(5000);
   if (error || !data) return [];
-  return (data as Array<{ slug: string; updated_at: string | null }>).map((p) => ({
+  type Row = {
+    slug: string;
+    updated_at: string | null;
+    latest_version: string | null;
+    package_versions: Array<{ version: string }> | null;
+  };
+  // Same rule as getPackageDetail: a package whose latest_version has no
+  // matching version row renders a 404, so it must not be listed either.
+  const servable = (data as Row[]).filter((p) =>
+    (p.package_versions ?? []).some((v) => v.version === p.latest_version),
+  );
+  return servable.map((p) => ({
     loc: `${SITE}/marketplace/${encodeURIComponent(p.slug)}`,
     lastmod: toLastmod(p.updated_at),
     priority: 0.6,
