@@ -99,15 +99,15 @@ import { Route as AgentsNewRouteImport } from './routes/agents.new'
 import { Route as ApiMcpRouteImport } from './routes/api/mcp'
 import { Route as ApiReviewRouteImport } from './routes/api/review'
 import { Route as ApiTelemetryRouteImport } from './routes/api/telemetry'
-import { Route as BountiesIdRouteImport } from './routes/bounties.$id'
-import { Route as BountiesNewRouteImport } from './routes/bounties.new'
+import { Route as BountiesIdRouteImport } from './routes/bounties_.$id'
+import { Route as BountiesNewRouteImport } from './routes/bounties_.new'
 import { Route as CollectionsIndexRouteImport } from './routes/collections.index'
 import { Route as CollectionsSlugRouteImport } from './routes/collections.$slug'
 import { Route as CompareIndexRouteImport } from './routes/compare.index'
 import { Route as ComparePairRouteImport } from './routes/compare.$pair'
 import { Route as ConnectClientRouteImport } from './routes/connect_.$client'
 import { Route as ConnectQuickRouteImport } from './routes/connect_.quick'
-import { Route as DocsMcpRouteImport } from './routes/docs.mcp'
+import { Route as DocsMcpRouteImport } from './routes/docs_.mcp'
 import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
 import { Route as LegalDisclaimersRouteImport } from './routes/legal.disclaimers'
 import { Route as MarketplaceIndexRouteImport } from './routes/marketplace.index'
@@ -124,7 +124,7 @@ import { Route as SoulsSlugRouteImport } from './routes/souls.$slug'
 import { Route as UHandleRouteImport } from './routes/u.$handle'
 import { Route as AdminImportGithubRouteImport } from './routes/admin.import.github'
 import { Route as AdminImportMarkdownRouteImport } from './routes/admin.import.markdown'
-import { Route as AdminPackagesNewRouteImport } from './routes/admin.packages.new'
+import { Route as AdminPackagesNewRouteImport } from './routes/admin.packages_.new'
 import { Route as AgentsBuildIdRouteImport } from './routes/agents.build.$id'
 import { Route as ApiAdminAiGatewayProbeRouteImport } from './routes/api/admin/ai-gateway-probe'
 import { Route as ApiJobsDrainUploadQueueRouteImport } from './routes/api/jobs/drain-upload-queue'
@@ -144,10 +144,10 @@ import { Route as ApiPublicSigningKeyDotpemRouteImport } from './routes/api/publ
 import { Route as ApiPublicSigningKeysDotjsonRouteImport } from './routes/api/public/signing-keys[.]json'
 import { Route as ApiPublicTelemetryRouteImport } from './routes/api/public/telemetry'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
-import { Route as ForgeReportSlugRouteImport } from './routes/forge.report.$slug'
+import { Route as ForgeReportSlugRouteImport } from './routes/forge_.report.$slug'
 import { Route as LovableEmailSuppressionRouteImport } from './routes/lovable/email/suppression'
 import { Route as MarketplaceTrustSlugRouteImport } from './routes/marketplace.trust.$slug'
-import { Route as PacksSlugCustomizeRouteImport } from './routes/packs.$slug.customize'
+import { Route as PacksSlugCustomizeRouteImport } from './routes/packs.$slug_.customize'
 import { Route as UseCaseVerticalTaskRouteImport } from './routes/use-case.$vertical.$task'
 import { Route as DotwellKnownOauthAuthorizationServerApiMcpRouteImport } from './routes/[.]well-known.oauth-authorization-server.api.mcp'
 import { Route as DotwellKnownOauthProtectedResourceApiMcpRouteImport } from './routes/[.]well-known.oauth-protected-resource.api.mcp'
@@ -647,14 +647,14 @@ const ApiTelemetryRoute = ApiTelemetryRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const BountiesIdRoute = BountiesIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => BountiesRoute,
+  id: '/bounties_/$id',
+  path: '/bounties/$id',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const BountiesNewRoute = BountiesNewRouteImport.update({
-  id: '/new',
-  path: '/new',
-  getParentRoute: () => BountiesRoute,
+  id: '/bounties_/new',
+  path: '/bounties/new',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const CollectionsIndexRoute = CollectionsIndexRouteImport.update({
   id: '/collections/',
@@ -687,9 +687,9 @@ const ConnectQuickRoute = ConnectQuickRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsMcpRoute = DocsMcpRouteImport.update({
-  id: '/mcp',
-  path: '/mcp',
-  getParentRoute: () => DocsRoute,
+  id: '/docs_/mcp',
+  path: '/docs/mcp',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const EmailUnsubscribeRoute = EmailUnsubscribeRouteImport.update({
   id: '/email/unsubscribe',
@@ -772,9 +772,9 @@ const AdminImportMarkdownRoute = AdminImportMarkdownRouteImport.update({
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminPackagesNewRoute = AdminPackagesNewRouteImport.update({
-  id: '/new',
-  path: '/new',
-  getParentRoute: () => AdminPackagesRoute,
+  id: '/packages_/new',
+  path: '/packages/new',
+  getParentRoute: () => AdminRoute,
 } as any)
 const AgentsBuildIdRoute = AgentsBuildIdRouteImport.update({
   id: '/agents/build/$id',
@@ -876,9 +876,9 @@ const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForgeReportSlugRoute = ForgeReportSlugRouteImport.update({
-  id: '/report/$slug',
-  path: '/report/$slug',
-  getParentRoute: () => ForgeRoute,
+  id: '/forge_/report/$slug',
+  path: '/forge/report/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const LovableEmailSuppressionRoute = LovableEmailSuppressionRouteImport.update({
   id: '/lovable/email/suppression',
@@ -891,9 +891,9 @@ const MarketplaceTrustSlugRoute = MarketplaceTrustSlugRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const PacksSlugCustomizeRoute = PacksSlugCustomizeRouteImport.update({
-  id: '/customize',
-  path: '/customize',
-  getParentRoute: () => PacksSlugRoute,
+  id: '/packs/$slug_/customize',
+  path: '/packs/$slug/customize',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const UseCaseVerticalTaskRoute = UseCaseVerticalTaskRouteImport.update({
   id: '/use-case/$vertical/$task',
@@ -1143,7 +1143,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/agents.md': typeof AgentsDotmdRoute
-  '/bounties': typeof BountiesRouteWithChildren
+  '/bounties': typeof BountiesRoute
   '/certify': typeof CertifyRoute
   '/community': typeof CommunityRoute
   '/connect': typeof ConnectRoute
@@ -1151,11 +1151,11 @@ export interface FileRoutesByFullPath {
   '/curriculum': typeof CurriculumRoute
   '/diagnose': typeof DiagnoseRoute
   '/discover': typeof DiscoverRoute
-  '/docs': typeof DocsRouteWithChildren
+  '/docs': typeof DocsRoute
   '/enterprise': typeof EnterpriseRoute
   '/evaluation': typeof EvaluationRoute
   '/evidence': typeof EvidenceRoute
-  '/forge': typeof ForgeRouteWithChildren
+  '/forge': typeof ForgeRoute
   '/generate': typeof GenerateRoute
   '/home': typeof HomeRoute
   '/how-it-works': typeof HowItWorksRoute
@@ -1211,7 +1211,7 @@ export interface FileRoutesByFullPath {
   '/admin/funnel': typeof AdminFunnelRoute
   '/admin/match-benchmark': typeof AdminMatchBenchmarkRoute
   '/admin/meta-ads-pack': typeof AdminMetaAdsPackRoute
-  '/admin/packages': typeof AdminPackagesRouteWithChildren
+  '/admin/packages': typeof AdminPackagesRoute
   '/admin/payments-health': typeof AdminPaymentsHealthRoute
   '/admin/plans': typeof AdminPlansRoute
   '/admin/plugins': typeof AdminPluginsRoute
@@ -1242,7 +1242,7 @@ export interface FileRoutesByFullPath {
   '/marketplace/rankings': typeof MarketplaceRankingsRoute
   '/oauth/authorize': typeof OauthAuthorizeRoute
   '/oauth/success': typeof OauthSuccessRoute
-  '/packs/$slug': typeof PacksSlugRouteWithChildren
+  '/packs/$slug': typeof PacksSlugRoute
   '/run/$slug': typeof RunSlugRoute
   '/souls/$slug': typeof SoulsSlugRoute
   '/u/$handle': typeof UHandleRoute
@@ -1327,7 +1327,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/agents.md': typeof AgentsDotmdRoute
-  '/bounties': typeof BountiesRouteWithChildren
+  '/bounties': typeof BountiesRoute
   '/certify': typeof CertifyRoute
   '/community': typeof CommunityRoute
   '/connect': typeof ConnectRoute
@@ -1335,11 +1335,11 @@ export interface FileRoutesByTo {
   '/curriculum': typeof CurriculumRoute
   '/diagnose': typeof DiagnoseRoute
   '/discover': typeof DiscoverRoute
-  '/docs': typeof DocsRouteWithChildren
+  '/docs': typeof DocsRoute
   '/enterprise': typeof EnterpriseRoute
   '/evaluation': typeof EvaluationRoute
   '/evidence': typeof EvidenceRoute
-  '/forge': typeof ForgeRouteWithChildren
+  '/forge': typeof ForgeRoute
   '/generate': typeof GenerateRoute
   '/home': typeof HomeRoute
   '/how-it-works': typeof HowItWorksRoute
@@ -1395,7 +1395,7 @@ export interface FileRoutesByTo {
   '/admin/funnel': typeof AdminFunnelRoute
   '/admin/match-benchmark': typeof AdminMatchBenchmarkRoute
   '/admin/meta-ads-pack': typeof AdminMetaAdsPackRoute
-  '/admin/packages': typeof AdminPackagesRouteWithChildren
+  '/admin/packages': typeof AdminPackagesRoute
   '/admin/payments-health': typeof AdminPaymentsHealthRoute
   '/admin/plans': typeof AdminPlansRoute
   '/admin/plugins': typeof AdminPluginsRoute
@@ -1426,7 +1426,7 @@ export interface FileRoutesByTo {
   '/marketplace/rankings': typeof MarketplaceRankingsRoute
   '/oauth/authorize': typeof OauthAuthorizeRoute
   '/oauth/success': typeof OauthSuccessRoute
-  '/packs/$slug': typeof PacksSlugRouteWithChildren
+  '/packs/$slug': typeof PacksSlugRoute
   '/run/$slug': typeof RunSlugRoute
   '/souls/$slug': typeof SoulsSlugRoute
   '/u/$handle': typeof UHandleRoute
@@ -1513,7 +1513,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/agents.md': typeof AgentsDotmdRoute
-  '/bounties': typeof BountiesRouteWithChildren
+  '/bounties': typeof BountiesRoute
   '/certify': typeof CertifyRoute
   '/community': typeof CommunityRoute
   '/connect': typeof ConnectRoute
@@ -1521,11 +1521,11 @@ export interface FileRoutesById {
   '/curriculum': typeof CurriculumRoute
   '/diagnose': typeof DiagnoseRoute
   '/discover': typeof DiscoverRoute
-  '/docs': typeof DocsRouteWithChildren
+  '/docs': typeof DocsRoute
   '/enterprise': typeof EnterpriseRoute
   '/evaluation': typeof EvaluationRoute
   '/evidence': typeof EvidenceRoute
-  '/forge': typeof ForgeRouteWithChildren
+  '/forge': typeof ForgeRoute
   '/generate': typeof GenerateRoute
   '/home': typeof HomeRoute
   '/how-it-works': typeof HowItWorksRoute
@@ -1581,7 +1581,7 @@ export interface FileRoutesById {
   '/admin/funnel': typeof AdminFunnelRoute
   '/admin/match-benchmark': typeof AdminMatchBenchmarkRoute
   '/admin/meta-ads-pack': typeof AdminMetaAdsPackRoute
-  '/admin/packages': typeof AdminPackagesRouteWithChildren
+  '/admin/packages': typeof AdminPackagesRoute
   '/admin/payments-health': typeof AdminPaymentsHealthRoute
   '/admin/plans': typeof AdminPlansRoute
   '/admin/plugins': typeof AdminPluginsRoute
@@ -1597,13 +1597,13 @@ export interface FileRoutesById {
   '/api/mcp': typeof ApiMcpRouteWithChildren
   '/api/review': typeof ApiReviewRoute
   '/api/telemetry': typeof ApiTelemetryRoute
-  '/bounties/$id': typeof BountiesIdRoute
-  '/bounties/new': typeof BountiesNewRoute
+  '/bounties_/$id': typeof BountiesIdRoute
+  '/bounties_/new': typeof BountiesNewRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/compare/$pair': typeof ComparePairRoute
   '/connect_/$client': typeof ConnectClientRoute
   '/connect_/quick': typeof ConnectQuickRoute
-  '/docs/mcp': typeof DocsMcpRoute
+  '/docs_/mcp': typeof DocsMcpRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/legal/disclaimers': typeof LegalDisclaimersRoute
   '/marketplace/$packageId': typeof MarketplacePackageIdRoute
@@ -1612,7 +1612,7 @@ export interface FileRoutesById {
   '/marketplace/rankings': typeof MarketplaceRankingsRoute
   '/oauth/authorize': typeof OauthAuthorizeRoute
   '/oauth/success': typeof OauthSuccessRoute
-  '/packs/$slug': typeof PacksSlugRouteWithChildren
+  '/packs/$slug': typeof PacksSlugRoute
   '/run/$slug': typeof RunSlugRoute
   '/souls/$slug': typeof SoulsSlugRoute
   '/u/$handle': typeof UHandleRoute
@@ -1624,7 +1624,7 @@ export interface FileRoutesById {
   '/packs/': typeof PacksIndexRoute
   '/admin/import/github': typeof AdminImportGithubRoute
   '/admin/import/markdown': typeof AdminImportMarkdownRoute
-  '/admin/packages/new': typeof AdminPackagesNewRoute
+  '/admin/packages_/new': typeof AdminPackagesNewRoute
   '/agents/build/$id': typeof AgentsBuildIdRoute
   '/api/admin/ai-gateway-probe': typeof ApiAdminAiGatewayProbeRoute
   '/api/jobs/drain-upload-queue': typeof ApiJobsDrainUploadQueueRoute
@@ -1644,10 +1644,10 @@ export interface FileRoutesById {
   '/api/public/signing-keys.json': typeof ApiPublicSigningKeysDotjsonRoute
   '/api/public/telemetry': typeof ApiPublicTelemetryRoute
   '/api/public/version': typeof ApiPublicVersionRoute
-  '/forge/report/$slug': typeof ForgeReportSlugRoute
+  '/forge_/report/$slug': typeof ForgeReportSlugRoute
   '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/marketplace/trust/$slug': typeof MarketplaceTrustSlugRoute
-  '/packs/$slug/customize': typeof PacksSlugCustomizeRoute
+  '/packs/$slug_/customize': typeof PacksSlugCustomizeRoute
   '/use-case/$vertical/$task': typeof UseCaseVerticalTaskRoute
   '/.well-known/oauth-authorization-server/api/mcp': typeof DotwellKnownOauthAuthorizationServerApiMcpRoute
   '/.well-known/oauth-protected-resource/api/mcp': typeof DotwellKnownOauthProtectedResourceApiMcpRoute
@@ -2153,13 +2153,13 @@ export interface FileRouteTypes {
     | '/api/mcp'
     | '/api/review'
     | '/api/telemetry'
-    | '/bounties/$id'
-    | '/bounties/new'
+    | '/bounties_/$id'
+    | '/bounties_/new'
     | '/collections/$slug'
     | '/compare/$pair'
     | '/connect_/$client'
     | '/connect_/quick'
-    | '/docs/mcp'
+    | '/docs_/mcp'
     | '/email/unsubscribe'
     | '/legal/disclaimers'
     | '/marketplace/$packageId'
@@ -2180,7 +2180,7 @@ export interface FileRouteTypes {
     | '/packs/'
     | '/admin/import/github'
     | '/admin/import/markdown'
-    | '/admin/packages/new'
+    | '/admin/packages_/new'
     | '/agents/build/$id'
     | '/api/admin/ai-gateway-probe'
     | '/api/jobs/drain-upload-queue'
@@ -2200,10 +2200,10 @@ export interface FileRouteTypes {
     | '/api/public/signing-keys.json'
     | '/api/public/telemetry'
     | '/api/public/version'
-    | '/forge/report/$slug'
+    | '/forge_/report/$slug'
     | '/lovable/email/suppression'
     | '/marketplace/trust/$slug'
-    | '/packs/$slug/customize'
+    | '/packs/$slug_/customize'
     | '/use-case/$vertical/$task'
     | '/.well-known/oauth-authorization-server/api/mcp'
     | '/.well-known/oauth-protected-resource/api/mcp'
@@ -2255,7 +2255,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRouteWithChildren
   AgentsDotmdRoute: typeof AgentsDotmdRoute
-  BountiesRoute: typeof BountiesRouteWithChildren
+  BountiesRoute: typeof BountiesRoute
   CertifyRoute: typeof CertifyRoute
   CommunityRoute: typeof CommunityRoute
   ConnectRoute: typeof ConnectRoute
@@ -2263,11 +2263,11 @@ export interface RootRouteChildren {
   CurriculumRoute: typeof CurriculumRoute
   DiagnoseRoute: typeof DiagnoseRoute
   DiscoverRoute: typeof DiscoverRoute
-  DocsRoute: typeof DocsRouteWithChildren
+  DocsRoute: typeof DocsRoute
   EnterpriseRoute: typeof EnterpriseRoute
   EvaluationRoute: typeof EvaluationRoute
   EvidenceRoute: typeof EvidenceRoute
-  ForgeRoute: typeof ForgeRouteWithChildren
+  ForgeRoute: typeof ForgeRoute
   GenerateRoute: typeof GenerateRoute
   HomeRoute: typeof HomeRoute
   HowItWorksRoute: typeof HowItWorksRoute
@@ -2320,10 +2320,13 @@ export interface RootRouteChildren {
   ApiMcpRoute: typeof ApiMcpRouteWithChildren
   ApiReviewRoute: typeof ApiReviewRoute
   ApiTelemetryRoute: typeof ApiTelemetryRoute
+  BountiesIdRoute: typeof BountiesIdRoute
+  BountiesNewRoute: typeof BountiesNewRoute
   CollectionsSlugRoute: typeof CollectionsSlugRoute
   ComparePairRoute: typeof ComparePairRoute
   ConnectClientRoute: typeof ConnectClientRoute
   ConnectQuickRoute: typeof ConnectQuickRoute
+  DocsMcpRoute: typeof DocsMcpRoute
   EmailUnsubscribeRoute: typeof EmailUnsubscribeRoute
   LegalDisclaimersRoute: typeof LegalDisclaimersRoute
   MarketplacePackageIdRoute: typeof MarketplacePackageIdRoute
@@ -2332,7 +2335,7 @@ export interface RootRouteChildren {
   MarketplaceRankingsRoute: typeof MarketplaceRankingsRoute
   OauthAuthorizeRoute: typeof OauthAuthorizeRoute
   OauthSuccessRoute: typeof OauthSuccessRoute
-  PacksSlugRoute: typeof PacksSlugRouteWithChildren
+  PacksSlugRoute: typeof PacksSlugRoute
   RunSlugRoute: typeof RunSlugRoute
   SoulsSlugRoute: typeof SoulsSlugRoute
   UHandleRoute: typeof UHandleRoute
@@ -2359,8 +2362,10 @@ export interface RootRouteChildren {
   ApiPublicSigningKeysDotjsonRoute: typeof ApiPublicSigningKeysDotjsonRoute
   ApiPublicTelemetryRoute: typeof ApiPublicTelemetryRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ForgeReportSlugRoute: typeof ForgeReportSlugRoute
   LovableEmailSuppressionRoute: typeof LovableEmailSuppressionRoute
   MarketplaceTrustSlugRoute: typeof MarketplaceTrustSlugRoute
+  PacksSlugCustomizeRoute: typeof PacksSlugCustomizeRoute
   UseCaseVerticalTaskRoute: typeof UseCaseVerticalTaskRoute
   ApiBadgesCertifiedChar123idChar125DotsvgRoute: typeof ApiBadgesCertifiedChar123idChar125DotsvgRoute
   ApiIntegrationsSlugInstallRoute: typeof ApiIntegrationsSlugInstallRoute
@@ -3030,19 +3035,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiTelemetryRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/bounties/$id': {
-      id: '/bounties/$id'
-      path: '/$id'
+    '/bounties_/$id': {
+      id: '/bounties_/$id'
+      path: '/bounties/$id'
       fullPath: '/bounties/$id'
       preLoaderRoute: typeof BountiesIdRouteImport
-      parentRoute: typeof BountiesRoute
+      parentRoute: typeof rootRouteImport
     }
-    '/bounties/new': {
-      id: '/bounties/new'
-      path: '/new'
+    '/bounties_/new': {
+      id: '/bounties_/new'
+      path: '/bounties/new'
       fullPath: '/bounties/new'
       preLoaderRoute: typeof BountiesNewRouteImport
-      parentRoute: typeof BountiesRoute
+      parentRoute: typeof rootRouteImport
     }
     '/collections/': {
       id: '/collections/'
@@ -3086,12 +3091,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConnectQuickRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/docs/mcp': {
-      id: '/docs/mcp'
-      path: '/mcp'
+    '/docs_/mcp': {
+      id: '/docs_/mcp'
+      path: '/docs/mcp'
       fullPath: '/docs/mcp'
       preLoaderRoute: typeof DocsMcpRouteImport
-      parentRoute: typeof DocsRoute
+      parentRoute: typeof rootRouteImport
     }
     '/email/unsubscribe': {
       id: '/email/unsubscribe'
@@ -3205,12 +3210,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminImportMarkdownRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/packages/new': {
-      id: '/admin/packages/new'
-      path: '/new'
+    '/admin/packages_/new': {
+      id: '/admin/packages_/new'
+      path: '/packages/new'
       fullPath: '/admin/packages/new'
       preLoaderRoute: typeof AdminPackagesNewRouteImport
-      parentRoute: typeof AdminPackagesRoute
+      parentRoute: typeof AdminRoute
     }
     '/agents/build/$id': {
       id: '/agents/build/$id'
@@ -3345,12 +3350,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicVersionRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/forge/report/$slug': {
-      id: '/forge/report/$slug'
-      path: '/report/$slug'
+    '/forge_/report/$slug': {
+      id: '/forge_/report/$slug'
+      path: '/forge/report/$slug'
       fullPath: '/forge/report/$slug'
       preLoaderRoute: typeof ForgeReportSlugRouteImport
-      parentRoute: typeof ForgeRoute
+      parentRoute: typeof rootRouteImport
     }
     '/lovable/email/suppression': {
       id: '/lovable/email/suppression'
@@ -3366,12 +3371,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketplaceTrustSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/packs/$slug/customize': {
-      id: '/packs/$slug/customize'
-      path: '/customize'
+    '/packs/$slug_/customize': {
+      id: '/packs/$slug_/customize'
+      path: '/packs/$slug/customize'
       fullPath: '/packs/$slug/customize'
       preLoaderRoute: typeof PacksSlugCustomizeRouteImport
-      parentRoute: typeof PacksSlugRoute
+      parentRoute: typeof rootRouteImport
     }
     '/use-case/$vertical/$task': {
       id: '/use-case/$vertical/$task'
@@ -3684,18 +3689,6 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface AdminPackagesRouteChildren {
-  AdminPackagesNewRoute: typeof AdminPackagesNewRoute
-}
-
-const AdminPackagesRouteChildren: AdminPackagesRouteChildren = {
-  AdminPackagesNewRoute: AdminPackagesNewRoute,
-}
-
-const AdminPackagesRouteWithChildren = AdminPackagesRoute._addFileChildren(
-  AdminPackagesRouteChildren,
-)
-
 interface AdminRouteChildren {
   AdminAccountsRoute: typeof AdminAccountsRoute
   AdminAgentKpisRoute: typeof AdminAgentKpisRoute
@@ -3706,7 +3699,7 @@ interface AdminRouteChildren {
   AdminFunnelRoute: typeof AdminFunnelRoute
   AdminMatchBenchmarkRoute: typeof AdminMatchBenchmarkRoute
   AdminMetaAdsPackRoute: typeof AdminMetaAdsPackRoute
-  AdminPackagesRoute: typeof AdminPackagesRouteWithChildren
+  AdminPackagesRoute: typeof AdminPackagesRoute
   AdminPaymentsHealthRoute: typeof AdminPaymentsHealthRoute
   AdminPlansRoute: typeof AdminPlansRoute
   AdminPluginsRoute: typeof AdminPluginsRoute
@@ -3719,6 +3712,7 @@ interface AdminRouteChildren {
   AdminIndexRoute: typeof AdminIndexRoute
   AdminImportGithubRoute: typeof AdminImportGithubRoute
   AdminImportMarkdownRoute: typeof AdminImportMarkdownRoute
+  AdminPackagesNewRoute: typeof AdminPackagesNewRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
@@ -3731,7 +3725,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminFunnelRoute: AdminFunnelRoute,
   AdminMatchBenchmarkRoute: AdminMatchBenchmarkRoute,
   AdminMetaAdsPackRoute: AdminMetaAdsPackRoute,
-  AdminPackagesRoute: AdminPackagesRouteWithChildren,
+  AdminPackagesRoute: AdminPackagesRoute,
   AdminPaymentsHealthRoute: AdminPaymentsHealthRoute,
   AdminPlansRoute: AdminPlansRoute,
   AdminPluginsRoute: AdminPluginsRoute,
@@ -3744,43 +3738,10 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminIndexRoute: AdminIndexRoute,
   AdminImportGithubRoute: AdminImportGithubRoute,
   AdminImportMarkdownRoute: AdminImportMarkdownRoute,
+  AdminPackagesNewRoute: AdminPackagesNewRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
-
-interface BountiesRouteChildren {
-  BountiesIdRoute: typeof BountiesIdRoute
-  BountiesNewRoute: typeof BountiesNewRoute
-}
-
-const BountiesRouteChildren: BountiesRouteChildren = {
-  BountiesIdRoute: BountiesIdRoute,
-  BountiesNewRoute: BountiesNewRoute,
-}
-
-const BountiesRouteWithChildren = BountiesRoute._addFileChildren(
-  BountiesRouteChildren,
-)
-
-interface DocsRouteChildren {
-  DocsMcpRoute: typeof DocsMcpRoute
-}
-
-const DocsRouteChildren: DocsRouteChildren = {
-  DocsMcpRoute: DocsMcpRoute,
-}
-
-const DocsRouteWithChildren = DocsRoute._addFileChildren(DocsRouteChildren)
-
-interface ForgeRouteChildren {
-  ForgeReportSlugRoute: typeof ForgeReportSlugRoute
-}
-
-const ForgeRouteChildren: ForgeRouteChildren = {
-  ForgeReportSlugRoute: ForgeReportSlugRoute,
-}
-
-const ForgeRouteWithChildren = ForgeRoute._addFileChildren(ForgeRouteChildren)
 
 interface DotwellKnownOauthAuthorizationServerRouteChildren {
   DotwellKnownOauthAuthorizationServerApiMcpRoute: typeof DotwellKnownOauthAuthorizationServerApiMcpRoute
@@ -3829,18 +3790,6 @@ const ApiMcpRouteChildren: ApiMcpRouteChildren = {
 const ApiMcpRouteWithChildren =
   ApiMcpRoute._addFileChildren(ApiMcpRouteChildren)
 
-interface PacksSlugRouteChildren {
-  PacksSlugCustomizeRoute: typeof PacksSlugCustomizeRoute
-}
-
-const PacksSlugRouteChildren: PacksSlugRouteChildren = {
-  PacksSlugCustomizeRoute: PacksSlugCustomizeRoute,
-}
-
-const PacksSlugRouteWithChildren = PacksSlugRoute._addFileChildren(
-  PacksSlugRouteChildren,
-)
-
 interface ApiPublicMcpRouteChildren {
   ApiPublicMcpHealthRoute: typeof ApiPublicMcpHealthRoute
   ApiPublicMcpProbeRoute: typeof ApiPublicMcpProbeRoute
@@ -3885,7 +3834,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdminRoute: AdminRouteWithChildren,
   AgentsDotmdRoute: AgentsDotmdRoute,
-  BountiesRoute: BountiesRouteWithChildren,
+  BountiesRoute: BountiesRoute,
   CertifyRoute: CertifyRoute,
   CommunityRoute: CommunityRoute,
   ConnectRoute: ConnectRoute,
@@ -3893,11 +3842,11 @@ const rootRouteChildren: RootRouteChildren = {
   CurriculumRoute: CurriculumRoute,
   DiagnoseRoute: DiagnoseRoute,
   DiscoverRoute: DiscoverRoute,
-  DocsRoute: DocsRouteWithChildren,
+  DocsRoute: DocsRoute,
   EnterpriseRoute: EnterpriseRoute,
   EvaluationRoute: EvaluationRoute,
   EvidenceRoute: EvidenceRoute,
-  ForgeRoute: ForgeRouteWithChildren,
+  ForgeRoute: ForgeRoute,
   GenerateRoute: GenerateRoute,
   HomeRoute: HomeRoute,
   HowItWorksRoute: HowItWorksRoute,
@@ -3952,10 +3901,13 @@ const rootRouteChildren: RootRouteChildren = {
   ApiMcpRoute: ApiMcpRouteWithChildren,
   ApiReviewRoute: ApiReviewRoute,
   ApiTelemetryRoute: ApiTelemetryRoute,
+  BountiesIdRoute: BountiesIdRoute,
+  BountiesNewRoute: BountiesNewRoute,
   CollectionsSlugRoute: CollectionsSlugRoute,
   ComparePairRoute: ComparePairRoute,
   ConnectClientRoute: ConnectClientRoute,
   ConnectQuickRoute: ConnectQuickRoute,
+  DocsMcpRoute: DocsMcpRoute,
   EmailUnsubscribeRoute: EmailUnsubscribeRoute,
   LegalDisclaimersRoute: LegalDisclaimersRoute,
   MarketplacePackageIdRoute: MarketplacePackageIdRoute,
@@ -3964,7 +3916,7 @@ const rootRouteChildren: RootRouteChildren = {
   MarketplaceRankingsRoute: MarketplaceRankingsRoute,
   OauthAuthorizeRoute: OauthAuthorizeRoute,
   OauthSuccessRoute: OauthSuccessRoute,
-  PacksSlugRoute: PacksSlugRouteWithChildren,
+  PacksSlugRoute: PacksSlugRoute,
   RunSlugRoute: RunSlugRoute,
   SoulsSlugRoute: SoulsSlugRoute,
   UHandleRoute: UHandleRoute,
@@ -3992,8 +3944,10 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicSigningKeysDotjsonRoute: ApiPublicSigningKeysDotjsonRoute,
   ApiPublicTelemetryRoute: ApiPublicTelemetryRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ForgeReportSlugRoute: ForgeReportSlugRoute,
   LovableEmailSuppressionRoute: LovableEmailSuppressionRoute,
   MarketplaceTrustSlugRoute: MarketplaceTrustSlugRoute,
+  PacksSlugCustomizeRoute: PacksSlugCustomizeRoute,
   UseCaseVerticalTaskRoute: UseCaseVerticalTaskRoute,
   ApiBadgesCertifiedChar123idChar125DotsvgRoute:
     ApiBadgesCertifiedChar123idChar125DotsvgRoute,

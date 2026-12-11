@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { postBounty } from "@/lib/growth/bounties.functions";
 
-export const Route = createFileRoute("/bounties/new")({
+export const Route = createFileRoute("/bounties_/new")({
   head: () => ({
     meta: [
       { title: "Post a skill bounty — Super Agent Skill" },

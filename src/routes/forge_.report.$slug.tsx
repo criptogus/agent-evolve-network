@@ -64,7 +64,7 @@ const getForgeReport = createServerFn({ method: "GET" })
     };
   });
 
-export const Route = createFileRoute("/forge/report/$slug")({
+export const Route = createFileRoute("/forge_/report/$slug")({
   head: ({ params }) => ({
     meta: [
       { title: `Forge Report — ${params.slug} — Super Agent Skill` },
