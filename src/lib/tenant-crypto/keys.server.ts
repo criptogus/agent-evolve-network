@@ -1,4 +1,4 @@
-import { toJson } from "@/lib/json";
+import { toJsonRequired } from "@/lib/json";
 import type { AppDatabaseClient } from "@/integrations/supabase/database";
 /** Server-only data helpers for tenant CMEK. Never import from the browser. */
 export async function logKeyEvent(
@@ -10,7 +10,7 @@ export async function logKeyEvent(
 ) {
   await db
     .from("tenant_key_events")
-    .insert({ user_id: userId, key_id: keyId, event, detail: toJson(detail) });
+    .insert({ user_id: userId, key_id: keyId, event, detail: toJsonRequired(detail) });
 }
 
 export async function getActiveTenantKey(db: AppDatabaseClient, userId: string) {

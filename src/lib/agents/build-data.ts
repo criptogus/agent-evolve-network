@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { Row, Update } from "@/integrations/supabase/database";
-import { toJson } from "../json.ts";
+import { toJsonRequired } from "../json.ts";
 const doc = z.object({
   slug: z.string(),
   title: z.string(),
@@ -58,11 +58,11 @@ export function encodeAgentBuildPatch(patch: AgentBuildPatch): Update<"agent_bui
   const { brief, skills, playbooks, guardrails, research_sources, report, ...columns } = patch;
   return {
     ...columns,
-    ...(brief !== undefined ? { brief: toJson(brief) } : {}),
-    ...(skills !== undefined ? { skills: toJson(skills) } : {}),
-    ...(playbooks !== undefined ? { playbooks: toJson(playbooks) } : {}),
-    ...(guardrails !== undefined ? { guardrails: toJson(guardrails) } : {}),
-    ...(research_sources !== undefined ? { research_sources: toJson(research_sources) } : {}),
-    ...(report !== undefined ? { report: toJson(report) } : {}),
+    ...(brief !== undefined ? { brief: toJsonRequired(brief) } : {}),
+    ...(skills !== undefined ? { skills: toJsonRequired(skills) } : {}),
+    ...(playbooks !== undefined ? { playbooks: toJsonRequired(playbooks) } : {}),
+    ...(guardrails !== undefined ? { guardrails: toJsonRequired(guardrails) } : {}),
+    ...(research_sources !== undefined ? { research_sources: toJsonRequired(research_sources) } : {}),
+    ...(report !== undefined ? { report: toJsonRequired(report) } : {}),
   };
 }

@@ -1,4 +1,4 @@
-import { toJson } from "@/lib/json";
+import { toJsonRequired } from "@/lib/json";
 import { errorField } from "@/lib/errors";
 import type { AppDatabaseClient } from "@/integrations/supabase/database";
 // Shared bulk-upload pipeline used by both the UI server fn and the MCP tool.
@@ -123,7 +123,7 @@ export async function processBulkUpload(
             inferred_type: inferred,
             severity: guard.severity,
             rejected: guard.rejected,
-            findings: toJson(guard.findings),
+            findings: toJsonRequired(guard.findings),
             content_sample: f.content.slice(0, 1024),
           });
         } catch {

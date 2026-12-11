@@ -1,4 +1,4 @@
-import { toJson } from "@/lib/json";
+import { toJsonRequired } from "@/lib/json";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { supabase as anon } from "@/integrations/supabase/client";
@@ -56,7 +56,7 @@ export const upsertPlan = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { supabase: _sbCtx } = context;
     const supabase = _sbCtx;
-    const payload = { ...data, features: toJson(data.features) };
+    const payload = { ...data, features: toJsonRequired(data.features) };
     const { data: row, error } = await supabase
       .from("plans")
       .upsert(payload, { onConflict: "slug" })

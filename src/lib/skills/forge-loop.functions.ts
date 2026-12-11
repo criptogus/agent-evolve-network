@@ -1,4 +1,4 @@
-import { toJson } from "@/lib/json";
+import { toJson, toJsonRequired } from "@/lib/json";
 import { publicPackage } from "@/lib/public-package";
 import type { AppDatabaseClient } from "@/integrations/supabase/database";
 import { createServerFn } from "@tanstack/react-start";
@@ -316,8 +316,8 @@ export const runForgeLoop = createServerFn({ method: "POST" })
             status: "beta",
             notes: `Forge loop (${data.epochs} epochs) · ${best.rationale}`.slice(0, 500),
             system_prompt: best.system_prompt,
-            rules: toJson(best.rules),
-            examples: toJson(best.examples),
+            rules: toJsonRequired(best.rules),
+            examples: toJsonRequired(best.examples),
             compatibility: ver.compatibility,
             parent_version_id: ver.id,
           })

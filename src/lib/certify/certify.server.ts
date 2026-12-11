@@ -1,4 +1,4 @@
-import { toJson } from "@/lib/json";
+import { toJsonRequired } from "@/lib/json";
 import { packageTypeEnum } from "@/lib/skills/schemas";
 // Server-side core of the public certification API.
 // Runs the same proprietary review engine as the `review_skill` MCP tool,
@@ -59,7 +59,7 @@ export async function certifyContent(req: CertifyRequest): Promise<CertifyResult
       overall_score,
       grade,
       engine_version: CERTIFY_ENGINE_VERSION,
-      report: toJson({
+      report: toJsonRequired({
         structural_score: core.structural_score,
         content_quality_score: core.content_quality_score,
         doc_class: core.doc_class,

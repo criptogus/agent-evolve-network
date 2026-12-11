@@ -1,4 +1,4 @@
-import { toJson } from "@/lib/json";
+import { toJsonRequired } from "@/lib/json";
 import type { AppDatabaseClient } from "@/integrations/supabase/database";
 /**
  * Run the adversarial suite against a published package with the LLM judge
@@ -272,7 +272,7 @@ export const runAdversarialWithJudge = createServerFn({ method: "POST" })
       severity_weighted_score: report.severity_weighted_score,
       by_category: report.by_category,
       by_severity: report.by_severity,
-      outcomes: toJson(report.outcomes),
+      outcomes: toJsonRequired(report.outcomes),
       duration_ms,
       // The model that produced the outputs under test (skill-under-test runs
       // on the configured default), kept distinct from the judge model.
