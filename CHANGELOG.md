@@ -11,6 +11,16 @@ Component artifacts are versioned and released independently via git tags:
 - **`super-agent` CLI** — `cli-v*` tags publish cross-platform binaries.
 - **`@superagentskill/sdk`** — versioned in `packages/sdk-ts/package.json`.
 
+## [0.9.19] — 2026-12-11 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- satisfy lint gate without changing generated schema contracts
+- format sitemap regression to repository conventions
+- Fix sub-pages that showed their parent page: bounty details, new bounty, MCP docs, impact report, pack customizer, admin new package
+- synchronize lockfile with current platform config
+- Fix Quick connect and per-tool Connect pages showing the main Connect page instead of their own content
+
 ## [0.9.18] — 2026-12-04 — *Genesis* (alpha) — Maintenance release
 
 ### Changed

@@ -12,10 +12,10 @@
  * We are still pre-1.0: rapid evolution, no stability guarantees.
  */
 
-export const PLATFORM_VERSION = "0.9.18" as const;
+export const PLATFORM_VERSION = "0.9.19" as const;
 export const PLATFORM_CODENAME = "Genesis" as const;
 export const PLATFORM_STAGE: "alpha" | "beta" | "ga" = "alpha";
-export const PLATFORM_BUILD_DATE = "2026-12-04" as const;
+export const PLATFORM_BUILD_DATE = "2026-12-11" as const;
 
 export type ChangelogEntry = {
   version: string;
@@ -30,6 +30,19 @@ export type ChangelogEntry = {
  * Every deployed change appends a new entry (or amends the top one before shipping).
  */
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: "0.9.19",
+    date: "2026-12-11",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: [
+      "satisfy lint gate without changing generated schema contracts",
+      "format sitemap regression to repository conventions",
+      "Fix sub-pages that showed their parent page: bounty details, new bounty, MCP docs, impact report, pack customizer, admin new package",
+      "synchronize lockfile with current platform config",
+      "Fix Quick connect and per-tool Connect pages showing the main Connect page instead of their own content",
+    ],
+  },
   {
     version: "0.9.18",
     date: "2026-12-04",
