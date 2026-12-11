@@ -186,7 +186,7 @@ const ALIASES: Record<string, string> = {
   "codex-cli": "codex",
 };
 
-export const Route = createFileRoute("/connect/$client")({
+export const Route = createFileRoute("/connect_/$client")({
   loader: ({ params }) => {
     const id = (ALIASES[params.client] ?? params.client).toLowerCase();
     const profile = PROFILES[id];
