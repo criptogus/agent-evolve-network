@@ -13,9 +13,11 @@ export async function recordSyncEvent(
 ): Promise<void> {
   try {
     const row = toSyncEventRow(userId, event);
-    const { error } = await client
-      .from("cloud_skill_sync_events")
-      .insert({ ...row, changes: toJsonRequired(row.changes), conflicts: toJsonRequired(row.conflicts) });
+    const { error } = await client.from("cloud_skill_sync_events").insert({
+      ...row,
+      changes: toJsonRequired(row.changes),
+      conflicts: toJsonRequired(row.conflicts),
+    });
     if (error) console.error("[sync-log] insert failed", error.message);
   } catch (e) {
     console.error("[sync-log] insert threw", e);
