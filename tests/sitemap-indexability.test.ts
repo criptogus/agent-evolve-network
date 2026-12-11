@@ -6,17 +6,18 @@ const source = fs.readFileSync(new URL("../src/routes/sitemap[.]xml.tsx", import
 const js = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.CommonJS },
 }).outputText;
-let route: any;
-const db: any = new Proxy(
-  {},
-  {
-    get: (_, name) =>
-      name === "then" ? (resolve: any) => resolve({ data: [], error: null }) : () => db,
-  },
-);
+type RouteConfig = { server: { handlers: { GET: () => Promise<Response> } } };
+let route: RouteConfig | undefined;
+const query = {
+  select: () => query,
+  eq: () => query,
+  order: () => query,
+  limit: async () => ({ data: [], error: null }),
+};
+const db = { from: () => query };
 const requireStub = (name: string) => {
   if (name === "@tanstack/react-router")
-    return { createFileRoute: () => (value: any) => (route = value) };
+    return { createFileRoute: () => (value: RouteConfig) => (route = value) };
   if (name.includes("client.server")) return { supabaseAdmin: db };
   if (name.includes("use-cases")) return { USE_CASES: [] };
   if (name.includes("comparisons")) return { COMPARISONS: [] };
@@ -24,6 +25,7 @@ const requireStub = (name: string) => {
 };
 Function("require", "exports", js)(requireStub, {});
 test("public sitemap excludes intentional noindex and authenticated routes", async () => {
+  assert.ok(route);
   const response = await route.server.handlers.GET();
   assert.equal(response.status, 200);
   const xml = await response.text();

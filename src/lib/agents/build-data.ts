@@ -62,7 +62,9 @@ export function encodeAgentBuildPatch(patch: AgentBuildPatch): Update<"agent_bui
     ...(skills !== undefined ? { skills: toJsonRequired(skills) } : {}),
     ...(playbooks !== undefined ? { playbooks: toJsonRequired(playbooks) } : {}),
     ...(guardrails !== undefined ? { guardrails: toJsonRequired(guardrails) } : {}),
-    ...(research_sources !== undefined ? { research_sources: toJsonRequired(research_sources) } : {}),
+    ...(research_sources !== undefined
+      ? { research_sources: toJsonRequired(research_sources) }
+      : {}),
     ...(report !== undefined ? { report: toJsonRequired(report) } : {}),
   };
 }
