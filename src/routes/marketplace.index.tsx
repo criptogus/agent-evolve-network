@@ -39,6 +39,14 @@ import {
 export { AuthorLink };
 
 export const Route = createFileRoute("/marketplace/")({
+  // Loaded before render so every package link is in the HTML crawlers receive.
+  loader: () => listMarketplace(),
+  errorComponent: () => (
+    <MarketplaceMessage title="Couldn't load the registry" body="Please refresh the page." />
+  ),
+  notFoundComponent: () => (
+    <MarketplaceMessage title="Page not found" body="This page doesn't exist." />
+  ),
   head: () => ({
     meta: [
       { title: "Marketplace — Super Agent Skill" },
@@ -184,11 +192,29 @@ const QUICK_FILTERS: {
   },
 ];
 
+function MarketplaceMessage({ title, body }: { title: string; body: string }) {
+  return (
+    <div className="min-h-screen bg-background">
+      <Nav />
+      <div className="mx-auto max-w-3xl px-6 py-24 text-center">
+        <h1 className="text-2xl font-semibold">{title}</h1>
+        <p className="mt-2 text-muted-foreground">{body}</p>
+        <Link to="/" className="mt-4 inline-block text-primary">
+          Back to home →
+        </Link>
+      </div>
+      <Footer />
+    </div>
+  );
+}
+
 function Marketplace() {
   const fetchFn = useServerFn(listMarketplace);
+  const initial = Route.useLoaderData();
   const { data, isLoading, isError } = useQuery({
     queryKey: ["marketplace"],
     queryFn: () => fetchFn(),
+    initialData: initial,
     staleTime: 60_000,
   });
 

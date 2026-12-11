@@ -1,6 +1,5 @@
 import { errorField } from "@/lib/errors";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -16,39 +15,69 @@ import { Button } from "@/components/ui/button";
 import { AgentIcon } from "@/components/agents/AgentIcon";
 
 export const Route = createFileRoute("/agents/$slug")({
+  // Loaded before render so the agent's content is in the HTML crawlers receive.
+  loader: async ({ params }) => {
+    const preview = await getAgentPreview({ data: { slug: params.slug } });
+    if (!preview) throw notFound();
+    return preview;
+  },
   component: AgentDetail,
-  head: ({ params }) => ({
-    meta: [
-      { title: `${params.slug} agent — soul, skills & playbooks | SuperAgentSkill` },
-      {
-        name: "description",
-        content: `Download the ${params.slug} agent: a curated operating soul plus production skills and playbooks, ready for Claude, Hermes or ChatGPT.`,
-      },
-      { property: "og:title", content: `${params.slug} agent — SuperAgentSkill Agent Store` },
-      {
-        property: "og:description",
-        content: "One soul, real skills, real playbooks. Install via MCP, ZIP or copy/paste.",
-      },
-      { property: "og:type", content: "article" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  errorComponent: () => (
+    <AgentMessage title="Couldn't load this agent" body="Please refresh the page." />
+  ),
+  notFoundComponent: () => (
+    <AgentMessage title="Agent not found" body="This agent isn't in the Agent Store." />
+  ),
+  head: ({ loaderData, params }) => {
+    if (!loaderData) {
+      return {
+        meta: [
+          { title: "Agent not found | SuperAgentSkill" },
+          { name: "robots", content: "noindex" },
+        ],
+      };
+    }
+    const { name, tagline, description } = loaderData.summary;
+    const title = `${name} agent — soul, skills & playbooks | SuperAgentSkill`;
+    const summary = `${tagline} ${description}`.trim().slice(0, 300);
+    return {
+      links: [{ rel: "canonical", href: `https://superagentskill.com/agents/${params.slug}` }],
+      meta: [
+        { title },
+        { name: "description", content: summary },
+        { property: "og:title", content: `${name} agent — SuperAgentSkill Agent Store` },
+        { property: "og:description", content: summary },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
+  },
 });
+
+function AgentMessage({ title, body }: { title: string; body: string }) {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <Nav />
+      <main className="container mx-auto px-4 py-24 text-center">
+        <h1 className="text-2xl font-semibold">{title}</h1>
+        <p className="mt-2 text-muted-foreground">{body}</p>
+        <Link to="/agents" className="mt-4 inline-block text-primary">
+          ← Agent Store
+        </Link>
+      </main>
+      <Footer />
+    </div>
+  );
+}
 
 function AgentDetail() {
   const { slug } = Route.useParams();
-  const previewFn = useServerFn(getAgentPreview);
   const bundleFn = useServerFn(getAgentBundle);
   const { user } = useAuth();
   const { isActive } = useSubscription();
   const [busy, setBusy] = useState<string | null>(null);
 
-  const { data, isLoading } = useQuery({
-    queryKey: ["agent", slug],
-    queryFn: () => previewFn({ data: { slug } }),
-  });
-
-  if (!isLoading && !data) throw notFound();
+  const data = Route.useLoaderData();
 
   const canDownload = !!user && isActive;
 
@@ -101,7 +130,6 @@ function AgentDetail() {
     <div className="min-h-screen bg-background text-foreground">
       <Nav />
       <main className="container mx-auto px-4 py-12">
-        {isLoading && <p className="text-muted-foreground">Loading…</p>}
         {data && (
           <>
             <header className="mb-10 max-w-3xl">

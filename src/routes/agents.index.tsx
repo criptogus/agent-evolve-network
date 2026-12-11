@@ -1,6 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { listAgents } from "@/lib/agents/agents.functions";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
@@ -9,8 +7,17 @@ import { Badge } from "@/components/ui/badge";
 import { AgentIcon } from "@/components/agents/AgentIcon";
 
 export const Route = createFileRoute("/agents/")({
+  // Loaded before render so the agent list is in the HTML crawlers receive.
+  loader: () => listAgents(),
   component: AgentsIndex,
+  errorComponent: () => (
+    <AgentsMessage title="Couldn't load the Agent Store" body="Please refresh the page." />
+  ),
+  notFoundComponent: () => (
+    <AgentsMessage title="Page not found" body="This page doesn't exist." />
+  ),
   head: () => ({
+    links: [{ rel: "canonical", href: "https://superagentskill.com/agents" }],
     meta: [
       { title: "Agent Store — Ready-to-use AI agents (CEO, CMO, CTO & more)" },
       {
@@ -30,9 +37,24 @@ export const Route = createFileRoute("/agents/")({
   }),
 });
 
+function AgentsMessage({ title, body }: { title: string; body: string }) {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <Nav />
+      <main className="container mx-auto px-4 py-24 text-center">
+        <h1 className="text-2xl font-semibold">{title}</h1>
+        <p className="mt-2 text-muted-foreground">{body}</p>
+        <Link to="/" className="mt-4 inline-block text-primary">
+          Back to home →
+        </Link>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
 function AgentsIndex() {
-  const fn = useServerFn(listAgents);
-  const { data, isLoading } = useQuery({ queryKey: ["agents"], queryFn: () => fn() });
+  const data = Route.useLoaderData();
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -49,10 +71,8 @@ function AgentsIndex() {
           </p>
         </header>
 
-        {isLoading && <p className="text-muted-foreground">Loading…</p>}
-
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {(data?.agents ?? []).map((a) => (
+          {data.agents.map((a) => (
             <Link key={a.slug} to="/agents/$slug" params={{ slug: a.slug }} className="group">
               <Card className="h-full transition-shadow group-hover:shadow-lg">
                 <CardHeader>

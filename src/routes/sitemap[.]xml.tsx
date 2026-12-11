@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { supabaseAdmin as _supabaseAdmin } from "@/integrations/supabase/client.server";
 import { USE_CASES } from "@/lib/seo/use-cases";
 import { COMPARISONS } from "@/lib/seo/comparisons";
+import { listAgentSummaries } from "@/lib/agents/catalog";
 
 const supabaseAdmin = _supabaseAdmin;
 
@@ -127,6 +128,12 @@ export const Route = createFileRoute("/sitemap.xml")({
           changefreq: "weekly",
         }));
 
+        const agentUrls: UrlEntry[] = listAgentSummaries().map((a) => ({
+          loc: `${SITE}/agents/${encodeURIComponent(a.slug)}`,
+          priority: 0.8,
+          changefreq: "weekly",
+        }));
+
         const [packageUrls, collectionUrls] = await Promise.all([
           fetchPackageUrls().catch(() => [] as UrlEntry[]),
           fetchCollectionUrls().catch(() => [] as UrlEntry[]),
@@ -136,6 +143,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           ...staticUrls,
           ...compareUrls,
           ...useCaseUrls,
+          ...agentUrls,
           ...packageUrls,
           ...collectionUrls,
         ];
