@@ -13,9 +13,7 @@ export const Route = createFileRoute("/agents/")({
   errorComponent: () => (
     <AgentsMessage title="Couldn't load the Agent Store" body="Please refresh the page." />
   ),
-  notFoundComponent: () => (
-    <AgentsMessage title="Page not found" body="This page doesn't exist." />
-  ),
+  notFoundComponent: () => <AgentsMessage title="Page not found" body="This page doesn't exist." />,
   head: () => ({
     links: [{ rel: "canonical", href: "https://superagentskill.com/agents" }],
     meta: [
