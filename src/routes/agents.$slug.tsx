@@ -38,14 +38,15 @@ export const Route = createFileRoute("/agents/$slug")({
       };
     }
     const { name, tagline, description } = loaderData.summary;
-    const title = `${name} agent — soul, skills & playbooks | SuperAgentSkill`;
+    const label = /agent$/i.test(name) ? name : `${name} agent`;
+    const title = `${label} — soul, skills & playbooks | SuperAgentSkill`;
     const summary = `${tagline} ${description}`.trim().slice(0, 300);
     return {
       links: [{ rel: "canonical", href: `https://superagentskill.com/agents/${params.slug}` }],
       meta: [
         { title },
         { name: "description", content: summary },
-        { property: "og:title", content: `${name} agent — SuperAgentSkill Agent Store` },
+        { property: "og:title", content: `${label} — SuperAgentSkill Agent Store` },
         { property: "og:description", content: summary },
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },

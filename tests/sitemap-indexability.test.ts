@@ -21,6 +21,8 @@ const requireStub = (name: string) => {
   if (name.includes("client.server")) return { supabaseAdmin: db };
   if (name.includes("use-cases")) return { USE_CASES: [] };
   if (name.includes("comparisons")) return { COMPARISONS: [] };
+  if (name.includes("agents/catalog"))
+    return { listAgentSummaries: () => [{ slug: "cto" }, { slug: "cmo" }] };
   throw new Error(name);
 };
 Function("require", "exports", js)(requireStub, {});
@@ -33,4 +35,11 @@ test("public sitemap excludes intentional noindex and authenticated routes", asy
     assert.ok(!xml.includes(`<loc>https://superagentskill.com${path}</loc>`), path);
   assert.ok(xml.includes("<loc>https://superagentskill.com/marketplace</loc>"));
   assert.ok(xml.includes("<loc>https://superagentskill.com/docs/mcp</loc>"));
+});
+
+test("public sitemap lists every Agent Store agent page", async () => {
+  assert.ok(route);
+  const xml = await (await route.server.handlers.GET()).text();
+  for (const slug of ["cto", "cmo"])
+    assert.ok(xml.includes(`<loc>https://superagentskill.com/agents/${slug}</loc>`), slug);
 });
