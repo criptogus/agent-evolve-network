@@ -10,8 +10,13 @@ import path from "node:path";
 
 // Force-inline Supabase publishable env into the client bundle.
 const env = loadEnv(process.env.NODE_ENV || "production", process.cwd(), "");
-// Populate process.env for server routes (needs non-VITE_ vars like SUPABASE_SERVICE_ROLE_KEY)
-Object.assign(process.env, env);
+// Populate process.env for server routes (needs non-VITE_ vars like SUPABASE_SERVICE_ROLE_KEY).
+// VITE_* keys are skipped on purpose: Vite gives process.env priority over the mode's env
+// file, so copying .env.production's VITE_PAYMENTS_CLIENT_TOKEN here would put the live
+// payments token into development/preview builds.
+for (const [key, value] of Object.entries(env)) {
+  if (!key.startsWith("VITE_") && process.env[key] === undefined) process.env[key] = value;
+}
 
 const SUPABASE_URL =
   env.VITE_SUPABASE_URL || env.SUPABASE_URL || "https://ynxuotbjfxkcrfvkrltr.supabase.co";
