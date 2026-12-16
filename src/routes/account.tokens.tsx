@@ -39,6 +39,7 @@ function TokensPage() {
     mutationFn: () => create({ data: { name: trimmedName } }),
     onSuccess: (r) => {
       setFresh(r.token);
+      window.__lovableEvents?.track?.("project.token_created", { surface: "account_tokens" });
       setName("");
       qc.invalidateQueries({ queryKey: ["mcp-tokens"] });
     },

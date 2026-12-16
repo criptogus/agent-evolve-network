@@ -1,6 +1,17 @@
-# Agent Pass entitlement fix
+# Roadmap
 
-- [x] Separate Pro access from standalone Agent Pass across UI and server gates.
-- [x] Preserve Pro upgrades, billing management, and grandfathered Pro access.
-- [x] Run 14 targeted tests; verify signed-in billing and simulated Agent Pass upgrade routing.
+## Traffic-data improvements (2026-12-16)
+
+- [x] 1. Next-step block on package and agent pages (Quick connect with the package carried over, related items)
+- [x] 2. Single primary button on the homepage, repeated after proof blocks
+- [x] 3. Server response time: `Server-Timing` header added, homepage counts cached
+- [ ] 3b. Slow first response after idle (server start, ~1.3–2 s measured on the published site): read `Server-Timing` after publishing to confirm, then decide how to cut it. HTML cannot be edge-cached while the CSP uses a per-request nonce.
+- [x] 4. `/play` set to noindex and removed from the sitemap; admin funnel split by visit source
+- [x] 5. Conversion milestones sent as `project.*` events (email signup, token, install, checkout start/complete)
+- [ ] 5b. Google sign-up is not counted as a signup milestone yet (it completes on return from Google).
+- [x] 6. Mobile: package page no longer overflows the screen
+- [x] 7. Search titles/descriptions for `/`, agent pages and `/community`
+
+## Earlier
+
 - [ ] Complete checkout verification: blocked by missing `sak_pro_yearly` price in the Stripe test catalog; no product/catalog changes made.

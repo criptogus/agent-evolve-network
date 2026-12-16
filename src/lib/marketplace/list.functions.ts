@@ -153,3 +153,38 @@ async function fetchMarketplace(): Promise<ListPayload> {
 export const listMarketplace = createServerFn({ method: "GET" }).handler(
   async (): Promise<ListPayload> => cache.getOrLoad("all", fetchMarketplace),
 );
+
+export type RelatedPackage = Pick<
+  MarketplaceItem,
+  "slug" | "name" | "type" | "description" | "install_count" | "trust_score"
+>;
+
+/**
+ * Up to three other packages a visitor of `slug` is likely to want next:
+ * same vertical first, then same type, most installed first. Reads the cached
+ * catalog, so it adds no database round trip on a warm server.
+ */
+export const getRelatedPackages = createServerFn({ method: "GET" })
+  .inputValidator((d: unknown) => {
+    const slug = (d as { slug?: unknown } | null)?.slug;
+    if (typeof slug !== "string" || slug.length === 0 || slug.length > 200) {
+      throw new Error("slug is required");
+    }
+    return { slug };
+  })
+  .handler(async ({ data }): Promise<RelatedPackage[]> => {
+    const { items } = await cache.getOrLoad("all", fetchMarketplace);
+    const self = items.find((i) => i.slug === data.slug);
+    if (!self) return [];
+    const others = items.filter((i) => i.slug !== data.slug);
+    const sameVertical = self.vertical ? others.filter((i) => i.vertical === self.vertical) : [];
+    const sameType = others.filter((i) => i.type === self.type && !sameVertical.includes(i));
+    return [...sameVertical, ...sameType].slice(0, 3).map((i) => ({
+      slug: i.slug,
+      name: i.name,
+      type: i.type,
+      description: i.description.slice(0, 160),
+      install_count: i.install_count,
+      trust_score: i.trust_score,
+    }));
+  });

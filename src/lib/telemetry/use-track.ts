@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { recordFunnelEvent } from "@/lib/telemetry/funnel.functions";
+import { getVisitSource } from "@/lib/telemetry/visit-source";
 
 /** Stable anon id for correlating funnel events across a visitor's session. */
 function getAnonHash(): string | undefined {
@@ -40,7 +41,7 @@ export function useTrack() {
         data: {
           event,
           anon_hash: anon,
-          props: props ?? {},
+          props: { ...(props ?? {}), source: getVisitSource() },
         },
       }).catch(() => {});
     },

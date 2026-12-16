@@ -39,7 +39,8 @@ export const Route = createFileRoute("/agents/$slug")({
     }
     const { name, tagline, description } = loaderData.summary;
     const label = /agent$/i.test(name) ? name : `${name} agent`;
-    const title = `${label} — soul, skills & playbooks | SuperAgentSkill`;
+    // Leads with "<role> agent skills", the phrase people search for.
+    const title = `${label} skills — ready-made AI agent | SuperAgentSkill`;
     const summary = `${tagline} ${description}`.trim().slice(0, 300);
     return {
       links: [{ rel: "canonical", href: `https://superagentskill.com/agents/${params.slug}` }],
@@ -177,12 +178,24 @@ function AgentDetail() {
                     </Button>
                   </div>
                 ) : (
-                  <div className="flex flex-wrap gap-3">
-                    <Button asChild>
-                      <Link to="/pricing">Upgrade to download</Link>
+                  <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <Button asChild size="lg">
+                      <Link to="/pricing">Get this agent with Pro</Link>
+                    </Button>
+                    <Button variant="outline" size="lg" asChild>
+                      <Link
+                        to="/connect/quick"
+                        onClick={() =>
+                          window.__lovableEvents?.track?.("project.install_cta_clicked", {
+                            surface: "agent_page",
+                          })
+                        }
+                      >
+                        Start free — connect my agent
+                      </Link>
                     </Button>
                     {!user && (
-                      <Button variant="outline" asChild>
+                      <Button variant="ghost" size="lg" asChild>
                         <Link to="/login">Sign in</Link>
                       </Button>
                     )}
@@ -238,6 +251,27 @@ function AgentDetail() {
                 ))}
               </div>
             </section>
+
+            {data.related.length > 0 && (
+              <section className="mt-12">
+                <h2 className="text-2xl font-semibold">Agents that work well with this one</h2>
+                <div className="mt-4 grid gap-4 md:grid-cols-3">
+                  {data.related.map((r) => (
+                    <Link key={r.slug} to="/agents/$slug" params={{ slug: r.slug }}>
+                      <Card className="h-full transition-colors hover:border-primary/50">
+                        <CardHeader>
+                          <CardTitle className="text-base">{r.name}</CardTitle>
+                          <CardDescription>{r.tagline || r.role}</CardDescription>
+                        </CardHeader>
+                      </Card>
+                    </Link>
+                  ))}
+                </div>
+                <Link to="/agents" className="mt-4 inline-block text-sm text-primary">
+                  See all agents →
+                </Link>
+              </section>
+            )}
           </>
         )}
       </main>

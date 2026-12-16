@@ -9,6 +9,12 @@ import { createMcpToken } from "@/lib/account/tokens.functions";
 import { recordFunnelEvent } from "@/lib/telemetry/funnel.functions";
 
 export const Route = createFileRoute("/connect_/quick")({
+  // `?pkg=<slug>` arrives from a package page: after the token we tell the
+  // visitor exactly what to ask their agent for.
+  validateSearch: (s: Record<string, unknown>): { pkg?: string } => {
+    const pkg = s["pkg"];
+    return typeof pkg === "string" && /^[a-z0-9][a-z0-9._-]{0,120}$/i.test(pkg) ? { pkg } : {};
+  },
   head: () => ({
     meta: [
       { title: "Quick connect — token + config in 10 seconds" },
@@ -27,6 +33,7 @@ const ENDPOINT = "https://superagentskill.com/api/public/mcp";
 
 function QuickConnectPage() {
   const { user, loading: authLoading } = useAuth();
+  const { pkg } = Route.useSearch();
   const navigate = useNavigate();
   const create = useServerFn(createMcpToken);
   const track = useServerFn(recordFunnelEvent);
@@ -38,9 +45,14 @@ function QuickConnectPage() {
   // Not signed in → send through signup/login and come straight back here.
   useEffect(() => {
     if (!authLoading && !user) {
-      navigate({ to: "/signup", search: { next: "/connect/quick" } });
+      navigate({
+        to: "/signup",
+        search: {
+          next: pkg ? `/connect/quick?pkg=${encodeURIComponent(pkg)}` : "/connect/quick",
+        },
+      });
     }
-  }, [authLoading, user, navigate]);
+  }, [authLoading, user, navigate, pkg]);
 
   // Signed in → mint exactly once per mount.
   useEffect(() => {
@@ -52,6 +64,7 @@ function QuickConnectPage() {
     create({ data: { name: "quick-connect" } })
       .then((r) => {
         setToken(r.token);
+        window.__lovableEvents?.track?.("project.token_created", { surface: "quick_connect" });
         void track({
           data: {
             event: "cta_clicked",
@@ -196,6 +209,42 @@ http_headers = { "Authorization" = "Bearer ${token}" }`,
                 ))}
               </div>
             </section>
+
+            {pkg && (
+              <section className="mt-8 rounded-2xl border-2 border-primary/40 bg-primary/5 p-5">
+                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-primary">
+                  <Zap className="h-3.5 w-3.5" /> Then install your package
+                </div>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Once the config is pasted and your client restarted, ask your agent:
+                </p>
+                <div className="mt-3 flex min-w-0 items-center gap-3">
+                  <code className="min-w-0 flex-1 overflow-x-auto rounded-lg bg-background/80 px-3 py-2.5 font-mono text-[13px] text-foreground">
+                    install the {pkg} package from Super Agent Skill
+                  </code>
+                  <button
+                    onClick={() =>
+                      copy(`install the ${pkg} package from Super Agent Skill`, "pkg")
+                    }
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-xs font-medium hover:border-primary/40"
+                  >
+                    {copied === "pkg" ? (
+                      <Check className="h-3.5 w-3.5 text-primary" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5" />
+                    )}
+                    {copied === "pkg" ? "Copied" : "Copy"}
+                  </button>
+                </div>
+                <Link
+                  to="/marketplace/$packageId"
+                  params={{ packageId: pkg }}
+                  className="mt-3 inline-block text-xs text-primary hover:underline"
+                >
+                  ← Back to the package page
+                </Link>
+              </section>
+            )}
 
             {/* next steps */}
             <section className="mt-8 rounded-xl border border-border bg-card p-5">

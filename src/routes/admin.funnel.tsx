@@ -7,6 +7,7 @@ import {
   getMcpFunnelSummary,
   getMcpFunnelTrafficBreakdown,
   getMcpFunnelUaFamilies,
+  getFunnelBySource,
 } from "@/lib/admin/funnel.functions";
 
 export const Route = createFileRoute("/admin/funnel")({
@@ -70,6 +71,7 @@ function AdminFunnelPage() {
   const fnSummary = useServerFn(getMcpFunnelSummary);
   const fnBreak = useServerFn(getMcpFunnelTrafficBreakdown);
   const fnUa = useServerFn(getMcpFunnelUaFamilies);
+  const fnSource = useServerFn(getFunnelBySource);
   const [days, setDays] = useState(7);
   const [excludeBots, setExcludeBots] = useState(true);
 
@@ -84,6 +86,11 @@ function AdminFunnelPage() {
   const ua = useQuery({
     queryKey: ["admin", "mcp-funnel-ua", days],
     queryFn: () => fnUa({ data: { days, limit: 20 } }),
+  });
+
+  const src = useQuery({
+    queryKey: ["admin", "mcp-funnel-source", days],
+    queryFn: () => fnSource({ data: { days } }),
   });
 
   const ordered = (q.data?.events ?? []).slice().sort((a, b) => {
@@ -192,6 +199,47 @@ function AdminFunnelPage() {
                 <tr>
                   <td className="px-4 py-3 text-muted-foreground" colSpan={3}>
                     No events in this window yet.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 className="mt-10 text-lg font-semibold tracking-tight">
+          Landing funnel by visit source
+        </h2>
+        <p className="mt-1 text-xs text-muted-foreground">
+          "With a source" arrived from a search engine or another site. "No source" is a typed
+          URL, a bookmark or automated traffic that hides where it came from — judge the landing
+          page on the first column. Only events recorded since the source was captured are
+          counted.
+        </p>
+        <div className="mt-3 overflow-hidden rounded-2xl border border-border bg-surface">
+          <table className="w-full text-sm">
+            <thead className="bg-background/60 text-left text-[10px] uppercase tracking-wider text-muted-foreground">
+              <tr>
+                <th className="px-4 py-2 font-medium">Event</th>
+                <th className="px-4 py-2 text-right font-medium">With a source</th>
+                <th className="px-4 py-2 text-right font-medium">No source</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(src.data?.rows ?? []).map((r) => (
+                <tr key={r.event} className="border-t border-border">
+                  <td className="px-4 py-2">{EVENT_LABEL[r.event] ?? r.event}</td>
+                  <td className="px-4 py-2 text-right font-mono">
+                    {r.with_source.toLocaleString()}
+                  </td>
+                  <td className="px-4 py-2 text-right font-mono text-muted-foreground">
+                    {r.without_source.toLocaleString()}
+                  </td>
+                </tr>
+              ))}
+              {src.isError && (
+                <tr className="border-t border-border">
+                  <td colSpan={3} className="px-4 py-3 text-xs text-destructive">
+                    Could not load the source split.
                   </td>
                 </tr>
               )}

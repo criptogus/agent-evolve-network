@@ -130,8 +130,13 @@ const server = {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     const nonce = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(24))));
-    return withCspNonce(nonce, async () =>
-      responseSecurity(await server.fetch(request, env, ctx), nonce, request.url),
-    );
+    return withCspNonce(nonce, async () => {
+      // Time spent producing the response, so slow pages can be told apart
+      // from a slow server start (which happens before this code runs).
+      const started = Date.now();
+      const response = responseSecurity(await server.fetch(request, env, ctx), nonce, request.url);
+      response.headers.append("Server-Timing", `app;dur=${Date.now() - started}`);
+      return response;
+    });
   },
 };

@@ -51,6 +51,7 @@ function BillingPage() {
   useEffect(() => {
     if (search.checkout === "success") {
       toast.success("Payment received — finalizing your subscription...");
+      window.__lovableEvents?.track?.("project.checkout_completed", { surface: "billing" });
       const t = setInterval(refetch, 2500);
       const stop = setTimeout(() => clearInterval(t), 30000);
       return () => {

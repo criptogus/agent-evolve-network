@@ -17,7 +17,6 @@ const STATIC_ROUTES: Array<{ path: string; priority: number; changefreq: string 
   { path: "/agents", priority: 0.85, changefreq: "weekly" },
   { path: "/bounties", priority: 0.6, changefreq: "daily" },
   { path: "/leaderboard", priority: 0.6, changefreq: "daily" },
-  { path: "/play", priority: 0.55, changefreq: "weekly" },
   { path: "/nda", priority: 0.3, changefreq: "yearly" },
   { path: "/connect", priority: 0.95, changefreq: "weekly" },
   { path: "/pricing", priority: 0.9, changefreq: "weekly" },

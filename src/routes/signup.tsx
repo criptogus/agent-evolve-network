@@ -111,6 +111,7 @@ function SignupPage() {
         return;
       }
       track("signup_completed", { method: "email" });
+      window.__lovableEvents?.track?.("project.signup_completed", { method: "email" });
       toast.success("Check your inbox to confirm your email");
       navigate({ to: "/login", search: { next: destination } });
     } catch {

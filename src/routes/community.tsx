@@ -8,11 +8,11 @@ const REPO = "https://github.com/criptogus/agent-evolve-network";
 export const Route = createFileRoute("/community")({
   head: () => ({
     meta: [
-      { title: "Community & Open Source — Super Agent Skill" },
+      { title: "Open-Source AI Agent Skills Community — Super Agent Skill" },
       {
         name: "description",
         content:
-          "Super Agent Skill is open source. Download skills, playbooks, souls and guardrails from the registry, or contribute your own on GitHub.",
+          "Free, open-source AI agent skills, playbooks and guardrails. Download them from the registry or contribute your own on GitHub in four steps.",
       },
       { property: "og:title", content: "Open source registry for AI agents — Super Agent Skill" },
       {

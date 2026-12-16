@@ -31,6 +31,8 @@ export const Route = createFileRoute("/play")({
           "Try every Super Agent Skill MCP tool in your browser — no install, no JSON, no auth needed for reads. Connect via OAuth to test write tools.",
       },
       { property: "og:title", content: "Try the MCP server in your browser — Super Agent Skill" },
+      // A tool, not a landing page: keep it out of search results.
+      { name: "robots", content: "noindex, nofollow" },
     ],
   }),
   component: PlaygroundPage,

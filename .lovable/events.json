@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.checkout_completed": {
+      "event_schema_version": 1,
+      "description": "The visitor returned from a successful payment.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "surface": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "project.checkout_started": {
+      "event_schema_version": 1,
+      "description": "The payment form was opened for a plan.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "price": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "project.install_cta_clicked": {
+      "event_schema_version": 1,
+      "description": "The main next-step button was clicked on a package or agent page.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "surface": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "project.package_installed": {
+      "event_schema_version": 1,
+      "description": "A signed-in visitor installed a package from its Marketplace page.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "surface": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "project.signup_completed": {
+      "event_schema_version": 1,
+      "description": "An email sign-up was accepted (email confirmation may still be pending).",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "method": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "project.token_created": {
+      "event_schema_version": 1,
+      "description": "A personal access token was created, from Quick connect or the account tokens page.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "surface": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    }
+  }
+}

@@ -6,3 +6,6 @@
 
 - Scheduled callbacks under `/api/public/*` authenticate with the managed cron secret via `authenticateCronRequest` (`integrations/supabase/cron-auth.ts`), never with publishable/anon keys. Why: the publishable key ships to every browser.
 - Public catalog surfaces read classification from `packages.vertical` (DB-synced from the latest version's rules) and never select `package_versions` content for non-owners. Why: version rules/prompts are author/purchaser-only data.
+- Conversion milestones go to the built-in visitor analytics as `project.*` events (`window.__lovableEvents?.track?.(...)` in the handler, registered in `.lovable/events.json`), next to any `useTrack` call for the admin funnel table. Why: only those events can be joined with page views and visit sources.
+- A route marked `noindex` is never listed in `sitemap[.]xml.tsx`. Why: submitting pages we ask Google not to index wastes crawl budget and raises Search Console warnings.
+- HTML responses stay `Cache-Control: no-store` (`response-security.server.ts`) while the CSP uses a per-request nonce; speed public pages up with in-isolate TTL caches, not shared HTML caching. Why: a cached document would reuse another request's nonce.

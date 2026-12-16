@@ -11,6 +11,8 @@ import { TypingLines } from "@/components/site/Typewriter";
 import { TypeBadge } from "./marketplace.index";
 import type { Package, CompatibilityCheck } from "@/data/packages";
 import { getPackageDetail } from "@/lib/marketplace/detail.functions";
+import { getRelatedPackages } from "@/lib/marketplace/list.functions";
+import { PackageNextStep, RelatedPackages } from "@/components/marketplace/PackageNextStep";
 import {
   installPackageBySlug,
   uninstallPackageBySlug,
@@ -41,9 +43,13 @@ import {
 
 export const Route = createFileRoute("/marketplace/$packageId")({
   loader: async ({ params }) => {
-    const result = await getPackageDetail({ data: { slug: params.packageId } });
+    // Related packages are a nice-to-have: never let them fail the page.
+    const [result, related] = await Promise.all([
+      getPackageDetail({ data: { slug: params.packageId } }),
+      getRelatedPackages({ data: { slug: params.packageId } }).catch(() => []),
+    ]);
     if (!result) throw notFound();
-    return { pkg: result.pkg };
+    return { pkg: result.pkg, related };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [] };
@@ -108,7 +114,7 @@ const SECTIONS = [
 ] as const;
 
 function PackageDetail() {
-  const { pkg } = Route.useLoaderData();
+  const { pkg, related } = Route.useLoaderData();
   const execution = packagedExecution(pkg);
   const { user } = useAuth();
   const requireAuth = useRequireAuth();
@@ -291,8 +297,16 @@ function PackageDetail() {
       </div>
 
       {/* Body — content column + sticky install/details sidebar */}
-      <section className="mx-auto grid max-w-7xl gap-10 px-6 py-10 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <section className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-10 px-6 py-10 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-14">
+          {!execution && (
+            <PackageNextStep
+              slug={pkg.id}
+              name={pkg.name}
+              free={!pkg.priceCredits}
+              signedIn={!!user}
+            />
+          )}
           <Section
             id="preview"
             title="Preview"
@@ -385,6 +399,8 @@ function PackageDetail() {
           <Section id="reviews" title="Reviews">
             <ReviewsSection slug={pkg.id} />
           </Section>
+
+          <RelatedPackages items={related} />
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-16 lg:self-start">
@@ -1144,6 +1160,7 @@ function InstallModal({
     (async () => {
       try {
         await installFn({ data: { slug: pkg.id, version } });
+        window.__lovableEvents?.track?.("project.package_installed", { surface: "package_page" });
         if (cancelled) return;
         await onInstalled?.();
         if (cancelled) return;

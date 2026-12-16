@@ -14,6 +14,8 @@ export type AgentPreview = {
   soul_excerpt: string;
   skills: Array<{ slug: string; title: string; summary: string }>;
   playbooks: Array<{ slug: string; title: string; summary: string }>;
+  /** Up to three other agents, those sharing the most tags first. */
+  related: Array<Pick<AgentSummary, "slug" | "name" | "role" | "tagline">>;
 };
 
 /** Public: catalog listing (metadata only, no content). */
@@ -31,6 +33,12 @@ export const getAgentPreview = createServerFn({ method: "GET" })
     const a = findAgent(data.slug);
     if (!a) return null;
     const excerpt = a.soul.body.split("\n").slice(0, 12).join("\n");
+    const related = listAgentSummaries()
+      .filter((o) => o.slug !== a.slug)
+      .map((o) => ({ o, shared: o.tags.filter((t) => a.tags.includes(t)).length }))
+      .sort((x, y) => y.shared - x.shared)
+      .slice(0, 3)
+      .map(({ o }) => ({ slug: o.slug, name: o.name, role: o.role, tagline: o.tagline }));
     return {
       summary: {
         slug: a.slug,
@@ -46,6 +54,7 @@ export const getAgentPreview = createServerFn({ method: "GET" })
       soul_excerpt: excerpt,
       skills: a.skills.map((s) => ({ slug: s.slug, title: s.title, summary: s.summary })),
       playbooks: a.playbooks.map((p) => ({ slug: p.slug, title: p.title, summary: p.summary })),
+      related,
     };
   });
 
