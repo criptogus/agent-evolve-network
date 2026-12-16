@@ -11,6 +11,12 @@ Component artifacts are versioned and released independently via git tags:
 - **`super-agent` CLI** — `cli-v*` tags publish cross-platform binaries.
 - **`@superagentskill/sdk`** — versioned in `packages/sdk-ts/package.json`.
 
+## [0.9.26] — 2026-12-16 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- Checkout shows an unavailable notice instead of crashing when the payments token is missing; builds keep test and live payment tokens separate
+
 ## [0.9.25] — 2026-12-16 — *Genesis* (alpha) — Maintenance release
 
 ### Changed
