@@ -1,3 +1,4 @@
+import { markOauthStarted } from "@/lib/telemetry/oauth-signup";
 import { signupDestination } from "@/lib/auth/signup";
 import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
@@ -91,6 +92,7 @@ function LoginPage() {
 
   const onGoogle = async () => {
     setBusy(true);
+    markOauthStarted("google");
     const { error } = await lovable.auth.signInWithOAuth("google", {
       redirect_uri: `${window.location.origin}${signupDestination(next)}`,
     });
@@ -102,6 +104,7 @@ function LoginPage() {
 
   const onGithub = async () => {
     setBusy(true);
+    markOauthStarted("github");
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "github",
       options: {

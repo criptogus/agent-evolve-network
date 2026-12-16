@@ -1,3 +1,4 @@
+import { markOauthStarted } from "@/lib/telemetry/oauth-signup";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
@@ -97,6 +98,7 @@ function AuthGate() {
   };
 
   const google = async () => {
+    markOauthStarted("google");
     await supabase.auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo: `${window.location.origin}/forge` },

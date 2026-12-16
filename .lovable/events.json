@@ -71,7 +71,7 @@
     },
     "project.signup_completed": {
       "event_schema_version": 1,
-      "description": "An email sign-up was accepted (email confirmation may still be pending).",
+      "description": "A sign-up was accepted: by email (confirmation may still be pending), or with Google or GitHub once the visitor returns signed in to a newly created account.",
       "privacy": {
         "contains_pii": false,
         "purpose": "product_analytics"

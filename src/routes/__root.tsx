@@ -10,6 +10,7 @@ import {
 
 import appCss from "../styles.css?url";
 import { ReferralCapture } from "@/components/referrals/ReferralCapture";
+import { OauthSignupTracker } from "@/components/telemetry/OauthSignupTracker";
 import { getNormalizedMalformedOauthAuthorizeUrl } from "@/lib/oauth/normalize";
 
 function NotFoundComponent() {
@@ -159,6 +160,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <ReferralCapture />
+      <OauthSignupTracker />
       <a href="#main" className="skip-link">
         Skip to main content
       </a>
