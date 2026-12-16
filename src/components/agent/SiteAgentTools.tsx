@@ -25,7 +25,7 @@ async function searchCatalog({ query, type, limit }: SearchArgs, signal?: AbortS
   const results = body.results ?? [];
   if (results.length === 0) return `No packages match "${query.trim()}".`;
   return results
-    .map((r) => `${r.slug} (${r.type}) — ${r.name}: ${r.snippet.slice(0, 140)}\n  /packages/${r.slug}`)
+    .map((r) => `${r.slug} (${r.type}) — ${r.name}: ${r.snippet.slice(0, 140)}\n  /marketplace/${encodeURIComponent(r.slug)}`)
     .join("\n");
 }
 
