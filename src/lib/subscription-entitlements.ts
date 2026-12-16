@@ -44,3 +44,19 @@ export function getSubscriptionEntitlements<T extends SubscriptionState>(
     subscription: proSubscription ?? agentPassSubscription ?? rows[0] ?? null,
   };
 }
+
+/**
+ * The billing account the portal should open: the one holding an active Pro plan,
+ * then any active plan, then the newest row. Rows are expected newest first.
+ */
+export function pickPortalCustomer<T extends SubscriptionState & { stripe_customer_id: string | null }>(
+  rows: T[],
+  now = Date.now(),
+): string | null {
+  const withCustomer = rows.filter((row) => row.stripe_customer_id);
+  const row =
+    withCustomer.find((r) => isProSubscription(r, now)) ??
+    withCustomer.find((r) => isSubscriptionActive(r, now)) ??
+    withCustomer[0];
+  return row?.stripe_customer_id ?? null;
+}

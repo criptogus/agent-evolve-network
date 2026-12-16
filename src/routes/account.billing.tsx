@@ -40,7 +40,7 @@ export const Route = createFileRoute("/account/billing")({
 function BillingPage() {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
-  const { subscription, isActive, hasAgentPass, environment, refetch } = useSubscription();
+  const { subscription, isActive, hasAgentPass, environment, refetch, loading } = useSubscription();
   const { openCheckout, checkoutElement, isOpen, closeCheckout } = useStripeCheckout();
   const search = Route.useSearch();
 
@@ -114,7 +114,9 @@ function BillingPage() {
             <div>
               <div className="text-sm text-muted-foreground">Current plan</div>
               <div className="mt-1 text-2xl font-semibold tracking-tight">
-                {isActive
+                {loading
+                  ? "Loading…"
+                  : isActive
                   ? hasAgentPass
                     ? "Pro + Agent Pass"
                     : "Pro"
@@ -148,7 +150,7 @@ function BillingPage() {
                   Manage subscription
                 </Button>
               )}
-              {!isActive && (
+              {!loading && !isActive && (
                 <Button onClick={onSubscribe}>Upgrade to Pro — {PRICE_MONTHLY}/mo</Button>
               )}
             </div>

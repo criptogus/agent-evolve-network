@@ -14,4 +14,5 @@
 
 ## Earlier
 
-- [ ] Complete checkout verification: blocked by missing `sak_pro_yearly` price in the Stripe test catalog; no product/catalog changes made.
+- [x] Checkout verification in test mode: Pro yearly, Agent Pass (2 seats), portal and cancellation checked; Pro monthly opened at $29 but the automated payment did not go through (stopped by Stripe's bot check).
+- [ ] Live subscription portal: no saved customer-portal settings found in live Stripe; owner must save them in Stripe (Settings → Billing → Customer portal) so live customers can manage or cancel.

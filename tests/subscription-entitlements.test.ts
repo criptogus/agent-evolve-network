@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   getSubscriptionEntitlements,
   isProSubscription,
+  pickPortalCustomer,
   type SubscriptionState,
 } from "../src/lib/subscription-entitlements.ts";
 
@@ -55,4 +56,36 @@ test("expired, incomplete, unpaid, paused and unknown plans fail closed", () => 
   for (const status of ["incomplete", "incomplete_expired", "unpaid", "paused"])
     assert.equal(isProSubscription(row("sak_pro_monthly", status), now), false);
   assert.equal(isProSubscription(row("unknown"), now), false);
+});
+
+test("portal opens the billing account that holds Pro, even when Agent Pass was bought later", () => {
+  const future = "2027-12-16T00:00:00Z";
+  const rows = [
+    { price_id: "sak_agent_pass_monthly", status: "active", current_period_end: future, stripe_customer_id: "cus_pass" },
+    { price_id: "sak_pro_yearly", status: "active", current_period_end: future, stripe_customer_id: "cus_pro" },
+  ];
+  assert.equal(pickPortalCustomer(rows, now), "cus_pro");
+});
+
+test("portal falls back to an active plan, then to the newest row", () => {
+  const future = "2027-12-16T00:00:00Z";
+  const past = "2026-01-01T00:00:00Z";
+  assert.equal(
+    pickPortalCustomer(
+      [
+        { price_id: "sak_pro_monthly", status: "canceled", current_period_end: past, stripe_customer_id: "cus_old" },
+        { price_id: "sak_agent_pass_monthly", status: "active", current_period_end: future, stripe_customer_id: "cus_pass" },
+      ],
+      now,
+    ),
+    "cus_pass",
+  );
+  assert.equal(
+    pickPortalCustomer(
+      [{ price_id: "sak_pro_monthly", status: "canceled", current_period_end: past, stripe_customer_id: "cus_old" }],
+      now,
+    ),
+    "cus_old",
+  );
+  assert.equal(pickPortalCustomer([], now), null);
 });

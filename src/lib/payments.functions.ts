@@ -6,6 +6,7 @@ import {
   shouldEnableAdjustableQuantity,
   validateReturnUrl,
 } from "@/lib/checkout-quantity";
+import { pickPortalCustomer } from "@/lib/subscription-entitlements";
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
 
 export type CheckoutSessionResult = { clientSecret: string } | { error: string };
@@ -33,6 +34,20 @@ async function resolveOrCreateCustomer(
       limit: 1,
     });
     if (found.data.length) return found.data[0].id;
+  }
+  // Search can lag a minute behind a new customer, so fall back to email to avoid
+  // splitting one buyer's Pro and Agent Pass across two customers.
+  if (options.email) {
+    const existing = await stripe.customers.list({ email: options.email, limit: 1 });
+    if (existing.data.length) {
+      const customer = existing.data[0];
+      if (options.userId && customer.metadata?.userId !== options.userId) {
+        await stripe.customers.update(customer.id, {
+          metadata: { ...customer.metadata, userId: options.userId },
+        });
+      }
+      return customer.id;
+    }
   }
   const created = await stripe.customers.create({
     ...(options.email && { email: options.email }),
@@ -140,22 +155,23 @@ export const createPortalSession = createServerFn({ method: "POST" })
     const { supabase: _sbCtx, userId } = context;
     const supabase = _sbCtx;
 
-    const { data: sub, error } = await supabase
+    const { data: rows, error } = await supabase
       .from("subscriptions")
-      .select("stripe_customer_id")
+      .select("stripe_customer_id, price_id, status, current_period_end")
       .eq("user_id", userId)
       .eq("environment", data.environment)
       .order("created_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-    if (error || !sub?.stripe_customer_id) {
+      .limit(20);
+    // Open the portal for the billing account that holds the plan being paid for.
+    const customerId = pickPortalCustomer(rows ?? []);
+    if (error || !customerId) {
       return { error: "No billing account found for this environment yet." };
     }
 
     try {
       const stripe = createStripeClient(data.environment);
       const portal = await stripe.billingPortal.sessions.create({
-        customer: sub.stripe_customer_id as string,
+        customer: customerId,
         ...(data.returnUrl && { return_url: data.returnUrl }),
       });
       return { url: portal.url };
