@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { getStripeEnvironmentSafe } from "@/lib/stripe";
 import { useAuth } from "./use-auth";
-import { getSubscriptionEntitlements } from "@/lib/subscription-entitlements";
+import { getSubscriptionEntitlements, pickPortalCustomer } from "@/lib/subscription-entitlements";
 
 type Sub = {
   status: string;
@@ -62,11 +62,14 @@ export function useSubscription() {
   }, [user?.id, env]);
 
   const entitlements = getSubscriptionEntitlements(subs);
+  // Granted plans have no Stripe customer, so the billing portal cannot open for them.
+  const hasBillingAccount = pickPortalCustomer(subs) !== null;
   // Existing feature consumers use isActive as their Pro gate.
   return {
     ...entitlements,
     loading,
     isActive: entitlements.isPro,
+    hasBillingAccount,
     checkedUserId,
     environment: env,
     refetch,

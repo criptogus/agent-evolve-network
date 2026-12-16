@@ -40,7 +40,8 @@ export const Route = createFileRoute("/account/billing")({
 function BillingPage() {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
-  const { subscription, isActive, hasAgentPass, environment, refetch, loading } = useSubscription();
+  const { subscription, isActive, hasAgentPass, hasBillingAccount, environment, refetch, loading } =
+    useSubscription();
   const { openCheckout, checkoutElement, isOpen, closeCheckout } = useStripeCheckout();
   const search = Route.useSearch();
 
@@ -145,11 +146,16 @@ function BillingPage() {
               )}
             </div>
             <div className="flex gap-2">
-              {(isActive || hasAgentPass) && (
-                <Button onClick={onManage} variant="outline">
-                  Manage subscription
-                </Button>
-              )}
+              {(isActive || hasAgentPass) &&
+                (hasBillingAccount ? (
+                  <Button onClick={onManage} variant="outline">
+                    Manage subscription
+                  </Button>
+                ) : (
+                  <span className="self-center text-xs text-muted-foreground">
+                    Complimentary plan — no billing to manage
+                  </span>
+                ))}
               {!loading && !isActive && (
                 <Button onClick={onSubscribe}>Upgrade to Pro — {PRICE_MONTHLY}/mo</Button>
               )}

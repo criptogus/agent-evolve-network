@@ -15,4 +15,4 @@
 ## Earlier
 
 - [x] Checkout verification in test mode: Pro yearly, Agent Pass (2 seats), portal and cancellation checked; Pro monthly opened at $29 but the automated payment did not go through (stopped by Stripe's bot check).
-- [ ] Live subscription portal: no saved customer-portal settings found in live Stripe; owner must save them in Stripe (Settings → Billing → Customer portal) so live customers can manage or cancel.
+- [x] Live subscription portal configured (cancel at period end, card/invoices/billing details; no plan switching or pausing); portal session opens for the live active subscriber.
