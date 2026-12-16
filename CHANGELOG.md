@@ -11,6 +11,12 @@ Component artifacts are versioned and released independently via git tags:
 - **`super-agent` CLI** — `cli-v*` tags publish cross-platform binaries.
 - **`@superagentskill/sdk`** — versioned in `packages/sdk-ts/package.json`.
 
+## [0.9.23] — 2026-12-16 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- Traffic-data improvements: clear next step on package and agent pages, one primary homepage button, conversion milestones, visit-source split in the admin funnel, /play out of search, new search titles, mobile fix on package pages
+
 ## [0.9.22] — 2026-12-16 — *Genesis* (alpha) — Maintenance release
 
 ### Changed
