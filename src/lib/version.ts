@@ -12,7 +12,7 @@
  * We are still pre-1.0: rapid evolution, no stability guarantees.
  */
 
-export const PLATFORM_VERSION = "0.9.24" as const;
+export const PLATFORM_VERSION = "0.9.25" as const;
 export const PLATFORM_CODENAME = "Genesis" as const;
 export const PLATFORM_STAGE: "alpha" | "beta" | "ga" = "alpha";
 export const PLATFORM_BUILD_DATE = "2026-12-16" as const;
@@ -30,6 +30,15 @@ export type ChangelogEntry = {
  * Every deployed change appends a new entry (or amends the top one before shipping).
  */
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: "0.9.25",
+    date: "2026-12-16",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: [
+      "one Stripe customer per buyer, portal opens the account holding Pro, billing page waits for the plan before showing it",
+    ],
+  },
   {
     version: "0.9.24",
     date: "2026-12-16",

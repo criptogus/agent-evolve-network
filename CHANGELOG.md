@@ -11,6 +11,12 @@ Component artifacts are versioned and released independently via git tags:
 - **`super-agent` CLI** — `cli-v*` tags publish cross-platform binaries.
 - **`@superagentskill/sdk`** — versioned in `packages/sdk-ts/package.json`.
 
+## [0.9.25] — 2026-12-16 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- one Stripe customer per buyer, portal opens the account holding Pro, billing page waits for the plan before showing it
+
 ## [0.9.24] — 2026-12-16 — *Genesis* (alpha) — Maintenance release
 
 ### Changed
