@@ -1,3 +1,4 @@
+import { AGENT_LINK_HEADER } from "./agent-discovery";
 /** Keep browser sources scoped to integrations used by this app (not server-side APIs). */
 export function responseSecurity(response: Response, nonce: string, url: string): Response {
   const headers = new Headers(response.headers);
@@ -27,6 +28,8 @@ export function responseSecurity(response: Response, nonce: string, url: string)
         "upgrade-insecure-requests",
       ].join("; "),
     );
+    // RFC 8288: point agents at the machine-readable descriptions of the site.
+    if (response.ok) headers.set("Link", AGENT_LINK_HEADER);
     // Never reuse a document's per-request nonce via a shared HTML cache.
     headers.set("Cache-Control", "no-store");
   }

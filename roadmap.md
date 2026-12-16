@@ -16,3 +16,8 @@
 
 - [x] Checkout verification in test mode: Pro yearly, Agent Pass (2 seats), portal and cancellation checked; Pro monthly opened at $29 but the automated payment did not go through (stopped by Stripe's bot check).
 - [x] Live subscription portal configured (cancel at period end, card/invoices/billing details; no plan switching or pausing); portal session opens for the live active subscriber.
+
+## Agent readiness report (2026-12-16)
+
+- [x] Link headers on HTML pages, API catalog, OpenAPI description, MCP server card, Agent Skills index + skill file, ARD catalog, Content Signals in robots.txt (all uses allowed), WebMCP catalog search tool
+- [ ] DNS-AID records: need SVCB/HTTPS record types and DNSSEC, which the domain's DNS tools here cannot create. Waiting on platform support.

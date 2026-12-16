@@ -13,6 +13,7 @@ const QuotaSchema = z.object({
 type Quota = z.infer<typeof QuotaSchema>;
 import { responseOutcome } from "./outcome.ts";
 import { createMcpServer } from "mcp-tanstack-start";
+import { MCP_SERVER_NAME, MCP_SERVER_VERSION } from "./server-info";
 import {
   overviewTool,
   listPackagesTool,
@@ -80,8 +81,8 @@ type AuthStatus =
   | "rejected:unsupported"; // unknown bearer shape
 
 const mcp = createMcpServer({
-  name: "superagentskill",
-  version: "1.6.0",
+  name: MCP_SERVER_NAME,
+  version: MCP_SERVER_VERSION,
   instructions: [
     "# SuperAgentSkill MCP",
     "Battle-tested toolkit for designing, auditing and shipping AI primitives (skills, playbooks, souls, guardrails). Use it for THREE distinct intents:",

@@ -11,6 +11,7 @@ import {
 import appCss from "../styles.css?url";
 import { ReferralCapture } from "@/components/referrals/ReferralCapture";
 import { OauthSignupTracker } from "@/components/telemetry/OauthSignupTracker";
+import { SiteAgentTools } from "@/components/agent/SiteAgentTools";
 import { getNormalizedMalformedOauthAuthorizeUrl } from "@/lib/oauth/normalize";
 
 function NotFoundComponent() {
@@ -130,6 +131,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "alternate", type: "application/xml", title: "Sitemap", href: "/sitemap.xml" },
+      { rel: "ai-catalog", href: "/.well-known/ai-catalog.json" },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "apple-touch-icon", href: "/favicon.svg" },
     ],
@@ -161,6 +163,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <ReferralCapture />
       <OauthSignupTracker />
+      <SiteAgentTools />
       <a href="#main" className="skip-link">
         Skip to main content
       </a>
