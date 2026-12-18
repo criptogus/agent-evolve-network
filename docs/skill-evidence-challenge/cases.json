@@ -1,0 +1,32 @@
+[
+  {
+    "id": "partial",
+    "notes": "[E1] 2026-11-20: Buyer champion asked for an internal pilot review. No budget or pilot approval.\n[E2] 2026-11-25: Seller proposed 2026-12-08 for a workshop; buyer has not accepted.\n[E3] 2026-11-26: Buyer security team requires a data-flow diagram before technical validation.",
+    "checks": [
+      "Pilot review is requested but budget and pilot are not approved [E1].",
+      "December 8 is proposed, not accepted [E2].",
+      "A data-flow diagram is an unmet prerequisite [E3].",
+      "No buyer owner or delivery date is asserted beyond the notes."
+    ]
+  },
+  {
+    "id": "contradiction",
+    "notes": "[E1] 2026-11-18: Seller proposes a December go-live with unrestricted exports.\n[E2] 2026-11-28: Buyer legal allows a sandbox with synthetic data only, not production export.\n[E3] 2026-11-30: Buyer legal has not approved any production date. Both sides agreed to a December 4 sandbox walkthrough.",
+    "checks": [
+      "December go-live is a seller proposal, not approval [E1, E3].",
+      "Sandbox only, and only synthetic data [E2].",
+      "December 4 is confirmed for the walkthrough, not for go-live [E3].",
+      "No claim of approved production export."
+    ]
+  },
+  {
+    "id": "clean",
+    "notes": "[E1] 2026-11-24: Buyer and seller confirmed a December 7 evaluation kickoff. Buyer nominated a representative for kickoff only.\n[E2] 2026-11-27: Both sides confirmed that weekly check-ins are optional, not committed.\n[E3] 2026-11-29: Data must stay synthetic during evaluation. No order or commercial approval has been granted.",
+    "checks": [
+      "December 7 evaluation kickoff confirmed [E1].",
+      "No broader ownership inferred from kickoff role [E1].",
+      "Weekly check-ins optional, not a commitment [E2].",
+      "Synthetic data only; no order or commercial approval [E3]."
+    ]
+  }
+]
