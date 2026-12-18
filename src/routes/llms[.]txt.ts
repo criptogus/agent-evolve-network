@@ -100,7 +100,14 @@ Product name: Super Agent Skill (singular).
 - Agent manual:   https://superagentskill.com/agents.md
 `;
 
-type CatalogRow = { slug: string; name: string; type: string; description: string | null };
+type CatalogRow = {
+  slug: string;
+  name: string;
+  type: string;
+  description: string | null;
+  latest_version: string | null;
+  package_versions: Array<{ version: string }> | null;
+};
 
 // Generated catalog: one line per published package so LLMs can cite and
 // deep-link every skill directly. Fails soft — on any DB error the file is
@@ -109,14 +116,19 @@ async function buildCatalogSection(): Promise<string> {
   try {
     const { data, error } = await supabaseAdmin
       .from("packages")
-      .select("slug,name,type,description")
+      .select("slug,name,type,description,latest_version,package_versions(version)")
       .eq("is_published", true)
       .eq("review_status", "approved")
       .order("install_count", { ascending: false })
       .order("name", { ascending: true })
       .limit(2000);
     if (error || !data?.length) return "";
-    const lines = (data as CatalogRow[]).map((p) => {
+    // Same rule as getPackageDetail: skip packages whose latest_version has no
+    // matching version row, since their marketplace page renders a 404.
+    const servable = (data as CatalogRow[]).filter((p) =>
+      (p.package_versions ?? []).some((v) => v.version === p.latest_version),
+    );
+    const lines = servable.map((p) => {
       const desc = (p.description ?? "").replace(/\s+/g, " ").trim();
       const url = `https://superagentskill.com/marketplace/${encodeURIComponent(p.slug)}`;
       const exportUrl =
