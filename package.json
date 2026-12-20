@@ -55,7 +55,8 @@
     "publish:business:sql": "node --experimental-strip-types scripts/prepare-business-publication.mjs",
     "check:business-publication": "node scripts/check-business-publication.mjs",
     "build:cli": "node scripts/build-cli.mjs",
-    "check:cli": "node scripts/build-cli.mjs --check"
+    "check:cli": "node scripts/build-cli.mjs --check",
+    "indexnow:submit": "node scripts/submit-indexnow.mjs"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^2.0.47",

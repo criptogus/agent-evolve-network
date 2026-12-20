@@ -90,6 +90,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "author", content: "Super Agent Skill" },
       { name: "google-site-verification", content: "_XaKwKLlTaHmSy8DgH5RB4dmOTlyKH0HYjcRylGuacQ" },
+      { name: "msvalidate.01", content: "A8C4A50285AEC3AED713F32C39060C27" },
       { property: "og:site_name", content: "Super Agent Skill" },
       { property: "og:title", content: "Super Agent Skill" },
       {
