@@ -3,9 +3,9 @@
 ## Search engine setup (2026-12-20)
 
 - [x] Google Search Console: `https://superagentskill.com/` is verified; the existing sitemap was downloaded with 750 submitted URLs and no errors or warnings.
-- [ ] Bing Webmaster Tools: domain added; verify ownership after the meta tag is published, then submit the sitemap.
-- [ ] IndexNow: publish the root key, validate the submission command, and send the initial sitemap URLs after publishing.
-- [ ] Founder attribution: verify the site-wide Gustavo Caetano link is present without `nofollow`.
+- [x] Bing Webmaster Tools: ownership verified and the published sitemap submitted successfully.
+- [x] IndexNow: root key is live and the provider accepted all 750 initial sitemap URLs with HTTP 200.
+- [x] Founder attribution: the published site-wide Gustavo Caetano link is present without `nofollow`.
 
 ## Traffic-data improvements (2026-12-16)
 
