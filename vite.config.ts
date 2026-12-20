@@ -7,6 +7,7 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { loadEnv } from "vite";
 import path from "node:path";
+import { workflowsPlugin } from "@lovable.dev/workflows-sdk/vite";
 
 // Force-inline Supabase publishable env into the client bundle.
 const env = loadEnv(process.env.NODE_ENV || "production", process.cwd(), "");
@@ -30,6 +31,7 @@ export default defineConfig({
     server: { entry: "server" },
   },
   vite: {
+    plugins: [workflowsPlugin()],
     define: {
       "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(SUPABASE_URL),
       "import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY": JSON.stringify(SUPABASE_PUBLISHABLE_KEY),

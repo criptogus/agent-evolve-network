@@ -5,6 +5,7 @@
 - [x] Google Search Console: `https://superagentskill.com/` is verified; the existing sitemap was downloaded with 750 submitted URLs and no errors or warnings.
 - [x] Bing Webmaster Tools: ownership verified and the published sitemap submitted successfully.
 - [x] IndexNow: root key is live and the provider accepted all 750 initial sitemap URLs with HTTP 200.
+- [x] Automatic IndexNow: hourly App Workflow detects changed URLs, establishes its baseline without resubmitting the catalog, and submits only later changes; schedules activate on publication.
 - [x] Founder attribution: the published site-wide Gustavo Caetano link is present without `nofollow`.
 
 ## Traffic-data improvements (2026-12-16)

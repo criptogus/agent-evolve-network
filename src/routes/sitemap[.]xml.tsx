@@ -3,6 +3,7 @@ import { supabaseAdmin as _supabaseAdmin } from "@/integrations/supabase/client.
 import { USE_CASES } from "@/lib/seo/use-cases";
 import { COMPARISONS } from "@/lib/seo/comparisons";
 import { listAgentSummaries } from "@/lib/agents/catalog";
+import { PLATFORM_BUILD_DATE } from "@/lib/version";
 
 const supabaseAdmin = _supabaseAdmin;
 
@@ -108,14 +109,21 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         const staticUrls: UrlEntry[] = STATIC_ROUTES.map((r) => ({
           loc: `${SITE}${r.path}`,
+          lastmod: PLATFORM_BUILD_DATE,
           priority: r.priority,
           changefreq: r.changefreq,
         }));
 
         const compareUrls: UrlEntry[] = [
-          { loc: `${SITE}/compare`, priority: 0.7, changefreq: "weekly" },
+          {
+            loc: `${SITE}/compare`,
+            lastmod: PLATFORM_BUILD_DATE,
+            priority: 0.7,
+            changefreq: "weekly",
+          },
           ...COMPARISONS.map((c) => ({
             loc: `${SITE}/compare/${c.slug}`,
+            lastmod: PLATFORM_BUILD_DATE,
             priority: 0.7,
             changefreq: "monthly",
           })),
@@ -123,12 +131,14 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         const useCaseUrls: UrlEntry[] = USE_CASES.map((u) => ({
           loc: `${SITE}/use-case/${u.vertical}/${u.task}`,
+          lastmod: PLATFORM_BUILD_DATE,
           priority: 0.65,
           changefreq: "weekly",
         }));
 
         const agentUrls: UrlEntry[] = listAgentSummaries().map((a) => ({
           loc: `${SITE}/agents/${encodeURIComponent(a.slug)}`,
+          lastmod: PLATFORM_BUILD_DATE,
           priority: 0.8,
           changefreq: "weekly",
         }));

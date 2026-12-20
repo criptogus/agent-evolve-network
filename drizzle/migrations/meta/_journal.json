@@ -15,6 +15,13 @@
       "when": 1795470735522,
       "tag": "0001_harden_selected_security_findings",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797730392376,
+      "tag": "0002_create_indexnow_state",
+      "breakpoints": true
     }
   ]
 }

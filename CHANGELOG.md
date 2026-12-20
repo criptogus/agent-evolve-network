@@ -11,6 +11,15 @@ Component artifacts are versioned and released independently via git tags:
 - **`super-agent` CLI** — `cli-v*` tags publish cross-platform binaries.
 - **`@superagentskill/sdk`** — versioned in `packages/sdk-ts/package.json`.
 
+## [0.10.0] — 2026-12-20 — *Genesis* (alpha) — Feature update
+
+### Changed
+
+- Add an hourly IndexNow App Workflow that submits only new, changed, and removed sitemap URLs
+- Connect Bing Webmaster Tools and IndexNow
+- Catalog search tool returns the real package page paths
+- Agent readiness: Link headers, API catalog, OpenAPI, MCP server card, skills index, ARD catalog, Content Signals and a WebMCP catalog search tool
+
 ## [0.9.27] — 2026-12-16 — *Genesis* (alpha) — Maintenance release
 
 ### Changed

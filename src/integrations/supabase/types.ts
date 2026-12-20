@@ -1338,6 +1338,28 @@ export type Database = {
         }
         Relationships: []
       }
+      indexnow_state: {
+        Row: {
+          created_at: string
+          id: string
+          updated_at: string
+          url_signatures: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id: string
+          updated_at?: string
+          url_signatures?: NonNullable<Json>
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          updated_at?: string
+          url_signatures?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       learnings: {
         Row: {
           applied_in_version_id: string | null
