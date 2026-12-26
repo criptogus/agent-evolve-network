@@ -1,5 +1,5 @@
 import { packageTypeEnum } from "@/lib/skills/schemas";
-import { toJson } from "@/lib/json";
+import { toJsonRequired } from "@/lib/json";
 import { errorField } from "@/lib/errors";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
@@ -77,7 +77,7 @@ export const processRequest = createServerFn({ method: "POST" })
         .update({
           status: "drafting",
           research_summary: research.summary,
-          research_sources: toJson(research.sources),
+          research_sources: toJsonRequired(research.sources),
         })
         .eq("id", data.id);
 

@@ -1,4 +1,4 @@
-import { toJson } from "@/lib/json";
+import { toJsonRequired } from "@/lib/json";
 import { errorField } from "@/lib/errors";
 import { createFileRoute } from "@tanstack/react-router";
 import { createHash, randomUUID } from "crypto";
@@ -178,7 +178,7 @@ export const Route = createFileRoute("/api/public/onboarding")({
               client_name: client_name ?? null,
               ua_family: cls.family,
               is_bot: cls.isBot,
-              evidence: toJson(evidence ?? {}),
+              evidence: toJsonRequired(evidence ?? {}),
             },
             { onConflict: "session_hash,step_id" },
           );

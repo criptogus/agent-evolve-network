@@ -11,6 +11,8 @@ import { TypingLines } from "@/components/site/Typewriter";
 import { TypeBadge } from "./marketplace.index";
 import type { Package, CompatibilityCheck } from "@/data/packages";
 import { getPackageDetail } from "@/lib/marketplace/detail.functions";
+import { getRelatedPackages } from "@/lib/marketplace/list.functions";
+import { PackageNextStep, RelatedPackages } from "@/components/marketplace/PackageNextStep";
 import {
   installPackageBySlug,
   uninstallPackageBySlug,
@@ -28,6 +30,7 @@ import { PackageGallery } from "@/components/marketplace/PackageGallery";
 import { PackagedExecutionInstructions } from "@/components/marketplace/PackagedExecutionInstructions";
 import { packagedExecution } from "@/lib/marketplace/package-execution";
 import { StatLine } from "@/components/marketplace/StatLine";
+import { buildProductJsonLd } from "@/lib/seo/product-jsonld";
 import {
   AGENT_PLUGINS_SITE,
   AGENT_PLUGINS_SPEC_VERSION,
@@ -40,19 +43,29 @@ import {
 
 export const Route = createFileRoute("/marketplace/$packageId")({
   loader: async ({ params }) => {
-    const result = await getPackageDetail({ data: { slug: params.packageId } });
+    // Related packages are a nice-to-have: never let them fail the page.
+    const [result, related] = await Promise.all([
+      getPackageDetail({ data: { slug: params.packageId } }),
+      getRelatedPackages({ data: { slug: params.packageId } }).catch(() => []),
+    ]);
     if (!result) throw notFound();
-    return { pkg: result.pkg };
+    return { pkg: result.pkg, related };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [] };
+    const summaries: Record<string, string> = {
+      "commission-modeler": "Compare sales compensation plans against historical quota attainment with Commission Modeler. Explore how different payout rules affect your sales team.",
+      "google-ads-search": "Plan high-intent Google Ads search campaigns with Google Ads Search Strategist. Organize keywords by theme, select match types and build focused ad groups.",
+      "token-cost-profiler": "Track input and output tokens, latency and cost per LLM request with Token Cost Profiler. Find which calls consume the most time and money in your AI workflow."
+    };
+    const description = summaries[params.packageId] ?? loaderData.pkg.description;
     const url = `https://superagentskill.com/marketplace/${params.packageId}`;
     return {
       meta: [
         { title: `${loaderData.pkg.name} — Super Agent Skill` },
-        { name: "description", content: loaderData.pkg.description },
+        { name: "description", content: description },
         { property: "og:title", content: `${loaderData.pkg.name} — Super Agent Skill` },
-        { property: "og:description", content: loaderData.pkg.description },
+        { property: "og:description", content: description },
         { property: "og:url", content: url },
         { property: "og:type", content: "product" },
       ],
@@ -60,14 +73,17 @@ export const Route = createFileRoute("/marketplace/$packageId")({
       scripts: [
         {
           type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Product",
-            name: loaderData.pkg.name,
-            description: loaderData.pkg.description,
-            url,
-            brand: { "@type": "Brand", name: loaderData.pkg.author ?? "Super Agent Skill" },
-          }),
+          children: JSON.stringify(
+            buildProductJsonLd({
+              name: loaderData.pkg.name,
+              description: loaderData.pkg.description,
+              url,
+              author: loaderData.pkg.author,
+              priceCredits: loaderData.pkg.priceCredits,
+              rating: loaderData.pkg.rating,
+              reviewCount: loaderData.pkg.reviews,
+            }),
+          ),
         },
       ],
     };
@@ -104,7 +120,7 @@ const SECTIONS = [
 ] as const;
 
 function PackageDetail() {
-  const { pkg } = Route.useLoaderData();
+  const { pkg, related } = Route.useLoaderData();
   const execution = packagedExecution(pkg);
   const { user } = useAuth();
   const requireAuth = useRequireAuth();
@@ -287,8 +303,16 @@ function PackageDetail() {
       </div>
 
       {/* Body — content column + sticky install/details sidebar */}
-      <section className="mx-auto grid max-w-7xl gap-10 px-6 py-10 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <section className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-10 px-6 py-10 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-14">
+          {!execution && (
+            <PackageNextStep
+              slug={pkg.id}
+              name={pkg.name}
+              free={!pkg.priceCredits}
+              signedIn={!!user}
+            />
+          )}
           <Section
             id="preview"
             title="Preview"
@@ -381,6 +405,8 @@ function PackageDetail() {
           <Section id="reviews" title="Reviews">
             <ReviewsSection slug={pkg.id} />
           </Section>
+
+          <RelatedPackages items={related} />
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-16 lg:self-start">
@@ -1140,6 +1166,7 @@ function InstallModal({
     (async () => {
       try {
         await installFn({ data: { slug: pkg.id, version } });
+        window.__lovableEvents?.track?.("project.package_installed", { surface: "package_page" });
         if (cancelled) return;
         await onInstalled?.();
         if (cancelled) return;

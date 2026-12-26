@@ -4,7 +4,7 @@ type Subscription = Stripe.Subscription & {
   current_period_start?: number;
   current_period_end?: number;
 };
-import { toJson } from "@/lib/json";
+import { toJsonRequired } from "@/lib/json";
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
@@ -126,7 +126,7 @@ async function logEvent(event: Stripe.Event, env: StripeEnv) {
       event_id: event.id ?? `${event.type}:${Date.now()}`,
       event_type: event.type,
       env,
-      payload: toJson(event),
+      payload: toJsonRequired(event),
       user_id: /^[0-9a-f-]{36}$/i.test(userId ?? "") ? userId : null,
     });
   // 23505 = duplicate event_id (Stripe retry) — expected, not an error.

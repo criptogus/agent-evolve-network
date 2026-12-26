@@ -1,7 +1,7 @@
 import { errorField } from "@/lib/errors";
 import { useCallback, useState } from "react";
 import { EmbeddedCheckoutProvider, EmbeddedCheckout } from "@stripe/react-stripe-js";
-import { getStripe, getStripeEnvironment } from "@/lib/stripe";
+import { getStripe, getStripeEnvironment, getStripeEnvironmentSafe } from "@/lib/stripe";
 import { createCheckoutSession } from "@/lib/payments.functions";
 
 interface Props {
@@ -39,6 +39,23 @@ export function StripeEmbeddedCheckout({
       throw new Error(message);
     }
   }, [priceId, quantity, adjustableQuantity, returnUrl]);
+
+  // A build without a usable payments token must not throw during render
+  // (that takes the whole page down) and must never fall back to live.
+  if (!getStripeEnvironmentSafe()) {
+    return (
+      <div
+        role="alert"
+        className="rounded-lg border border-border bg-muted p-4 text-sm text-foreground"
+      >
+        <p className="font-medium">Checkout is unavailable right now</p>
+        <p className="mt-1 text-muted-foreground">
+          Payments are not set up for this version of the site. No charge was made. Please try
+          again later.
+        </p>
+      </div>
+    );
+  }
 
   if (error) {
     return (

@@ -1,4 +1,4 @@
-import { toJson } from "@/lib/json";
+import { toJson, toJsonRequired } from "@/lib/json";
 import type { AppDatabaseClient } from "@/integrations/supabase/database";
 /**
  * Feedback after enrichment of any package (skill / playbook / soul / guardrail).
@@ -78,7 +78,7 @@ export async function createFeedbackRequest(
       version_id: args.versionId ?? null,
       source_user_id: args.sourceUserId ?? null,
       source: args.source ?? "ui",
-      context: toJson(args.context ?? {}),
+      context: toJsonRequired(args.context ?? {}),
     })
     .select("id, kind, package_id, expires_at")
     .single();

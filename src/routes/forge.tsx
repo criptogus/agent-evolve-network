@@ -1,3 +1,4 @@
+import { markOauthStarted } from "@/lib/telemetry/oauth-signup";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
@@ -39,7 +40,7 @@ export const Route = createFileRoute("/forge")({
       {
         name: "description",
         content:
-          "Proprietary AI to author, evaluate and evolve skills, playbooks, souls and guardrails.",
+          "Use SkillForge to write, evaluate and refine AI agent skills, playbooks and guardrails. Turn your workflow into reusable instructions for your agents.",
       },
     ],
   }),
@@ -97,6 +98,7 @@ function AuthGate() {
   };
 
   const google = async () => {
+    markOauthStarted("google");
     await supabase.auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo: `${window.location.origin}/forge` },

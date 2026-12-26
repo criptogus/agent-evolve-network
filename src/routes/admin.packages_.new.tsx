@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 
-export const Route = createFileRoute("/admin/packages/new")({
+export const Route = createFileRoute("/admin/packages_/new")({
   component: WizardPage,
 });
 

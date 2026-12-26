@@ -391,6 +391,20 @@ function WelcomePage() {
   const client = useMemo(() => CLIENTS.find((c) => c.id === active)!, [active]);
 
   useEffect(() => {
+    // Returning from a paid checkout: count it once per checkout session.
+    const id = search.session_id;
+    if (!id) return;
+    try {
+      const key = `sas_checkout_tracked_${id.slice(0, 80)}`;
+      if (window.sessionStorage.getItem(key)) return;
+      window.sessionStorage.setItem(key, "1");
+    } catch {
+      /* storage blocked: still count it */
+    }
+    window.__lovableEvents?.track?.("project.checkout_completed", { surface: "welcome" });
+  }, [search.session_id]);
+
+  useEffect(() => {
     // jump to step 2 if returning from checkout with session_id
     if (search.session_id && step === 1) setStep(1);
   }, [search.session_id, step]);

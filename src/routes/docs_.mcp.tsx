@@ -4,7 +4,7 @@ import { Footer } from "@/components/site/Footer";
 import { CodeBlock } from "@/components/site/CodeBlock";
 import { InstallButtons } from "@/components/site/InstallButtons";
 
-export const Route = createFileRoute("/docs/mcp")({
+export const Route = createFileRoute("/docs_/mcp")({
   head: () => ({
     meta: [
       { title: "MCP Reference — Super Agent Skill" },

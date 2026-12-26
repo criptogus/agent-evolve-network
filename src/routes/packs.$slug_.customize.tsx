@@ -20,7 +20,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/packs/$slug/customize")({
+export const Route = createFileRoute("/packs/$slug_/customize")({
   component: CustomizePack,
   head: ({ params }) => ({
     meta: [

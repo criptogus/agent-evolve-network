@@ -186,7 +186,7 @@ const ALIASES: Record<string, string> = {
   "codex-cli": "codex",
 };
 
-export const Route = createFileRoute("/connect/$client")({
+export const Route = createFileRoute("/connect_/$client")({
   loader: ({ params }) => {
     const id = (ALIASES[params.client] ?? params.client).toLowerCase();
     const profile = PROFILES[id];
@@ -250,6 +250,17 @@ function ConnectClientPage() {
           <code className="flex-1 break-all font-mono text-sm">{ENDPOINT}</code>
           <CopyButton value={ENDPOINT} />
         </div>
+
+        <Link
+          to="/connect/quick"
+          className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-primary/40 bg-primary/10 px-4 py-3 text-sm font-medium transition-colors hover:border-primary/60"
+        >
+          <span>
+            <span className="text-primary">⚡ Quick connect</span> — sign in once, get a free token
+            and configs with auth already injected.
+          </span>
+          <ArrowLeft className="h-4 w-4 rotate-180 text-muted-foreground" />
+        </Link>
 
         <ol className="mt-10 space-y-6">
           {profile.install.map((step, i) => (

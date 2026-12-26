@@ -1,9 +1,12 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import {
+  isSeatPrice,
+  resolveCheckoutQuantity,
   shouldEnableAdjustableQuantity,
-  validateCheckoutQuantity,
+  validateReturnUrl,
 } from "@/lib/checkout-quantity";
+import { pickPortalCustomer } from "@/lib/subscription-entitlements";
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
 
 export type CheckoutSessionResult = { clientSecret: string } | { error: string };
@@ -32,6 +35,8 @@ async function resolveOrCreateCustomer(
     });
     if (found.data.length) return found.data[0].id;
   }
+  // Search can lag a minute behind a new customer, so fall back to email to avoid
+  // splitting one buyer's Pro and Agent Pass across two customers.
   if (options.email) {
     const existing = await stripe.customers.list({ email: options.email, limit: 1 });
     if (existing.data.length) {
@@ -55,8 +60,21 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: CheckoutSessionInput) => {
     if (!/^[a-zA-Z0-9_-]+$/.test(data.priceId)) throw new Error("Invalid priceId");
-    const quantity = validateCheckoutQuantity(data.quantity);
-    return { ...data, quantity };
+    if (data.environment !== "sandbox" && data.environment !== "live") {
+      throw new Error("Invalid environment");
+    }
+    // Only seat-based prices can be bought in quantity; everything else is 1.
+    const quantity = resolveCheckoutQuantity(data.priceId, data.quantity);
+    const returnUrl = validateReturnUrl(data.returnUrl);
+    return {
+      priceId: data.priceId,
+      quantity,
+      ...(typeof data.adjustableQuantity === "boolean" && {
+        adjustableQuantity: data.adjustableQuantity,
+      }),
+      returnUrl,
+      environment: data.environment,
+    };
   })
   .handler(async ({ data, context }): Promise<CheckoutSessionResult> => {
     // Always derive identity from the verified session — never trust client input.
@@ -83,11 +101,13 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
       }
 
       const quantity = data.quantity || 1;
-      const adjustable = shouldEnableAdjustableQuantity({
-        priceId: data.priceId,
-        quantity,
-        adjustableQuantity: data.adjustableQuantity,
-      });
+      const adjustable =
+        isSeatPrice(data.priceId) &&
+        shouldEnableAdjustableQuantity({
+          priceId: data.priceId,
+          quantity,
+          adjustableQuantity: data.adjustableQuantity,
+        });
 
       const session = await stripe.checkout.sessions.create({
         line_items: [
@@ -122,27 +142,36 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
 
 export const createPortalSession = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { returnUrl?: string; environment: StripeEnv }) => data)
+  .inputValidator((data: { returnUrl?: string; environment: StripeEnv }) => {
+    if (data.environment !== "sandbox" && data.environment !== "live") {
+      throw new Error("Invalid environment");
+    }
+    return {
+      environment: data.environment,
+      ...(data.returnUrl !== undefined && { returnUrl: validateReturnUrl(data.returnUrl) }),
+    };
+  })
   .handler(async ({ data, context }): Promise<PortalSessionResult> => {
     const { supabase: _sbCtx, userId } = context;
     const supabase = _sbCtx;
 
-    const { data: sub, error } = await supabase
+    const { data: rows, error } = await supabase
       .from("subscriptions")
-      .select("stripe_customer_id")
+      .select("stripe_customer_id, price_id, status, current_period_end")
       .eq("user_id", userId)
       .eq("environment", data.environment)
       .order("created_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-    if (error || !sub?.stripe_customer_id) {
+      .limit(20);
+    // Open the portal for the billing account that holds the plan being paid for.
+    const customerId = pickPortalCustomer(rows ?? []);
+    if (error || !customerId) {
       return { error: "No billing account found for this environment yet." };
     }
 
     try {
       const stripe = createStripeClient(data.environment);
       const portal = await stripe.billingPortal.sessions.create({
-        customer: sub.stripe_customer_id as string,
+        customer: customerId,
         ...(data.returnUrl && { return_url: data.returnUrl }),
       });
       return { url: portal.url };

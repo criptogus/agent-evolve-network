@@ -6,8 +6,9 @@ import { supabase } from "@/integrations/supabase/client";
 
 /**
  * Discreet status banner that tells the user, at a glance, whether they have
- * accepted the Terms + Contributor IP Assignment, and which actions are
- * still locked behind those gates.
+ * accepted the Terms, and which actions are still locked behind them. The
+ * Contributor IP Assignment is not part of this gate: it is accepted per skill
+ * when the author submits it for marketplace listing.
  *
  * Read-only — never blocks UI. Renders nothing once everything is accepted.
  */
@@ -57,9 +58,10 @@ export function TermsStatusBanner({ className = "" }: { className?: string }) {
     accepted_terms_at?: string | null;
     accepted_ip_assignment?: boolean | null;
   };
+  // The Contributor IP Assignment is accepted per skill when submitting it for listing,
+  // so using the marketplace needs the Terms only.
   const acceptedTerms = Boolean(meta.accepted_terms_at) || justAccepted;
-  const acceptedIp = Boolean(meta.accepted_ip_assignment) || justAccepted;
-  const allAccepted = acceptedTerms && acceptedIp;
+  const allAccepted = acceptedTerms;
 
   if (allAccepted) {
     return (
@@ -72,23 +74,18 @@ export function TermsStatusBanner({ className = "" }: { className?: string }) {
       >
         <span className="size-1.5 rounded-full bg-signal" />
         <span className="font-mono uppercase tracking-wider text-signal">Account ready</span>
-        <span>
-          Terms &amp; IP Assignment accepted — install, customize and auto-create unlocked.
-        </span>
+        <span>Terms accepted — install, customize and auto-create unlocked.</span>
       </div>
     );
   }
 
-  const missing: string[] = [];
-  if (!acceptedTerms) missing.push("Terms of Service");
-  if (!acceptedIp) missing.push("Contributor IP Assignment");
+  const missing: string[] = ["Terms of Service"];
 
   async function acceptNow() {
     setAccepting(true);
     const { error } = await supabase.auth.updateUser({
       data: {
         accepted_terms_at: new Date().toISOString(),
-        accepted_ip_assignment: true,
       },
     });
     setAccepting(false);

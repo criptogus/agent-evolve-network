@@ -39,6 +39,14 @@ import {
 export { AuthorLink };
 
 export const Route = createFileRoute("/marketplace/")({
+  // Loaded before render so every package link is in the HTML crawlers receive.
+  loader: () => listMarketplace(),
+  errorComponent: () => (
+    <MarketplaceMessage title="Couldn't load the registry" body="Please refresh the page." />
+  ),
+  notFoundComponent: () => (
+    <MarketplaceMessage title="Page not found" body="This page doesn't exist." />
+  ),
   head: () => ({
     meta: [
       { title: "Marketplace — Super Agent Skill" },
@@ -184,11 +192,32 @@ const QUICK_FILTERS: {
   },
 ];
 
+/** Cards included in the server-rendered HTML; every package is still linked from the A–Z index. */
+const FIRST_RENDER_CARDS = 48;
+
+function MarketplaceMessage({ title, body }: { title: string; body: string }) {
+  return (
+    <div className="min-h-screen bg-background">
+      <Nav />
+      <div className="mx-auto max-w-3xl px-6 py-24 text-center">
+        <h1 className="text-2xl font-semibold">{title}</h1>
+        <p className="mt-2 text-muted-foreground">{body}</p>
+        <Link to="/" className="mt-4 inline-block text-primary">
+          Back to home →
+        </Link>
+      </div>
+      <Footer />
+    </div>
+  );
+}
+
 function Marketplace() {
   const fetchFn = useServerFn(listMarketplace);
+  const initial = Route.useLoaderData();
   const { data, isLoading, isError } = useQuery({
     queryKey: ["marketplace"],
     queryFn: () => fetchFn(),
+    initialData: initial,
     staleTime: 60_000,
   });
 
@@ -211,6 +240,15 @@ function Marketplace() {
 
   const items = data?.items ?? [];
   const verticals = data?.verticals ?? [];
+
+  // The server sends only the first cards (a full grid is several MB of HTML,
+  // more than crawlers index); the rest appear as soon as the page is interactive.
+  const [showAll, setShowAll] = useState(false);
+  useEffect(() => setShowAll(true), []);
+  const allByName = useMemo(
+    () => [...items].sort((x, y) => x.name.localeCompare(y.name, "en")),
+    [items],
+  );
 
   function toggleTag(v: string) {
     setVerticalGroup("all");
@@ -722,12 +760,36 @@ function Marketplace() {
             </div>
           )}
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {filtered.map((p: MarketplaceItem) => (
-              <PackageCard key={p.id} p={p} />
-            ))}
+            {(showAll ? filtered : filtered.slice(0, FIRST_RENDER_CARDS)).map(
+              (p: MarketplaceItem) => (
+                <PackageCard key={p.id} p={p} />
+              ),
+            )}
           </div>
         </div>
       </section>
+      {allByName.length > 0 && (
+        <section className="mx-auto max-w-7xl px-6 pb-16">
+          <details className="rounded-xl border border-border bg-card p-5">
+            <summary className="cursor-pointer text-sm font-medium">
+              All packages A–Z ({allByName.length.toLocaleString("en-US")})
+            </summary>
+            <ul className="mt-4 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2 lg:grid-cols-4">
+              {allByName.map((p) => (
+                <li key={p.id} className="min-w-0 truncate">
+                  <Link
+                    to="/marketplace/$packageId"
+                    params={{ packageId: p.slug }}
+                    className="text-muted-foreground hover:text-primary hover:underline"
+                  >
+                    {p.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </section>
+      )}
       <Footer />
     </div>
   );

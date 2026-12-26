@@ -10,6 +10,10 @@ const FAQ_DESCRIPTION =
 /** Plain-text mirror of the visible Q&A pairs, used for FAQPage JSON-LD. */
 const FAQ_PLAIN: Array<{ q: string; a: string }> = [
   {
+    q: "Does creating an account or subscribing to Pro assign anything?",
+    a: "No. Your account, private drafts and the agents you build stay yours. The §6.1 assignment applies only to a skill you submit for listing on the public marketplace, and you accept it in a separate step each time you submit.",
+  },
+  {
     q: "What exactly happens when I submit a skill, playbook, soul or guardrail?",
     a: "Your submission enters our Forge Loop — Drafter, Judge, Critic, Red Team. We may keep it as-is, rewrite it for clarity, merge it with related work, split it, or use it as training signal. Per Terms §6.1 the resulting artefact is owned by Super Agent Skill, Inc.",
   },
@@ -31,7 +35,7 @@ const FAQ_PLAIN: Array<{ q: string; a: string }> = [
   },
   {
     q: "What if my submission is rejected?",
-    a: "Rejected submissions are not published, but the §6.1 assignment still applies to whatever you uploaded. We may retain it for moderation logs and review-model training, and will not publish rejected work under your name without consent.",
+    a: "Rejected submissions are not published, but the §6.1 assignment still applies to what you submitted for listing. We may retain it for moderation logs and review-model training, and will not publish rejected work under your name without consent.",
   },
   {
     q: "Can I delete my contributions later?",
@@ -85,6 +89,19 @@ export const Route = createFileRoute("/contributor-faq")({
 type Item = { q: string; a: React.ReactNode };
 
 const ITEMS: Item[] = [
+  {
+    q: "Does creating an account or subscribing to Pro assign anything?",
+    a: (
+      <>
+        No. Your account, private drafts and the agents you build stay yours. The assignment in{" "}
+        <Link to="/terms" hash="contributor-ip" className="text-primary hover:underline">
+          §6.1
+        </Link>{" "}
+        applies only to a skill you submit for listing on the public marketplace, and you accept it
+        in a separate step each time you submit.
+      </>
+    ),
+  },
   {
     q: "What exactly happens when I submit a skill, playbook, soul or guardrail?",
     a: (
@@ -162,9 +179,9 @@ const ITEMS: Item[] = [
     q: "What if my submission is rejected?",
     a: (
       <>
-        Rejected submissions are not published, but the assignment in §6.1 still applies to whatever
-        you uploaded. We may retain the content for moderation logs and to train our review models.
-        We will not publish rejected work under your name without your consent.
+        Rejected submissions are not published, but the assignment in §6.1 still applies to what you
+        submitted for listing. We may retain the content for moderation logs and to train our review
+        models. We will not publish rejected work under your name without your consent.
       </>
     ),
   },

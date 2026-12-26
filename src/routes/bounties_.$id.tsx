@@ -20,7 +20,7 @@ type Bounty = {
   winning_package_id: string | null;
 };
 
-export const Route = createFileRoute("/bounties/$id")({
+export const Route = createFileRoute("/bounties_/$id")({
   loader: async ({ params }) => {
     const { data, error } = await supabaseAdmin
       .from("skill_bounties")

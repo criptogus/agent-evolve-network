@@ -11,3 +11,10 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 export function recordOf(value: unknown): Record<string, unknown> {
   return isRecord(value) ? value : {};
 }
+
+/** For NOT NULL json columns: same as toJson, but rejects a JSON null. */
+export function toJsonRequired(value: unknown): NonNullable<Json> {
+  const json = toJson(value);
+  if (json === null) throw new TypeError("Value cannot be JSON null for a required column");
+  return json;
+}

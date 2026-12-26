@@ -3,6 +3,7 @@ import { z } from "zod";
 import { supabaseAdmin as _supabaseAdmin } from "@/integrations/supabase/client.server";
 const supabaseAdmin = _supabaseAdmin;
 import { hashToken } from "./tokens.server";
+import { touchMcpToken } from "@/lib/auth/token-activity.server";
 
 export const validateMcpToken = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => z.object({ token: z.string().min(8) }).parse(d))
@@ -22,11 +23,7 @@ export const validateMcpToken = createServerFn({ method: "POST" })
     if (!row) {
       return { ok: false as const, reason: "Token not recognized or revoked." };
     }
-    // touch last_used_at (non-blocking, ignore failures)
-    await supabaseAdmin
-      .from("mcp_tokens")
-      .update({ last_used_at: new Date().toISOString() })
-      .eq("id", row.id);
+    await touchMcpToken(supabaseAdmin, row);
     return {
       ok: true as const,
       name: row.name,

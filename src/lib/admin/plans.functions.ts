@@ -1,4 +1,4 @@
-import { toJson } from "@/lib/json";
+import { toJsonRequired } from "@/lib/json";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { supabase as anon } from "@/integrations/supabase/client";
@@ -23,7 +23,9 @@ const PlanInput = z.object({
 export const listPlansPublic = createServerFn({ method: "GET" }).handler(async () => {
   const { data, error } = await anon
     .from("plans")
-    .select("*")
+    .select(
+      "id,slug,name,monthly_runs_limit,max_installed_packages,price_cents,features,sort_order,monthly_credits",
+    )
     .order("sort_order", { ascending: true });
   if (error) throw new Response(error.message, { status: 500 });
   return {
@@ -34,13 +36,27 @@ export const listPlansPublic = createServerFn({ method: "GET" }).handler(async (
   };
 });
 
+// Admin listing must include internal plans without publishing them anonymously.
+export const listPlansAdmin = createServerFn({ method: "GET" })
+  .middleware([requireAdmin])
+  .handler(async ({ context }) => {
+    const { data, error } = await context.supabase.from("plans").select("*").order("sort_order");
+    if (error) throw new Response(error.message, { status: 500 });
+    return {
+      plans: (data ?? []).map((plan) => ({
+        ...plan,
+        features: z.array(z.string()).parse(plan.features),
+      })),
+    };
+  });
+
 export const upsertPlan = createServerFn({ method: "POST" })
   .middleware([requireAdmin])
   .inputValidator((d: unknown) => PlanInput.parse(d))
   .handler(async ({ data, context }) => {
     const { supabase: _sbCtx } = context;
     const supabase = _sbCtx;
-    const payload = { ...data, features: toJson(data.features) };
+    const payload = { ...data, features: toJsonRequired(data.features) };
     const { data: row, error } = await supabase
       .from("plans")
       .upsert(payload, { onConflict: "slug" })

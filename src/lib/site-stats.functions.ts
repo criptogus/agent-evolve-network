@@ -2,6 +2,7 @@ import type { Row } from "@/integrations/supabase/database";
 import { createServerFn } from "@tanstack/react-start";
 import { supabaseAdmin as _supabaseAdmin } from "@/integrations/supabase/client.server";
 import { SITE_STATS, TOTAL_PACKAGES } from "@/lib/site-stats";
+import { createTtlCache } from "@/lib/cache/ttl-cache";
 
 const supabaseAdmin = _supabaseAdmin;
 
@@ -67,7 +68,18 @@ export async function fetchLiveSiteStats(): Promise<LiveSiteStats> {
   }
 }
 
+// The homepage asks for these on every visit; four count queries are too slow
+// to repeat each time and the numbers move a few times a day at most.
+const statsCache = createTtlCache<LiveSiteStats>(10 * 60 * 1000, { max: 1 });
+
 /** Loader-friendly server function: `const stats = await getLiveSiteStats()`. */
 export const getLiveSiteStats = createServerFn({ method: "GET" }).handler(
-  async (): Promise<LiveSiteStats> => fetchLiveSiteStats(),
+  async (): Promise<LiveSiteStats> => {
+    const fresh = statsCache.get("stats");
+    if (fresh) return fresh;
+    const stats = await fetchLiveSiteStats();
+    // Never keep the static fallback: retry the live numbers on the next visit.
+    if (stats.live) statsCache.set("stats", stats);
+    return stats;
+  },
 );

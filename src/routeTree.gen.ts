@@ -55,6 +55,8 @@ import { Route as UploadRouteImport } from './routes/upload'
 import { Route as UseCasesRouteImport } from './routes/use-cases'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as WhitepaperRouteImport } from './routes/whitepaper'
+import { Route as DotwellKnownAiCatalogDotjsonRouteImport } from './routes/[.]well-known.ai-catalog[.]json'
+import { Route as DotwellKnownApiCatalogRouteImport } from './routes/[.]well-known.api-catalog'
 import { Route as DotwellKnownOauthAuthorizationServerRouteImport } from './routes/[.]well-known.oauth-authorization-server'
 import { Route as DotwellKnownOauthProtectedResourceRouteImport } from './routes/[.]well-known.oauth-protected-resource'
 import { Route as DotwellKnownSecurityDottxtRouteImport } from './routes/[.]well-known.security[.]txt'
@@ -80,6 +82,7 @@ import { Route as AdminCrmRouteImport } from './routes/admin.crm'
 import { Route as AdminCurationRouteImport } from './routes/admin.curation'
 import { Route as AdminCustomersRouteImport } from './routes/admin.customers'
 import { Route as AdminFunnelRouteImport } from './routes/admin.funnel'
+import { Route as AdminMatchBenchmarkRouteImport } from './routes/admin.match-benchmark'
 import { Route as AdminMetaAdsPackRouteImport } from './routes/admin.meta-ads-pack'
 import { Route as AdminPackagesRouteImport } from './routes/admin.packages'
 import { Route as AdminPaymentsHealthRouteImport } from './routes/admin.payments-health'
@@ -98,14 +101,15 @@ import { Route as AgentsNewRouteImport } from './routes/agents.new'
 import { Route as ApiMcpRouteImport } from './routes/api/mcp'
 import { Route as ApiReviewRouteImport } from './routes/api/review'
 import { Route as ApiTelemetryRouteImport } from './routes/api/telemetry'
-import { Route as BountiesIdRouteImport } from './routes/bounties.$id'
-import { Route as BountiesNewRouteImport } from './routes/bounties.new'
+import { Route as BountiesIdRouteImport } from './routes/bounties_.$id'
+import { Route as BountiesNewRouteImport } from './routes/bounties_.new'
 import { Route as CollectionsIndexRouteImport } from './routes/collections.index'
 import { Route as CollectionsSlugRouteImport } from './routes/collections.$slug'
 import { Route as CompareIndexRouteImport } from './routes/compare.index'
 import { Route as ComparePairRouteImport } from './routes/compare.$pair'
-import { Route as ConnectClientRouteImport } from './routes/connect.$client'
-import { Route as DocsMcpRouteImport } from './routes/docs.mcp'
+import { Route as ConnectClientRouteImport } from './routes/connect_.$client'
+import { Route as ConnectQuickRouteImport } from './routes/connect_.quick'
+import { Route as DocsMcpRouteImport } from './routes/docs_.mcp'
 import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
 import { Route as LegalDisclaimersRouteImport } from './routes/legal.disclaimers'
 import { Route as MarketplaceIndexRouteImport } from './routes/marketplace.index'
@@ -120,9 +124,11 @@ import { Route as PacksSlugRouteImport } from './routes/packs.$slug'
 import { Route as RunSlugRouteImport } from './routes/run.$slug'
 import { Route as SoulsSlugRouteImport } from './routes/souls.$slug'
 import { Route as UHandleRouteImport } from './routes/u.$handle'
+import { Route as DotwellKnownAgentSkillsIndexDotjsonRouteImport } from './routes/[.]well-known.agent-skills.index[.]json'
+import { Route as DotwellKnownMcpServerCardDotjsonRouteImport } from './routes/[.]well-known.mcp.server-card[.]json'
 import { Route as AdminImportGithubRouteImport } from './routes/admin.import.github'
 import { Route as AdminImportMarkdownRouteImport } from './routes/admin.import.markdown'
-import { Route as AdminPackagesNewRouteImport } from './routes/admin.packages.new'
+import { Route as AdminPackagesNewRouteImport } from './routes/admin.packages_.new'
 import { Route as AgentsBuildIdRouteImport } from './routes/agents.build.$id'
 import { Route as ApiAdminAiGatewayProbeRouteImport } from './routes/api/admin/ai-gateway-probe'
 import { Route as ApiJobsDrainUploadQueueRouteImport } from './routes/api/jobs/drain-upload-queue'
@@ -134,6 +140,7 @@ import { Route as ApiPublicDiagRouteImport } from './routes/api/public/diag'
 import { Route as ApiPublicInstallDothermesDotshRouteImport } from './routes/api/public/install[.]hermes[.]sh'
 import { Route as ApiPublicMcpRouteImport } from './routes/api/public/mcp'
 import { Route as ApiPublicOnboardingRouteImport } from './routes/api/public/onboarding'
+import { Route as ApiPublicOpenapiDotjsonRouteImport } from './routes/api/public/openapi[.]json'
 import { Route as ApiPublicPackagesRouteImport } from './routes/api/public/packages'
 import { Route as ApiPublicPluginsDotjsonRouteImport } from './routes/api/public/plugins[.]json'
 import { Route as ApiPublicReviewRouteImport } from './routes/api/public/review'
@@ -142,11 +149,12 @@ import { Route as ApiPublicSigningKeyDotpemRouteImport } from './routes/api/publ
 import { Route as ApiPublicSigningKeysDotjsonRouteImport } from './routes/api/public/signing-keys[.]json'
 import { Route as ApiPublicTelemetryRouteImport } from './routes/api/public/telemetry'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
-import { Route as ForgeReportSlugRouteImport } from './routes/forge.report.$slug'
+import { Route as ForgeReportSlugRouteImport } from './routes/forge_.report.$slug'
 import { Route as LovableEmailSuppressionRouteImport } from './routes/lovable/email/suppression'
 import { Route as MarketplaceTrustSlugRouteImport } from './routes/marketplace.trust.$slug'
-import { Route as PacksSlugCustomizeRouteImport } from './routes/packs.$slug.customize'
+import { Route as PacksSlugCustomizeRouteImport } from './routes/packs.$slug_.customize'
 import { Route as UseCaseVerticalTaskRouteImport } from './routes/use-case.$vertical.$task'
+import { Route as DotwellKnownAgentSkillsSuperAgentSkillSKILLDotmdRouteImport } from './routes/[.]well-known.agent-skills.super-agent-skill.SKILL[.]md'
 import { Route as DotwellKnownOauthAuthorizationServerApiMcpRouteImport } from './routes/[.]well-known.oauth-authorization-server.api.mcp'
 import { Route as DotwellKnownOauthProtectedResourceApiMcpRouteImport } from './routes/[.]well-known.oauth-protected-resource.api.mcp'
 import { Route as ApiBadgesCertifiedChar123idChar125DotsvgRouteImport } from './routes/api/badges.certified.{$id}[.]svg'
@@ -174,6 +182,7 @@ import { Route as ApiPublicPluginsSlugDotzipRouteImport } from './routes/api/pub
 import { Route as ApiPublicReviewBatchRouteImport } from './routes/api/public/review.batch'
 import { Route as ApiSkillsSlugExportRouteImport } from './routes/api/skills.$slug.export'
 import { Route as ApiSkillsSlugExportDotmdRouteImport } from './routes/api/skills.$slug.export[.]md'
+import { Route as ApiWorkflowsWorkflowIdStepsRouteImport } from './routes/api/workflows/$workflowId/steps'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
@@ -421,6 +430,17 @@ const WhitepaperRoute = WhitepaperRouteImport.update({
   path: '/whitepaper',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DotwellKnownAiCatalogDotjsonRoute =
+  DotwellKnownAiCatalogDotjsonRouteImport.update({
+    id: '/.well-known/ai-catalog.json',
+    path: '/.well-known/ai-catalog.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DotwellKnownApiCatalogRoute = DotwellKnownApiCatalogRouteImport.update({
+  id: '/.well-known/api-catalog',
+  path: '/.well-known/api-catalog',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DotwellKnownOauthAuthorizationServerRoute =
   DotwellKnownOauthAuthorizationServerRouteImport.update({
     id: '/.well-known/oauth-authorization-server',
@@ -549,6 +569,11 @@ const AdminFunnelRoute = AdminFunnelRouteImport.update({
   path: '/funnel',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminMatchBenchmarkRoute = AdminMatchBenchmarkRouteImport.update({
+  id: '/match-benchmark',
+  path: '/match-benchmark',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminMetaAdsPackRoute = AdminMetaAdsPackRouteImport.update({
   id: '/meta-ads-pack',
   path: '/meta-ads-pack',
@@ -640,14 +665,14 @@ const ApiTelemetryRoute = ApiTelemetryRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const BountiesIdRoute = BountiesIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => BountiesRoute,
+  id: '/bounties_/$id',
+  path: '/bounties/$id',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const BountiesNewRoute = BountiesNewRouteImport.update({
-  id: '/new',
-  path: '/new',
-  getParentRoute: () => BountiesRoute,
+  id: '/bounties_/new',
+  path: '/bounties/new',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const CollectionsIndexRoute = CollectionsIndexRouteImport.update({
   id: '/collections/',
@@ -670,14 +695,19 @@ const ComparePairRoute = ComparePairRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConnectClientRoute = ConnectClientRouteImport.update({
-  id: '/$client',
-  path: '/$client',
-  getParentRoute: () => ConnectRoute,
+  id: '/connect_/$client',
+  path: '/connect/$client',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConnectQuickRoute = ConnectQuickRouteImport.update({
+  id: '/connect_/quick',
+  path: '/connect/quick',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const DocsMcpRoute = DocsMcpRouteImport.update({
-  id: '/mcp',
-  path: '/mcp',
-  getParentRoute: () => DocsRoute,
+  id: '/docs_/mcp',
+  path: '/docs/mcp',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const EmailUnsubscribeRoute = EmailUnsubscribeRouteImport.update({
   id: '/email/unsubscribe',
@@ -749,6 +779,18 @@ const UHandleRoute = UHandleRouteImport.update({
   path: '/u/$handle',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DotwellKnownAgentSkillsIndexDotjsonRoute =
+  DotwellKnownAgentSkillsIndexDotjsonRouteImport.update({
+    id: '/.well-known/agent-skills/index.json',
+    path: '/.well-known/agent-skills/index.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DotwellKnownMcpServerCardDotjsonRoute =
+  DotwellKnownMcpServerCardDotjsonRouteImport.update({
+    id: '/.well-known/mcp/server-card.json',
+    path: '/.well-known/mcp/server-card.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AdminImportGithubRoute = AdminImportGithubRouteImport.update({
   id: '/import/github',
   path: '/import/github',
@@ -760,9 +802,9 @@ const AdminImportMarkdownRoute = AdminImportMarkdownRouteImport.update({
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminPackagesNewRoute = AdminPackagesNewRouteImport.update({
-  id: '/new',
-  path: '/new',
-  getParentRoute: () => AdminPackagesRoute,
+  id: '/packages_/new',
+  path: '/packages/new',
+  getParentRoute: () => AdminRoute,
 } as any)
 const AgentsBuildIdRoute = AgentsBuildIdRouteImport.update({
   id: '/agents/build/$id',
@@ -821,6 +863,11 @@ const ApiPublicOnboardingRoute = ApiPublicOnboardingRouteImport.update({
   path: '/api/public/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicOpenapiDotjsonRoute = ApiPublicOpenapiDotjsonRouteImport.update({
+  id: '/api/public/openapi.json',
+  path: '/api/public/openapi.json',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicPackagesRoute = ApiPublicPackagesRouteImport.update({
   id: '/api/public/packages',
   path: '/api/public/packages',
@@ -864,9 +911,9 @@ const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForgeReportSlugRoute = ForgeReportSlugRouteImport.update({
-  id: '/report/$slug',
-  path: '/report/$slug',
-  getParentRoute: () => ForgeRoute,
+  id: '/forge_/report/$slug',
+  path: '/forge/report/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const LovableEmailSuppressionRoute = LovableEmailSuppressionRouteImport.update({
   id: '/lovable/email/suppression',
@@ -879,15 +926,21 @@ const MarketplaceTrustSlugRoute = MarketplaceTrustSlugRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const PacksSlugCustomizeRoute = PacksSlugCustomizeRouteImport.update({
-  id: '/customize',
-  path: '/customize',
-  getParentRoute: () => PacksSlugRoute,
+  id: '/packs/$slug_/customize',
+  path: '/packs/$slug/customize',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const UseCaseVerticalTaskRoute = UseCaseVerticalTaskRouteImport.update({
   id: '/use-case/$vertical/$task',
   path: '/use-case/$vertical/$task',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DotwellKnownAgentSkillsSuperAgentSkillSKILLDotmdRoute =
+  DotwellKnownAgentSkillsSuperAgentSkillSKILLDotmdRouteImport.update({
+    id: '/.well-known/agent-skills/super-agent-skill/SKILL.md',
+    path: '/.well-known/agent-skills/super-agent-skill/SKILL.md',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const DotwellKnownOauthAuthorizationServerApiMcpRoute =
   DotwellKnownOauthAuthorizationServerApiMcpRouteImport.update({
     id: '/api/mcp',
@@ -1034,6 +1087,12 @@ const ApiSkillsSlugExportDotmdRoute =
     path: '/api/skills/$slug/export.md',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiWorkflowsWorkflowIdStepsRoute =
+  ApiWorkflowsWorkflowIdStepsRouteImport.update({
+    id: '/api/workflows/$workflowId/steps',
+    path: '/api/workflows/$workflowId/steps',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
   id: '/lovable/email/auth/preview',
   path: '/lovable/email/auth/preview',
@@ -1131,19 +1190,19 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/agents.md': typeof AgentsDotmdRoute
-  '/bounties': typeof BountiesRouteWithChildren
+  '/bounties': typeof BountiesRoute
   '/certify': typeof CertifyRoute
   '/community': typeof CommunityRoute
-  '/connect': typeof ConnectRouteWithChildren
+  '/connect': typeof ConnectRoute
   '/contributor-faq': typeof ContributorFaqRoute
   '/curriculum': typeof CurriculumRoute
   '/diagnose': typeof DiagnoseRoute
   '/discover': typeof DiscoverRoute
-  '/docs': typeof DocsRouteWithChildren
+  '/docs': typeof DocsRoute
   '/enterprise': typeof EnterpriseRoute
   '/evaluation': typeof EvaluationRoute
   '/evidence': typeof EvidenceRoute
-  '/forge': typeof ForgeRouteWithChildren
+  '/forge': typeof ForgeRoute
   '/generate': typeof GenerateRoute
   '/home': typeof HomeRoute
   '/how-it-works': typeof HowItWorksRoute
@@ -1173,6 +1232,8 @@ export interface FileRoutesByFullPath {
   '/use-cases': typeof UseCasesRoute
   '/welcome': typeof WelcomeRoute
   '/whitepaper': typeof WhitepaperRoute
+  '/.well-known/ai-catalog.json': typeof DotwellKnownAiCatalogDotjsonRoute
+  '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
   '/.well-known/oauth-authorization-server': typeof DotwellKnownOauthAuthorizationServerRouteWithChildren
   '/.well-known/oauth-protected-resource': typeof DotwellKnownOauthProtectedResourceRouteWithChildren
   '/.well-known/security.txt': typeof DotwellKnownSecurityDottxtRoute
@@ -1197,8 +1258,9 @@ export interface FileRoutesByFullPath {
   '/admin/curation': typeof AdminCurationRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/funnel': typeof AdminFunnelRoute
+  '/admin/match-benchmark': typeof AdminMatchBenchmarkRoute
   '/admin/meta-ads-pack': typeof AdminMetaAdsPackRoute
-  '/admin/packages': typeof AdminPackagesRouteWithChildren
+  '/admin/packages': typeof AdminPackagesRoute
   '/admin/payments-health': typeof AdminPaymentsHealthRoute
   '/admin/plans': typeof AdminPlansRoute
   '/admin/plugins': typeof AdminPluginsRoute
@@ -1219,6 +1281,7 @@ export interface FileRoutesByFullPath {
   '/collections/$slug': typeof CollectionsSlugRoute
   '/compare/$pair': typeof ComparePairRoute
   '/connect/$client': typeof ConnectClientRoute
+  '/connect/quick': typeof ConnectQuickRoute
   '/docs/mcp': typeof DocsMcpRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/legal/disclaimers': typeof LegalDisclaimersRoute
@@ -1228,7 +1291,7 @@ export interface FileRoutesByFullPath {
   '/marketplace/rankings': typeof MarketplaceRankingsRoute
   '/oauth/authorize': typeof OauthAuthorizeRoute
   '/oauth/success': typeof OauthSuccessRoute
-  '/packs/$slug': typeof PacksSlugRouteWithChildren
+  '/packs/$slug': typeof PacksSlugRoute
   '/run/$slug': typeof RunSlugRoute
   '/souls/$slug': typeof SoulsSlugRoute
   '/u/$handle': typeof UHandleRoute
@@ -1238,6 +1301,8 @@ export interface FileRoutesByFullPath {
   '/compare/': typeof CompareIndexRoute
   '/marketplace/': typeof MarketplaceIndexRoute
   '/packs/': typeof PacksIndexRoute
+  '/.well-known/agent-skills/index.json': typeof DotwellKnownAgentSkillsIndexDotjsonRoute
+  '/.well-known/mcp/server-card.json': typeof DotwellKnownMcpServerCardDotjsonRoute
   '/admin/import/github': typeof AdminImportGithubRoute
   '/admin/import/markdown': typeof AdminImportMarkdownRoute
   '/admin/packages/new': typeof AdminPackagesNewRoute
@@ -1252,6 +1317,7 @@ export interface FileRoutesByFullPath {
   '/api/public/install.hermes.sh': typeof ApiPublicInstallDothermesDotshRoute
   '/api/public/mcp': typeof ApiPublicMcpRouteWithChildren
   '/api/public/onboarding': typeof ApiPublicOnboardingRoute
+  '/api/public/openapi.json': typeof ApiPublicOpenapiDotjsonRoute
   '/api/public/packages': typeof ApiPublicPackagesRouteWithChildren
   '/api/public/plugins.json': typeof ApiPublicPluginsDotjsonRoute
   '/api/public/review': typeof ApiPublicReviewRouteWithChildren
@@ -1265,6 +1331,7 @@ export interface FileRoutesByFullPath {
   '/marketplace/trust/$slug': typeof MarketplaceTrustSlugRoute
   '/packs/$slug/customize': typeof PacksSlugCustomizeRoute
   '/use-case/$vertical/$task': typeof UseCaseVerticalTaskRoute
+  '/.well-known/agent-skills/super-agent-skill/SKILL.md': typeof DotwellKnownAgentSkillsSuperAgentSkillSKILLDotmdRoute
   '/.well-known/oauth-authorization-server/api/mcp': typeof DotwellKnownOauthAuthorizationServerApiMcpRoute
   '/.well-known/oauth-protected-resource/api/mcp': typeof DotwellKnownOauthProtectedResourceApiMcpRoute
   '/api/badges/certified/{$id}.svg': typeof ApiBadgesCertifiedChar123idChar125DotsvgRoute
@@ -1292,6 +1359,7 @@ export interface FileRoutesByFullPath {
   '/api/public/review/batch': typeof ApiPublicReviewBatchRoute
   '/api/skills/$slug/export': typeof ApiSkillsSlugExportRoute
   '/api/skills/$slug/export.md': typeof ApiSkillsSlugExportDotmdRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
@@ -1313,19 +1381,19 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/agents.md': typeof AgentsDotmdRoute
-  '/bounties': typeof BountiesRouteWithChildren
+  '/bounties': typeof BountiesRoute
   '/certify': typeof CertifyRoute
   '/community': typeof CommunityRoute
-  '/connect': typeof ConnectRouteWithChildren
+  '/connect': typeof ConnectRoute
   '/contributor-faq': typeof ContributorFaqRoute
   '/curriculum': typeof CurriculumRoute
   '/diagnose': typeof DiagnoseRoute
   '/discover': typeof DiscoverRoute
-  '/docs': typeof DocsRouteWithChildren
+  '/docs': typeof DocsRoute
   '/enterprise': typeof EnterpriseRoute
   '/evaluation': typeof EvaluationRoute
   '/evidence': typeof EvidenceRoute
-  '/forge': typeof ForgeRouteWithChildren
+  '/forge': typeof ForgeRoute
   '/generate': typeof GenerateRoute
   '/home': typeof HomeRoute
   '/how-it-works': typeof HowItWorksRoute
@@ -1355,6 +1423,8 @@ export interface FileRoutesByTo {
   '/use-cases': typeof UseCasesRoute
   '/welcome': typeof WelcomeRoute
   '/whitepaper': typeof WhitepaperRoute
+  '/.well-known/ai-catalog.json': typeof DotwellKnownAiCatalogDotjsonRoute
+  '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
   '/.well-known/oauth-authorization-server': typeof DotwellKnownOauthAuthorizationServerRouteWithChildren
   '/.well-known/oauth-protected-resource': typeof DotwellKnownOauthProtectedResourceRouteWithChildren
   '/.well-known/security.txt': typeof DotwellKnownSecurityDottxtRoute
@@ -1379,8 +1449,9 @@ export interface FileRoutesByTo {
   '/admin/curation': typeof AdminCurationRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/funnel': typeof AdminFunnelRoute
+  '/admin/match-benchmark': typeof AdminMatchBenchmarkRoute
   '/admin/meta-ads-pack': typeof AdminMetaAdsPackRoute
-  '/admin/packages': typeof AdminPackagesRouteWithChildren
+  '/admin/packages': typeof AdminPackagesRoute
   '/admin/payments-health': typeof AdminPaymentsHealthRoute
   '/admin/plans': typeof AdminPlansRoute
   '/admin/plugins': typeof AdminPluginsRoute
@@ -1401,6 +1472,7 @@ export interface FileRoutesByTo {
   '/collections/$slug': typeof CollectionsSlugRoute
   '/compare/$pair': typeof ComparePairRoute
   '/connect/$client': typeof ConnectClientRoute
+  '/connect/quick': typeof ConnectQuickRoute
   '/docs/mcp': typeof DocsMcpRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/legal/disclaimers': typeof LegalDisclaimersRoute
@@ -1410,7 +1482,7 @@ export interface FileRoutesByTo {
   '/marketplace/rankings': typeof MarketplaceRankingsRoute
   '/oauth/authorize': typeof OauthAuthorizeRoute
   '/oauth/success': typeof OauthSuccessRoute
-  '/packs/$slug': typeof PacksSlugRouteWithChildren
+  '/packs/$slug': typeof PacksSlugRoute
   '/run/$slug': typeof RunSlugRoute
   '/souls/$slug': typeof SoulsSlugRoute
   '/u/$handle': typeof UHandleRoute
@@ -1420,6 +1492,8 @@ export interface FileRoutesByTo {
   '/compare': typeof CompareIndexRoute
   '/marketplace': typeof MarketplaceIndexRoute
   '/packs': typeof PacksIndexRoute
+  '/.well-known/agent-skills/index.json': typeof DotwellKnownAgentSkillsIndexDotjsonRoute
+  '/.well-known/mcp/server-card.json': typeof DotwellKnownMcpServerCardDotjsonRoute
   '/admin/import/github': typeof AdminImportGithubRoute
   '/admin/import/markdown': typeof AdminImportMarkdownRoute
   '/admin/packages/new': typeof AdminPackagesNewRoute
@@ -1434,6 +1508,7 @@ export interface FileRoutesByTo {
   '/api/public/install.hermes.sh': typeof ApiPublicInstallDothermesDotshRoute
   '/api/public/mcp': typeof ApiPublicMcpRouteWithChildren
   '/api/public/onboarding': typeof ApiPublicOnboardingRoute
+  '/api/public/openapi.json': typeof ApiPublicOpenapiDotjsonRoute
   '/api/public/packages': typeof ApiPublicPackagesRouteWithChildren
   '/api/public/plugins.json': typeof ApiPublicPluginsDotjsonRoute
   '/api/public/review': typeof ApiPublicReviewRouteWithChildren
@@ -1447,6 +1522,7 @@ export interface FileRoutesByTo {
   '/marketplace/trust/$slug': typeof MarketplaceTrustSlugRoute
   '/packs/$slug/customize': typeof PacksSlugCustomizeRoute
   '/use-case/$vertical/$task': typeof UseCaseVerticalTaskRoute
+  '/.well-known/agent-skills/super-agent-skill/SKILL.md': typeof DotwellKnownAgentSkillsSuperAgentSkillSKILLDotmdRoute
   '/.well-known/oauth-authorization-server/api/mcp': typeof DotwellKnownOauthAuthorizationServerApiMcpRoute
   '/.well-known/oauth-protected-resource/api/mcp': typeof DotwellKnownOauthProtectedResourceApiMcpRoute
   '/api/badges/certified/{$id}.svg': typeof ApiBadgesCertifiedChar123idChar125DotsvgRoute
@@ -1474,6 +1550,7 @@ export interface FileRoutesByTo {
   '/api/public/review/batch': typeof ApiPublicReviewBatchRoute
   '/api/skills/$slug/export': typeof ApiSkillsSlugExportRoute
   '/api/skills/$slug/export.md': typeof ApiSkillsSlugExportDotmdRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
@@ -1497,19 +1574,19 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/agents.md': typeof AgentsDotmdRoute
-  '/bounties': typeof BountiesRouteWithChildren
+  '/bounties': typeof BountiesRoute
   '/certify': typeof CertifyRoute
   '/community': typeof CommunityRoute
-  '/connect': typeof ConnectRouteWithChildren
+  '/connect': typeof ConnectRoute
   '/contributor-faq': typeof ContributorFaqRoute
   '/curriculum': typeof CurriculumRoute
   '/diagnose': typeof DiagnoseRoute
   '/discover': typeof DiscoverRoute
-  '/docs': typeof DocsRouteWithChildren
+  '/docs': typeof DocsRoute
   '/enterprise': typeof EnterpriseRoute
   '/evaluation': typeof EvaluationRoute
   '/evidence': typeof EvidenceRoute
-  '/forge': typeof ForgeRouteWithChildren
+  '/forge': typeof ForgeRoute
   '/generate': typeof GenerateRoute
   '/home': typeof HomeRoute
   '/how-it-works': typeof HowItWorksRoute
@@ -1539,6 +1616,8 @@ export interface FileRoutesById {
   '/use-cases': typeof UseCasesRoute
   '/welcome': typeof WelcomeRoute
   '/whitepaper': typeof WhitepaperRoute
+  '/.well-known/ai-catalog.json': typeof DotwellKnownAiCatalogDotjsonRoute
+  '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
   '/.well-known/oauth-authorization-server': typeof DotwellKnownOauthAuthorizationServerRouteWithChildren
   '/.well-known/oauth-protected-resource': typeof DotwellKnownOauthProtectedResourceRouteWithChildren
   '/.well-known/security.txt': typeof DotwellKnownSecurityDottxtRoute
@@ -1563,8 +1642,9 @@ export interface FileRoutesById {
   '/admin/curation': typeof AdminCurationRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/funnel': typeof AdminFunnelRoute
+  '/admin/match-benchmark': typeof AdminMatchBenchmarkRoute
   '/admin/meta-ads-pack': typeof AdminMetaAdsPackRoute
-  '/admin/packages': typeof AdminPackagesRouteWithChildren
+  '/admin/packages': typeof AdminPackagesRoute
   '/admin/payments-health': typeof AdminPaymentsHealthRoute
   '/admin/plans': typeof AdminPlansRoute
   '/admin/plugins': typeof AdminPluginsRoute
@@ -1580,12 +1660,13 @@ export interface FileRoutesById {
   '/api/mcp': typeof ApiMcpRouteWithChildren
   '/api/review': typeof ApiReviewRoute
   '/api/telemetry': typeof ApiTelemetryRoute
-  '/bounties/$id': typeof BountiesIdRoute
-  '/bounties/new': typeof BountiesNewRoute
+  '/bounties_/$id': typeof BountiesIdRoute
+  '/bounties_/new': typeof BountiesNewRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/compare/$pair': typeof ComparePairRoute
-  '/connect/$client': typeof ConnectClientRoute
-  '/docs/mcp': typeof DocsMcpRoute
+  '/connect_/$client': typeof ConnectClientRoute
+  '/connect_/quick': typeof ConnectQuickRoute
+  '/docs_/mcp': typeof DocsMcpRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/legal/disclaimers': typeof LegalDisclaimersRoute
   '/marketplace/$packageId': typeof MarketplacePackageIdRoute
@@ -1594,7 +1675,7 @@ export interface FileRoutesById {
   '/marketplace/rankings': typeof MarketplaceRankingsRoute
   '/oauth/authorize': typeof OauthAuthorizeRoute
   '/oauth/success': typeof OauthSuccessRoute
-  '/packs/$slug': typeof PacksSlugRouteWithChildren
+  '/packs/$slug': typeof PacksSlugRoute
   '/run/$slug': typeof RunSlugRoute
   '/souls/$slug': typeof SoulsSlugRoute
   '/u/$handle': typeof UHandleRoute
@@ -1604,9 +1685,11 @@ export interface FileRoutesById {
   '/compare/': typeof CompareIndexRoute
   '/marketplace/': typeof MarketplaceIndexRoute
   '/packs/': typeof PacksIndexRoute
+  '/.well-known/agent-skills/index.json': typeof DotwellKnownAgentSkillsIndexDotjsonRoute
+  '/.well-known/mcp/server-card.json': typeof DotwellKnownMcpServerCardDotjsonRoute
   '/admin/import/github': typeof AdminImportGithubRoute
   '/admin/import/markdown': typeof AdminImportMarkdownRoute
-  '/admin/packages/new': typeof AdminPackagesNewRoute
+  '/admin/packages_/new': typeof AdminPackagesNewRoute
   '/agents/build/$id': typeof AgentsBuildIdRoute
   '/api/admin/ai-gateway-probe': typeof ApiAdminAiGatewayProbeRoute
   '/api/jobs/drain-upload-queue': typeof ApiJobsDrainUploadQueueRoute
@@ -1618,6 +1701,7 @@ export interface FileRoutesById {
   '/api/public/install.hermes.sh': typeof ApiPublicInstallDothermesDotshRoute
   '/api/public/mcp': typeof ApiPublicMcpRouteWithChildren
   '/api/public/onboarding': typeof ApiPublicOnboardingRoute
+  '/api/public/openapi.json': typeof ApiPublicOpenapiDotjsonRoute
   '/api/public/packages': typeof ApiPublicPackagesRouteWithChildren
   '/api/public/plugins.json': typeof ApiPublicPluginsDotjsonRoute
   '/api/public/review': typeof ApiPublicReviewRouteWithChildren
@@ -1626,11 +1710,12 @@ export interface FileRoutesById {
   '/api/public/signing-keys.json': typeof ApiPublicSigningKeysDotjsonRoute
   '/api/public/telemetry': typeof ApiPublicTelemetryRoute
   '/api/public/version': typeof ApiPublicVersionRoute
-  '/forge/report/$slug': typeof ForgeReportSlugRoute
+  '/forge_/report/$slug': typeof ForgeReportSlugRoute
   '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/marketplace/trust/$slug': typeof MarketplaceTrustSlugRoute
-  '/packs/$slug/customize': typeof PacksSlugCustomizeRoute
+  '/packs/$slug_/customize': typeof PacksSlugCustomizeRoute
   '/use-case/$vertical/$task': typeof UseCaseVerticalTaskRoute
+  '/.well-known/agent-skills/super-agent-skill/SKILL.md': typeof DotwellKnownAgentSkillsSuperAgentSkillSKILLDotmdRoute
   '/.well-known/oauth-authorization-server/api/mcp': typeof DotwellKnownOauthAuthorizationServerApiMcpRoute
   '/.well-known/oauth-protected-resource/api/mcp': typeof DotwellKnownOauthProtectedResourceApiMcpRoute
   '/api/badges/certified/{$id}.svg': typeof ApiBadgesCertifiedChar123idChar125DotsvgRoute
@@ -1658,6 +1743,7 @@ export interface FileRoutesById {
   '/api/public/review/batch': typeof ApiPublicReviewBatchRoute
   '/api/skills/$slug/export': typeof ApiSkillsSlugExportRoute
   '/api/skills/$slug/export.md': typeof ApiSkillsSlugExportDotmdRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
@@ -1724,6 +1810,8 @@ export interface FileRouteTypes {
     | '/use-cases'
     | '/welcome'
     | '/whitepaper'
+    | '/.well-known/ai-catalog.json'
+    | '/.well-known/api-catalog'
     | '/.well-known/oauth-authorization-server'
     | '/.well-known/oauth-protected-resource'
     | '/.well-known/security.txt'
@@ -1748,6 +1836,7 @@ export interface FileRouteTypes {
     | '/admin/curation'
     | '/admin/customers'
     | '/admin/funnel'
+    | '/admin/match-benchmark'
     | '/admin/meta-ads-pack'
     | '/admin/packages'
     | '/admin/payments-health'
@@ -1770,6 +1859,7 @@ export interface FileRouteTypes {
     | '/collections/$slug'
     | '/compare/$pair'
     | '/connect/$client'
+    | '/connect/quick'
     | '/docs/mcp'
     | '/email/unsubscribe'
     | '/legal/disclaimers'
@@ -1789,6 +1879,8 @@ export interface FileRouteTypes {
     | '/compare/'
     | '/marketplace/'
     | '/packs/'
+    | '/.well-known/agent-skills/index.json'
+    | '/.well-known/mcp/server-card.json'
     | '/admin/import/github'
     | '/admin/import/markdown'
     | '/admin/packages/new'
@@ -1803,6 +1895,7 @@ export interface FileRouteTypes {
     | '/api/public/install.hermes.sh'
     | '/api/public/mcp'
     | '/api/public/onboarding'
+    | '/api/public/openapi.json'
     | '/api/public/packages'
     | '/api/public/plugins.json'
     | '/api/public/review'
@@ -1816,6 +1909,7 @@ export interface FileRouteTypes {
     | '/marketplace/trust/$slug'
     | '/packs/$slug/customize'
     | '/use-case/$vertical/$task'
+    | '/.well-known/agent-skills/super-agent-skill/SKILL.md'
     | '/.well-known/oauth-authorization-server/api/mcp'
     | '/.well-known/oauth-protected-resource/api/mcp'
     | '/api/badges/certified/{$id}.svg'
@@ -1843,6 +1937,7 @@ export interface FileRouteTypes {
     | '/api/public/review/batch'
     | '/api/skills/$slug/export'
     | '/api/skills/$slug/export.md'
+    | '/api/workflows/$workflowId/steps'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/queue/process'
@@ -1906,6 +2001,8 @@ export interface FileRouteTypes {
     | '/use-cases'
     | '/welcome'
     | '/whitepaper'
+    | '/.well-known/ai-catalog.json'
+    | '/.well-known/api-catalog'
     | '/.well-known/oauth-authorization-server'
     | '/.well-known/oauth-protected-resource'
     | '/.well-known/security.txt'
@@ -1930,6 +2027,7 @@ export interface FileRouteTypes {
     | '/admin/curation'
     | '/admin/customers'
     | '/admin/funnel'
+    | '/admin/match-benchmark'
     | '/admin/meta-ads-pack'
     | '/admin/packages'
     | '/admin/payments-health'
@@ -1952,6 +2050,7 @@ export interface FileRouteTypes {
     | '/collections/$slug'
     | '/compare/$pair'
     | '/connect/$client'
+    | '/connect/quick'
     | '/docs/mcp'
     | '/email/unsubscribe'
     | '/legal/disclaimers'
@@ -1971,6 +2070,8 @@ export interface FileRouteTypes {
     | '/compare'
     | '/marketplace'
     | '/packs'
+    | '/.well-known/agent-skills/index.json'
+    | '/.well-known/mcp/server-card.json'
     | '/admin/import/github'
     | '/admin/import/markdown'
     | '/admin/packages/new'
@@ -1985,6 +2086,7 @@ export interface FileRouteTypes {
     | '/api/public/install.hermes.sh'
     | '/api/public/mcp'
     | '/api/public/onboarding'
+    | '/api/public/openapi.json'
     | '/api/public/packages'
     | '/api/public/plugins.json'
     | '/api/public/review'
@@ -1998,6 +2100,7 @@ export interface FileRouteTypes {
     | '/marketplace/trust/$slug'
     | '/packs/$slug/customize'
     | '/use-case/$vertical/$task'
+    | '/.well-known/agent-skills/super-agent-skill/SKILL.md'
     | '/.well-known/oauth-authorization-server/api/mcp'
     | '/.well-known/oauth-protected-resource/api/mcp'
     | '/api/badges/certified/{$id}.svg'
@@ -2025,6 +2128,7 @@ export interface FileRouteTypes {
     | '/api/public/review/batch'
     | '/api/skills/$slug/export'
     | '/api/skills/$slug/export.md'
+    | '/api/workflows/$workflowId/steps'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/queue/process'
@@ -2089,6 +2193,8 @@ export interface FileRouteTypes {
     | '/use-cases'
     | '/welcome'
     | '/whitepaper'
+    | '/.well-known/ai-catalog.json'
+    | '/.well-known/api-catalog'
     | '/.well-known/oauth-authorization-server'
     | '/.well-known/oauth-protected-resource'
     | '/.well-known/security.txt'
@@ -2113,6 +2219,7 @@ export interface FileRouteTypes {
     | '/admin/curation'
     | '/admin/customers'
     | '/admin/funnel'
+    | '/admin/match-benchmark'
     | '/admin/meta-ads-pack'
     | '/admin/packages'
     | '/admin/payments-health'
@@ -2130,12 +2237,13 @@ export interface FileRouteTypes {
     | '/api/mcp'
     | '/api/review'
     | '/api/telemetry'
-    | '/bounties/$id'
-    | '/bounties/new'
+    | '/bounties_/$id'
+    | '/bounties_/new'
     | '/collections/$slug'
     | '/compare/$pair'
-    | '/connect/$client'
-    | '/docs/mcp'
+    | '/connect_/$client'
+    | '/connect_/quick'
+    | '/docs_/mcp'
     | '/email/unsubscribe'
     | '/legal/disclaimers'
     | '/marketplace/$packageId'
@@ -2154,9 +2262,11 @@ export interface FileRouteTypes {
     | '/compare/'
     | '/marketplace/'
     | '/packs/'
+    | '/.well-known/agent-skills/index.json'
+    | '/.well-known/mcp/server-card.json'
     | '/admin/import/github'
     | '/admin/import/markdown'
-    | '/admin/packages/new'
+    | '/admin/packages_/new'
     | '/agents/build/$id'
     | '/api/admin/ai-gateway-probe'
     | '/api/jobs/drain-upload-queue'
@@ -2168,6 +2278,7 @@ export interface FileRouteTypes {
     | '/api/public/install.hermes.sh'
     | '/api/public/mcp'
     | '/api/public/onboarding'
+    | '/api/public/openapi.json'
     | '/api/public/packages'
     | '/api/public/plugins.json'
     | '/api/public/review'
@@ -2176,11 +2287,12 @@ export interface FileRouteTypes {
     | '/api/public/signing-keys.json'
     | '/api/public/telemetry'
     | '/api/public/version'
-    | '/forge/report/$slug'
+    | '/forge_/report/$slug'
     | '/lovable/email/suppression'
     | '/marketplace/trust/$slug'
-    | '/packs/$slug/customize'
+    | '/packs/$slug_/customize'
     | '/use-case/$vertical/$task'
+    | '/.well-known/agent-skills/super-agent-skill/SKILL.md'
     | '/.well-known/oauth-authorization-server/api/mcp'
     | '/.well-known/oauth-protected-resource/api/mcp'
     | '/api/badges/certified/{$id}.svg'
@@ -2208,6 +2320,7 @@ export interface FileRouteTypes {
     | '/api/public/review/batch'
     | '/api/skills/$slug/export'
     | '/api/skills/$slug/export.md'
+    | '/api/workflows/$workflowId/steps'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/queue/process'
@@ -2231,19 +2344,19 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRouteWithChildren
   AgentsDotmdRoute: typeof AgentsDotmdRoute
-  BountiesRoute: typeof BountiesRouteWithChildren
+  BountiesRoute: typeof BountiesRoute
   CertifyRoute: typeof CertifyRoute
   CommunityRoute: typeof CommunityRoute
-  ConnectRoute: typeof ConnectRouteWithChildren
+  ConnectRoute: typeof ConnectRoute
   ContributorFaqRoute: typeof ContributorFaqRoute
   CurriculumRoute: typeof CurriculumRoute
   DiagnoseRoute: typeof DiagnoseRoute
   DiscoverRoute: typeof DiscoverRoute
-  DocsRoute: typeof DocsRouteWithChildren
+  DocsRoute: typeof DocsRoute
   EnterpriseRoute: typeof EnterpriseRoute
   EvaluationRoute: typeof EvaluationRoute
   EvidenceRoute: typeof EvidenceRoute
-  ForgeRoute: typeof ForgeRouteWithChildren
+  ForgeRoute: typeof ForgeRoute
   GenerateRoute: typeof GenerateRoute
   HomeRoute: typeof HomeRoute
   HowItWorksRoute: typeof HowItWorksRoute
@@ -2273,6 +2386,8 @@ export interface RootRouteChildren {
   UseCasesRoute: typeof UseCasesRoute
   WelcomeRoute: typeof WelcomeRoute
   WhitepaperRoute: typeof WhitepaperRoute
+  DotwellKnownAiCatalogDotjsonRoute: typeof DotwellKnownAiCatalogDotjsonRoute
+  DotwellKnownApiCatalogRoute: typeof DotwellKnownApiCatalogRoute
   DotwellKnownOauthAuthorizationServerRoute: typeof DotwellKnownOauthAuthorizationServerRouteWithChildren
   DotwellKnownOauthProtectedResourceRoute: typeof DotwellKnownOauthProtectedResourceRouteWithChildren
   DotwellKnownSecurityDottxtRoute: typeof DotwellKnownSecurityDottxtRoute
@@ -2296,8 +2411,13 @@ export interface RootRouteChildren {
   ApiMcpRoute: typeof ApiMcpRouteWithChildren
   ApiReviewRoute: typeof ApiReviewRoute
   ApiTelemetryRoute: typeof ApiTelemetryRoute
+  BountiesIdRoute: typeof BountiesIdRoute
+  BountiesNewRoute: typeof BountiesNewRoute
   CollectionsSlugRoute: typeof CollectionsSlugRoute
   ComparePairRoute: typeof ComparePairRoute
+  ConnectClientRoute: typeof ConnectClientRoute
+  ConnectQuickRoute: typeof ConnectQuickRoute
+  DocsMcpRoute: typeof DocsMcpRoute
   EmailUnsubscribeRoute: typeof EmailUnsubscribeRoute
   LegalDisclaimersRoute: typeof LegalDisclaimersRoute
   MarketplacePackageIdRoute: typeof MarketplacePackageIdRoute
@@ -2306,7 +2426,7 @@ export interface RootRouteChildren {
   MarketplaceRankingsRoute: typeof MarketplaceRankingsRoute
   OauthAuthorizeRoute: typeof OauthAuthorizeRoute
   OauthSuccessRoute: typeof OauthSuccessRoute
-  PacksSlugRoute: typeof PacksSlugRouteWithChildren
+  PacksSlugRoute: typeof PacksSlugRoute
   RunSlugRoute: typeof RunSlugRoute
   SoulsSlugRoute: typeof SoulsSlugRoute
   UHandleRoute: typeof UHandleRoute
@@ -2315,6 +2435,8 @@ export interface RootRouteChildren {
   CompareIndexRoute: typeof CompareIndexRoute
   MarketplaceIndexRoute: typeof MarketplaceIndexRoute
   PacksIndexRoute: typeof PacksIndexRoute
+  DotwellKnownAgentSkillsIndexDotjsonRoute: typeof DotwellKnownAgentSkillsIndexDotjsonRoute
+  DotwellKnownMcpServerCardDotjsonRoute: typeof DotwellKnownMcpServerCardDotjsonRoute
   AgentsBuildIdRoute: typeof AgentsBuildIdRoute
   ApiAdminAiGatewayProbeRoute: typeof ApiAdminAiGatewayProbeRoute
   ApiJobsDrainUploadQueueRoute: typeof ApiJobsDrainUploadQueueRoute
@@ -2325,6 +2447,7 @@ export interface RootRouteChildren {
   ApiPublicInstallDothermesDotshRoute: typeof ApiPublicInstallDothermesDotshRoute
   ApiPublicMcpRoute: typeof ApiPublicMcpRouteWithChildren
   ApiPublicOnboardingRoute: typeof ApiPublicOnboardingRoute
+  ApiPublicOpenapiDotjsonRoute: typeof ApiPublicOpenapiDotjsonRoute
   ApiPublicPackagesRoute: typeof ApiPublicPackagesRouteWithChildren
   ApiPublicPluginsDotjsonRoute: typeof ApiPublicPluginsDotjsonRoute
   ApiPublicReviewRoute: typeof ApiPublicReviewRouteWithChildren
@@ -2333,9 +2456,12 @@ export interface RootRouteChildren {
   ApiPublicSigningKeysDotjsonRoute: typeof ApiPublicSigningKeysDotjsonRoute
   ApiPublicTelemetryRoute: typeof ApiPublicTelemetryRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ForgeReportSlugRoute: typeof ForgeReportSlugRoute
   LovableEmailSuppressionRoute: typeof LovableEmailSuppressionRoute
   MarketplaceTrustSlugRoute: typeof MarketplaceTrustSlugRoute
+  PacksSlugCustomizeRoute: typeof PacksSlugCustomizeRoute
   UseCaseVerticalTaskRoute: typeof UseCaseVerticalTaskRoute
+  DotwellKnownAgentSkillsSuperAgentSkillSKILLDotmdRoute: typeof DotwellKnownAgentSkillsSuperAgentSkillSKILLDotmdRoute
   ApiBadgesCertifiedChar123idChar125DotsvgRoute: typeof ApiBadgesCertifiedChar123idChar125DotsvgRoute
   ApiIntegrationsSlugInstallRoute: typeof ApiIntegrationsSlugInstallRoute
   ApiOgSkillOfTheWeekSvgRoute: typeof ApiOgSkillOfTheWeekSvgRoute
@@ -2356,6 +2482,7 @@ export interface RootRouteChildren {
   ApiPublicPluginsSlugDotzipRoute: typeof ApiPublicPluginsSlugDotzipRoute
   ApiSkillsSlugExportRoute: typeof ApiSkillsSlugExportRoute
   ApiSkillsSlugExportDotmdRoute: typeof ApiSkillsSlugExportDotmdRoute
+  ApiWorkflowsWorkflowIdStepsRoute: typeof ApiWorkflowsWorkflowIdStepsRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
@@ -2696,6 +2823,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhitepaperRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.well-known/ai-catalog.json': {
+      id: '/.well-known/ai-catalog.json'
+      path: '/.well-known/ai-catalog.json'
+      fullPath: '/.well-known/ai-catalog.json'
+      preLoaderRoute: typeof DotwellKnownAiCatalogDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/api-catalog': {
+      id: '/.well-known/api-catalog'
+      path: '/.well-known/api-catalog'
+      fullPath: '/.well-known/api-catalog'
+      preLoaderRoute: typeof DotwellKnownApiCatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/.well-known/oauth-authorization-server': {
       id: '/.well-known/oauth-authorization-server'
       path: '/.well-known/oauth-authorization-server'
@@ -2871,6 +3012,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminFunnelRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/match-benchmark': {
+      id: '/admin/match-benchmark'
+      path: '/match-benchmark'
+      fullPath: '/admin/match-benchmark'
+      preLoaderRoute: typeof AdminMatchBenchmarkRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/meta-ads-pack': {
       id: '/admin/meta-ads-pack'
       path: '/meta-ads-pack'
@@ -2997,19 +3145,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiTelemetryRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/bounties/$id': {
-      id: '/bounties/$id'
-      path: '/$id'
+    '/bounties_/$id': {
+      id: '/bounties_/$id'
+      path: '/bounties/$id'
       fullPath: '/bounties/$id'
       preLoaderRoute: typeof BountiesIdRouteImport
-      parentRoute: typeof BountiesRoute
+      parentRoute: typeof rootRouteImport
     }
-    '/bounties/new': {
-      id: '/bounties/new'
-      path: '/new'
+    '/bounties_/new': {
+      id: '/bounties_/new'
+      path: '/bounties/new'
       fullPath: '/bounties/new'
       preLoaderRoute: typeof BountiesNewRouteImport
-      parentRoute: typeof BountiesRoute
+      parentRoute: typeof rootRouteImport
     }
     '/collections/': {
       id: '/collections/'
@@ -3039,19 +3187,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComparePairRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/connect/$client': {
-      id: '/connect/$client'
-      path: '/$client'
+    '/connect_/$client': {
+      id: '/connect_/$client'
+      path: '/connect/$client'
       fullPath: '/connect/$client'
       preLoaderRoute: typeof ConnectClientRouteImport
-      parentRoute: typeof ConnectRoute
+      parentRoute: typeof rootRouteImport
     }
-    '/docs/mcp': {
-      id: '/docs/mcp'
-      path: '/mcp'
+    '/connect_/quick': {
+      id: '/connect_/quick'
+      path: '/connect/quick'
+      fullPath: '/connect/quick'
+      preLoaderRoute: typeof ConnectQuickRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs_/mcp': {
+      id: '/docs_/mcp'
+      path: '/docs/mcp'
       fullPath: '/docs/mcp'
       preLoaderRoute: typeof DocsMcpRouteImport
-      parentRoute: typeof DocsRoute
+      parentRoute: typeof rootRouteImport
     }
     '/email/unsubscribe': {
       id: '/email/unsubscribe'
@@ -3151,6 +3306,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UHandleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.well-known/agent-skills/index.json': {
+      id: '/.well-known/agent-skills/index.json'
+      path: '/.well-known/agent-skills/index.json'
+      fullPath: '/.well-known/agent-skills/index.json'
+      preLoaderRoute: typeof DotwellKnownAgentSkillsIndexDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/mcp/server-card.json': {
+      id: '/.well-known/mcp/server-card.json'
+      path: '/.well-known/mcp/server-card.json'
+      fullPath: '/.well-known/mcp/server-card.json'
+      preLoaderRoute: typeof DotwellKnownMcpServerCardDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/import/github': {
       id: '/admin/import/github'
       path: '/import/github'
@@ -3165,12 +3334,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminImportMarkdownRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/packages/new': {
-      id: '/admin/packages/new'
-      path: '/new'
+    '/admin/packages_/new': {
+      id: '/admin/packages_/new'
+      path: '/packages/new'
       fullPath: '/admin/packages/new'
       preLoaderRoute: typeof AdminPackagesNewRouteImport
-      parentRoute: typeof AdminPackagesRoute
+      parentRoute: typeof AdminRoute
     }
     '/agents/build/$id': {
       id: '/agents/build/$id'
@@ -3249,6 +3418,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicOnboardingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/openapi.json': {
+      id: '/api/public/openapi.json'
+      path: '/api/public/openapi.json'
+      fullPath: '/api/public/openapi.json'
+      preLoaderRoute: typeof ApiPublicOpenapiDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/packages': {
       id: '/api/public/packages'
       path: '/api/public/packages'
@@ -3305,12 +3481,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicVersionRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/forge/report/$slug': {
-      id: '/forge/report/$slug'
-      path: '/report/$slug'
+    '/forge_/report/$slug': {
+      id: '/forge_/report/$slug'
+      path: '/forge/report/$slug'
       fullPath: '/forge/report/$slug'
       preLoaderRoute: typeof ForgeReportSlugRouteImport
-      parentRoute: typeof ForgeRoute
+      parentRoute: typeof rootRouteImport
     }
     '/lovable/email/suppression': {
       id: '/lovable/email/suppression'
@@ -3326,18 +3502,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketplaceTrustSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/packs/$slug/customize': {
-      id: '/packs/$slug/customize'
-      path: '/customize'
+    '/packs/$slug_/customize': {
+      id: '/packs/$slug_/customize'
+      path: '/packs/$slug/customize'
       fullPath: '/packs/$slug/customize'
       preLoaderRoute: typeof PacksSlugCustomizeRouteImport
-      parentRoute: typeof PacksSlugRoute
+      parentRoute: typeof rootRouteImport
     }
     '/use-case/$vertical/$task': {
       id: '/use-case/$vertical/$task'
       path: '/use-case/$vertical/$task'
       fullPath: '/use-case/$vertical/$task'
       preLoaderRoute: typeof UseCaseVerticalTaskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/agent-skills/super-agent-skill/SKILL.md': {
+      id: '/.well-known/agent-skills/super-agent-skill/SKILL.md'
+      path: '/.well-known/agent-skills/super-agent-skill/SKILL.md'
+      fullPath: '/.well-known/agent-skills/super-agent-skill/SKILL.md'
+      preLoaderRoute: typeof DotwellKnownAgentSkillsSuperAgentSkillSKILLDotmdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.well-known/oauth-authorization-server/api/mcp': {
@@ -3529,6 +3712,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSkillsSlugExportDotmdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/workflows/$workflowId/steps': {
+      id: '/api/workflows/$workflowId/steps'
+      path: '/api/workflows/$workflowId/steps'
+      fullPath: '/api/workflows/$workflowId/steps'
+      preLoaderRoute: typeof ApiWorkflowsWorkflowIdStepsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/auth/preview': {
       id: '/lovable/email/auth/preview'
       path: '/lovable/email/auth/preview'
@@ -3644,18 +3834,6 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface AdminPackagesRouteChildren {
-  AdminPackagesNewRoute: typeof AdminPackagesNewRoute
-}
-
-const AdminPackagesRouteChildren: AdminPackagesRouteChildren = {
-  AdminPackagesNewRoute: AdminPackagesNewRoute,
-}
-
-const AdminPackagesRouteWithChildren = AdminPackagesRoute._addFileChildren(
-  AdminPackagesRouteChildren,
-)
-
 interface AdminRouteChildren {
   AdminAccountsRoute: typeof AdminAccountsRoute
   AdminAgentKpisRoute: typeof AdminAgentKpisRoute
@@ -3664,8 +3842,9 @@ interface AdminRouteChildren {
   AdminCurationRoute: typeof AdminCurationRoute
   AdminCustomersRoute: typeof AdminCustomersRoute
   AdminFunnelRoute: typeof AdminFunnelRoute
+  AdminMatchBenchmarkRoute: typeof AdminMatchBenchmarkRoute
   AdminMetaAdsPackRoute: typeof AdminMetaAdsPackRoute
-  AdminPackagesRoute: typeof AdminPackagesRouteWithChildren
+  AdminPackagesRoute: typeof AdminPackagesRoute
   AdminPaymentsHealthRoute: typeof AdminPaymentsHealthRoute
   AdminPlansRoute: typeof AdminPlansRoute
   AdminPluginsRoute: typeof AdminPluginsRoute
@@ -3678,6 +3857,7 @@ interface AdminRouteChildren {
   AdminIndexRoute: typeof AdminIndexRoute
   AdminImportGithubRoute: typeof AdminImportGithubRoute
   AdminImportMarkdownRoute: typeof AdminImportMarkdownRoute
+  AdminPackagesNewRoute: typeof AdminPackagesNewRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
@@ -3688,8 +3868,9 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminCurationRoute: AdminCurationRoute,
   AdminCustomersRoute: AdminCustomersRoute,
   AdminFunnelRoute: AdminFunnelRoute,
+  AdminMatchBenchmarkRoute: AdminMatchBenchmarkRoute,
   AdminMetaAdsPackRoute: AdminMetaAdsPackRoute,
-  AdminPackagesRoute: AdminPackagesRouteWithChildren,
+  AdminPackagesRoute: AdminPackagesRoute,
   AdminPaymentsHealthRoute: AdminPaymentsHealthRoute,
   AdminPlansRoute: AdminPlansRoute,
   AdminPluginsRoute: AdminPluginsRoute,
@@ -3702,54 +3883,10 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminIndexRoute: AdminIndexRoute,
   AdminImportGithubRoute: AdminImportGithubRoute,
   AdminImportMarkdownRoute: AdminImportMarkdownRoute,
+  AdminPackagesNewRoute: AdminPackagesNewRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
-
-interface BountiesRouteChildren {
-  BountiesIdRoute: typeof BountiesIdRoute
-  BountiesNewRoute: typeof BountiesNewRoute
-}
-
-const BountiesRouteChildren: BountiesRouteChildren = {
-  BountiesIdRoute: BountiesIdRoute,
-  BountiesNewRoute: BountiesNewRoute,
-}
-
-const BountiesRouteWithChildren = BountiesRoute._addFileChildren(
-  BountiesRouteChildren,
-)
-
-interface ConnectRouteChildren {
-  ConnectClientRoute: typeof ConnectClientRoute
-}
-
-const ConnectRouteChildren: ConnectRouteChildren = {
-  ConnectClientRoute: ConnectClientRoute,
-}
-
-const ConnectRouteWithChildren =
-  ConnectRoute._addFileChildren(ConnectRouteChildren)
-
-interface DocsRouteChildren {
-  DocsMcpRoute: typeof DocsMcpRoute
-}
-
-const DocsRouteChildren: DocsRouteChildren = {
-  DocsMcpRoute: DocsMcpRoute,
-}
-
-const DocsRouteWithChildren = DocsRoute._addFileChildren(DocsRouteChildren)
-
-interface ForgeRouteChildren {
-  ForgeReportSlugRoute: typeof ForgeReportSlugRoute
-}
-
-const ForgeRouteChildren: ForgeRouteChildren = {
-  ForgeReportSlugRoute: ForgeReportSlugRoute,
-}
-
-const ForgeRouteWithChildren = ForgeRoute._addFileChildren(ForgeRouteChildren)
 
 interface DotwellKnownOauthAuthorizationServerRouteChildren {
   DotwellKnownOauthAuthorizationServerApiMcpRoute: typeof DotwellKnownOauthAuthorizationServerApiMcpRoute
@@ -3798,18 +3935,6 @@ const ApiMcpRouteChildren: ApiMcpRouteChildren = {
 const ApiMcpRouteWithChildren =
   ApiMcpRoute._addFileChildren(ApiMcpRouteChildren)
 
-interface PacksSlugRouteChildren {
-  PacksSlugCustomizeRoute: typeof PacksSlugCustomizeRoute
-}
-
-const PacksSlugRouteChildren: PacksSlugRouteChildren = {
-  PacksSlugCustomizeRoute: PacksSlugCustomizeRoute,
-}
-
-const PacksSlugRouteWithChildren = PacksSlugRoute._addFileChildren(
-  PacksSlugRouteChildren,
-)
-
 interface ApiPublicMcpRouteChildren {
   ApiPublicMcpHealthRoute: typeof ApiPublicMcpHealthRoute
   ApiPublicMcpProbeRoute: typeof ApiPublicMcpProbeRoute
@@ -3854,19 +3979,19 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdminRoute: AdminRouteWithChildren,
   AgentsDotmdRoute: AgentsDotmdRoute,
-  BountiesRoute: BountiesRouteWithChildren,
+  BountiesRoute: BountiesRoute,
   CertifyRoute: CertifyRoute,
   CommunityRoute: CommunityRoute,
-  ConnectRoute: ConnectRouteWithChildren,
+  ConnectRoute: ConnectRoute,
   ContributorFaqRoute: ContributorFaqRoute,
   CurriculumRoute: CurriculumRoute,
   DiagnoseRoute: DiagnoseRoute,
   DiscoverRoute: DiscoverRoute,
-  DocsRoute: DocsRouteWithChildren,
+  DocsRoute: DocsRoute,
   EnterpriseRoute: EnterpriseRoute,
   EvaluationRoute: EvaluationRoute,
   EvidenceRoute: EvidenceRoute,
-  ForgeRoute: ForgeRouteWithChildren,
+  ForgeRoute: ForgeRoute,
   GenerateRoute: GenerateRoute,
   HomeRoute: HomeRoute,
   HowItWorksRoute: HowItWorksRoute,
@@ -3896,6 +4021,8 @@ const rootRouteChildren: RootRouteChildren = {
   UseCasesRoute: UseCasesRoute,
   WelcomeRoute: WelcomeRoute,
   WhitepaperRoute: WhitepaperRoute,
+  DotwellKnownAiCatalogDotjsonRoute: DotwellKnownAiCatalogDotjsonRoute,
+  DotwellKnownApiCatalogRoute: DotwellKnownApiCatalogRoute,
   DotwellKnownOauthAuthorizationServerRoute:
     DotwellKnownOauthAuthorizationServerRouteWithChildren,
   DotwellKnownOauthProtectedResourceRoute:
@@ -3921,8 +4048,13 @@ const rootRouteChildren: RootRouteChildren = {
   ApiMcpRoute: ApiMcpRouteWithChildren,
   ApiReviewRoute: ApiReviewRoute,
   ApiTelemetryRoute: ApiTelemetryRoute,
+  BountiesIdRoute: BountiesIdRoute,
+  BountiesNewRoute: BountiesNewRoute,
   CollectionsSlugRoute: CollectionsSlugRoute,
   ComparePairRoute: ComparePairRoute,
+  ConnectClientRoute: ConnectClientRoute,
+  ConnectQuickRoute: ConnectQuickRoute,
+  DocsMcpRoute: DocsMcpRoute,
   EmailUnsubscribeRoute: EmailUnsubscribeRoute,
   LegalDisclaimersRoute: LegalDisclaimersRoute,
   MarketplacePackageIdRoute: MarketplacePackageIdRoute,
@@ -3931,7 +4063,7 @@ const rootRouteChildren: RootRouteChildren = {
   MarketplaceRankingsRoute: MarketplaceRankingsRoute,
   OauthAuthorizeRoute: OauthAuthorizeRoute,
   OauthSuccessRoute: OauthSuccessRoute,
-  PacksSlugRoute: PacksSlugRouteWithChildren,
+  PacksSlugRoute: PacksSlugRoute,
   RunSlugRoute: RunSlugRoute,
   SoulsSlugRoute: SoulsSlugRoute,
   UHandleRoute: UHandleRoute,
@@ -3940,6 +4072,9 @@ const rootRouteChildren: RootRouteChildren = {
   CompareIndexRoute: CompareIndexRoute,
   MarketplaceIndexRoute: MarketplaceIndexRoute,
   PacksIndexRoute: PacksIndexRoute,
+  DotwellKnownAgentSkillsIndexDotjsonRoute:
+    DotwellKnownAgentSkillsIndexDotjsonRoute,
+  DotwellKnownMcpServerCardDotjsonRoute: DotwellKnownMcpServerCardDotjsonRoute,
   AgentsBuildIdRoute: AgentsBuildIdRoute,
   ApiAdminAiGatewayProbeRoute: ApiAdminAiGatewayProbeRoute,
   ApiJobsDrainUploadQueueRoute: ApiJobsDrainUploadQueueRoute,
@@ -3951,6 +4086,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicInstallDothermesDotshRoute: ApiPublicInstallDothermesDotshRoute,
   ApiPublicMcpRoute: ApiPublicMcpRouteWithChildren,
   ApiPublicOnboardingRoute: ApiPublicOnboardingRoute,
+  ApiPublicOpenapiDotjsonRoute: ApiPublicOpenapiDotjsonRoute,
   ApiPublicPackagesRoute: ApiPublicPackagesRouteWithChildren,
   ApiPublicPluginsDotjsonRoute: ApiPublicPluginsDotjsonRoute,
   ApiPublicReviewRoute: ApiPublicReviewRouteWithChildren,
@@ -3959,9 +4095,13 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicSigningKeysDotjsonRoute: ApiPublicSigningKeysDotjsonRoute,
   ApiPublicTelemetryRoute: ApiPublicTelemetryRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ForgeReportSlugRoute: ForgeReportSlugRoute,
   LovableEmailSuppressionRoute: LovableEmailSuppressionRoute,
   MarketplaceTrustSlugRoute: MarketplaceTrustSlugRoute,
+  PacksSlugCustomizeRoute: PacksSlugCustomizeRoute,
   UseCaseVerticalTaskRoute: UseCaseVerticalTaskRoute,
+  DotwellKnownAgentSkillsSuperAgentSkillSKILLDotmdRoute:
+    DotwellKnownAgentSkillsSuperAgentSkillSKILLDotmdRoute,
   ApiBadgesCertifiedChar123idChar125DotsvgRoute:
     ApiBadgesCertifiedChar123idChar125DotsvgRoute,
   ApiIntegrationsSlugInstallRoute: ApiIntegrationsSlugInstallRoute,
@@ -3985,6 +4125,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicPluginsSlugDotzipRoute: ApiPublicPluginsSlugDotzipRoute,
   ApiSkillsSlugExportRoute: ApiSkillsSlugExportRoute,
   ApiSkillsSlugExportDotmdRoute: ApiSkillsSlugExportDotmdRoute,
+  ApiWorkflowsWorkflowIdStepsRoute: ApiWorkflowsWorkflowIdStepsRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailQueueProcessRoute: LovableEmailQueueProcessRoute,

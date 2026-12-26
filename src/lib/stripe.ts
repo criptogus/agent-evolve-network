@@ -6,13 +6,18 @@ const clientToken = import.meta.env.VITE_PAYMENTS_CLIENT_TOKEN as string | undef
 
 /**
  * Derive the environment from the token PREFIX, never from its mere presence.
- * A missing/unknown token is a configuration error (e.g. a production build
- * shipped before go-live finished) — silently assuming "live" turns that into
- * an opaque server-side failure instead of a visible one.
+ * A missing/unknown token yields null: callers must show "checkout unavailable"
+ * and must never assume "live".
  */
+export function paymentsEnvironmentFromToken(token: string | undefined | null): StripeEnv | null {
+  if (token?.startsWith("pk_test_")) return "sandbox";
+  if (token?.startsWith("pk_live_")) return "live";
+  return null;
+}
+
 function paymentsEnvironment(): StripeEnv {
-  if (clientToken?.startsWith("pk_test_")) return "sandbox";
-  if (clientToken?.startsWith("pk_live_")) return "live";
+  const env = paymentsEnvironmentFromToken(clientToken);
+  if (env) return env;
   throw new Error(
     "Payments are not configured for this build (missing or invalid VITE_PAYMENTS_CLIENT_TOKEN).",
   );
@@ -32,11 +37,7 @@ export function getStripeEnvironment(): StripeEnv {
   return paymentsEnvironment();
 }
 
-/** Non-throwing variant for read paths (e.g. subscription lookups). */
+/** Non-throwing variant: null when this build has no usable payments token. */
 export function getStripeEnvironmentSafe(): StripeEnv | null {
-  try {
-    return paymentsEnvironment();
-  } catch {
-    return null;
-  }
+  return paymentsEnvironmentFromToken(clientToken);
 }

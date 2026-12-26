@@ -12,10 +12,10 @@
  * We are still pre-1.0: rapid evolution, no stability guarantees.
  */
 
-export const PLATFORM_VERSION = "0.9.7" as const;
+export const PLATFORM_VERSION = "0.10.0" as const;
 export const PLATFORM_CODENAME = "Genesis" as const;
 export const PLATFORM_STAGE: "alpha" | "beta" | "ga" = "alpha";
-export const PLATFORM_BUILD_DATE = "2026-10-28" as const;
+export const PLATFORM_BUILD_DATE = "2026-12-20" as const;
 
 export type ChangelogEntry = {
   version: string;
@@ -30,6 +30,188 @@ export type ChangelogEntry = {
  * Every deployed change appends a new entry (or amends the top one before shipping).
  */
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: "0.10.0",
+    date: "2026-12-20",
+    kind: "minor",
+    title: "Feature update",
+    highlights: [
+      "Add an hourly IndexNow App Workflow that submits only new, changed, and removed sitemap URLs",
+      "Connect Bing Webmaster Tools and IndexNow",
+      "Catalog search tool returns the real package page paths",
+      "Agent readiness: Link headers, API catalog, OpenAPI, MCP server card, skills index, ARD catalog, Content Signals and a WebMCP catalog search tool",
+    ],
+  },
+  {
+    version: "0.9.27",
+    date: "2026-12-16",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: [
+      "Billing page shows Manage subscription only for plans with a billing account; complimentary plans get a note instead",
+    ],
+  },
+  {
+    version: "0.9.26",
+    date: "2026-12-16",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: [
+      "Checkout shows an unavailable notice instead of crashing when the payments token is missing; builds keep test and live payment tokens separate",
+    ],
+  },
+  {
+    version: "0.9.25",
+    date: "2026-12-16",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: [
+      "one Stripe customer per buyer, portal opens the account holding Pro, billing page waits for the plan before showing it",
+    ],
+  },
+  {
+    version: "0.9.24",
+    date: "2026-12-16",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: [
+      "Count Google and GitHub sign-ups as a sign-up milestone when the visitor returns with a newly created account",
+    ],
+  },
+  {
+    version: "0.9.23",
+    date: "2026-12-16",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: [
+      "Traffic-data improvements: clear next step on package and agent pages, one primary homepage button, conversion milestones, visit-source split in the admin funnel, /play out of search, new search titles, mobile fix on package pages",
+    ],
+  },
+  {
+    version: "0.9.22",
+    date: "2026-12-16",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: ["Housekeeping and minor improvements."],
+  },
+  {
+    version: "0.9.21",
+    date: "2026-12-11",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: ["align agent route fallback with formatter"],
+  },
+  {
+    version: "0.9.20",
+    date: "2026-12-11",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: [
+      "lighter first render with an A–Z index linking every package; agent titles; sitemap test covers agents",
+      "Agent pages and Marketplace list load their content on first render; agents added to the sitemap",
+    ],
+  },
+  {
+    version: "0.9.19",
+    date: "2026-12-11",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: [
+      "satisfy lint gate without changing generated schema contracts",
+      "format sitemap regression to repository conventions",
+      "Fix sub-pages that showed their parent page: bounty details, new bounty, MCP docs, impact report, pack customizer, admin new package",
+      "synchronize lockfile with current platform config",
+      "Fix Quick connect and per-tool Connect pages showing the main Connect page instead of their own content",
+    ],
+  },
+  {
+    version: "0.9.18",
+    date: "2026-12-04",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: [
+      "keep main's formatting of the Supabase types with the live is_verified column",
+      "print the tail of each failed check in the job log",
+      "format the Lovable preview auth storage file for the lint gate",
+    ],
+  },
+  {
+    version: "0.9.17",
+    date: "2026-12-04",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: ["Contributor IP Assignment only when a skill is submitted for listing (#96)"],
+  },
+  {
+    version: "0.9.16",
+    date: "2026-12-04",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: ["Get Pro and Agent Pass open checkout right after signup (#95)"],
+  },
+  {
+    version: "0.9.15",
+    date: "2026-12-01",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: ["resolve npm audit advisories (1 critical, 10 moderate) (#94)"],
+  },
+  {
+    version: "0.9.14",
+    date: "2026-12-01",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: ["install the super-agent CLI from the repository, not npm (#93)"],
+  },
+  {
+    version: "0.9.13",
+    date: "2026-11-30",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: ["add offers and real ratings to marketplace Product JSON-LD"],
+  },
+  {
+    version: "0.9.12",
+    date: "2026-11-23",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: [
+      "preserve generated schema relationships on main",
+      "close advanced audit authorization and trust gaps",
+      "lock CRM jobs to scheduler secret, owner checks for diagnoses/reports/favorites, checkout guards, private package content, DB function grants and RLS hardening",
+    ],
+  },
+  {
+    version: "0.9.11",
+    date: "2026-11-23",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: ["restrict privileged RPCs and public plan access"],
+  },
+  {
+    version: "0.9.10",
+    date: "2026-11-23",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: [
+      "resolve existing formatting failures in project checks",
+      "make package audits fail closed and record artifact evidence",
+    ],
+  },
+  {
+    version: "0.9.9",
+    date: "2026-11-09",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: ["SEO #6 version A title/meta on mcp-skills-vs-rag (#85)"],
+  },
+  {
+    version: "0.9.8",
+    date: "2026-11-09",
+    kind: "patch",
+    title: "Maintenance release",
+    highlights: ["Add /connect/quick: one-click free token + auth-injected MCP configs"],
+  },
   {
     version: "0.9.7",
     date: "2026-10-28",
@@ -190,7 +372,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: "0.6.4",
     date: "2026-10-23",
     kind: "patch",
-    title: "Maintenance release",
+    title: "Optional Jev selection for Agent Match",
     highlights: ["package model-scoped local business skill evaluation"],
   },
   {

@@ -8,6 +8,7 @@ import { generateText, Output } from "ai";
 import { supabaseAdmin as _supabaseAdmin } from "@/integrations/supabase/client.server";
 const supabaseAdmin = _supabaseAdmin;
 import { hashToken } from "@/lib/account/tokens.server";
+import { touchMcpToken } from "@/lib/auth/token-activity.server";
 import { processBulkUpload, previewUpload } from "@/lib/uploads/uploads.server";
 import { getGatewayModel } from "@/lib/ai-gateway";
 import { getIdempotent, putIdempotent } from "@/lib/mcp/idempotency";
@@ -21,15 +22,11 @@ const json = (v: unknown) => JSON.stringify(v, null, 2);
 async function resolveUserFromToken(token: string): Promise<string | null> {
   const { data } = await supabaseAdmin
     .from("mcp_tokens")
-    .select("user_id,id")
+    .select("user_id,id,last_used_at")
     .eq("token_hash", hashToken(token))
     .maybeSingle();
   if (!data) return null;
-  // best-effort touch last_used_at
-  await supabaseAdmin
-    .from("mcp_tokens")
-    .update({ last_used_at: new Date().toISOString() })
-    .eq("id", data.id);
+  await touchMcpToken(supabaseAdmin, data);
   return data.user_id;
 }
 
@@ -237,24 +234,30 @@ export const getPackageTool = defineTool({
   parameters: z.object({
     slug: z.string().describe("Package slug (e.g. cardiology-soul)"),
   }),
-  execute: async ({ slug }) => {
+  execute: async ({ slug }, ctx) => {
     const { data: pkg, error } = await supabaseAdmin
       .from("packages")
-      .select("id,slug,name,type,description,long_description,latest_version,author_handle")
+      .select(
+        "id,slug,name,type,description,long_description,latest_version,author_handle,author_id,price_credits",
+      )
       .eq("slug", slug)
       .eq("is_published", true)
       .eq("review_status", "approved")
       .maybeSingle();
     if (error) return json({ error: error.message });
     if (!pkg) return json({ error: "not_found" });
+    const { canReadPackageContent } = await import("@/lib/marketplace/content-access.server");
+    const userId = (ctx.auth?.claims as { user_id?: string } | undefined)?.user_id ?? null;
+    if (!(await canReadPackageContent(pkg, userId))) return json({ error: "purchase_required" });
     const { data: ver } = await supabaseAdmin
       .from("package_versions")
       .select("version,status,system_prompt,rules,examples,compatibility,notes")
       .eq("package_id", pkg.id)
-      .order("created_at", { ascending: false })
+      .eq("version", pkg.latest_version)
       .limit(1)
       .maybeSingle();
-    return json({ package: pkg, version: ver });
+    const { author_id: _authorId, ...publicPackage } = pkg;
+    return json({ package: publicPackage, version: ver });
   },
 });
 

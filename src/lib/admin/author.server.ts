@@ -1,4 +1,4 @@
-import { toJson } from "@/lib/json";
+import { toJsonRequired } from "@/lib/json";
 import { recordOf } from "@/lib/json";
 import type { AppDatabaseClient } from "@/integrations/supabase/database";
 import { generateText, Output } from "ai";
@@ -367,9 +367,9 @@ export async function insertDraftPackage(
     status: "beta",
     notes: `Source: ${meta.source_kind} (${meta.source_ref})`,
     system_prompt: draft.system_prompt,
-    rules: toJson(draft.rules),
-    examples: toJson(draft.examples),
-    compatibility: toJson(draft.compatibility),
+    rules: toJsonRequired(draft.rules),
+    examples: toJsonRequired(draft.examples),
+    compatibility: toJsonRequired(draft.compatibility),
   });
   if (verErr) throw new Response(`Insert version failed: ${verErr.message}`, { status: 500 });
 

@@ -85,7 +85,16 @@ export function Footer() {
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-2 px-6 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center">
           <span>
-            © {new Date().getFullYear()} Super Agent Skill, Inc. — Made for agents, not for slides.
+            © {new Date().getFullYear()} Super Agent Skill, Inc. — Founded by{" "}
+            <a
+              href="https://gustavocaetano.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary"
+            >
+              Gustavo Caetano
+            </a>
+            .
           </span>
           <span
             className="font-mono"

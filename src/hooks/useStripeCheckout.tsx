@@ -15,6 +15,7 @@ export function useStripeCheckout() {
   const openCheckout = useCallback((opts: CheckoutOptions) => {
     setOptions(opts);
     setIsOpen(true);
+    window.__lovableEvents?.track?.("project.checkout_started", { price: opts.priceId });
   }, []);
 
   const closeCheckout = useCallback(() => {

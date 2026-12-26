@@ -1,0 +1,141 @@
+{
+  "manifestVersion": 1,
+  "sdkVersion": "1.4.0",
+  "workflowId": "indexnow-sync",
+  "description": "Submits only new, changed, and removed public sitemap URLs to IndexNow.",
+  "workflowVersion": "v1",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {},
+    "type": "object"
+  },
+  "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "removed": {
+        "type": "number"
+      },
+      "scanned": {
+        "type": "number"
+      },
+      "status": {
+        "enum": [
+          "baseline",
+          "submitted",
+          "unchanged"
+        ],
+        "type": "string"
+      },
+      "submitted": {
+        "type": "number"
+      }
+    },
+    "required": [
+      "status",
+      "scanned",
+      "submitted",
+      "removed"
+    ],
+    "type": "object"
+  },
+  "triggers": [
+    {
+      "id": "indexnow-hourly",
+      "schedule": {
+        "cadence": {
+          "hourly": {}
+        },
+        "timeZone": "UTC",
+        "enabled": true,
+        "overlapPolicy": "skip",
+        "input": {}
+      }
+    }
+  ],
+  "graph": {
+    "source": "inferred",
+    "scope": "handler",
+    "complete": true,
+    "nodes": [
+      {
+        "id": "node-0",
+        "label": "Detect sitemap changes",
+        "step": {
+          "stepId": "detect-sitemap-changes",
+          "description": "Reads the published sitemap and the last saved snapshot.\n- Compares every public URL and its last modification marker.\n- Finds new, changed, and removed URLs.\n- Does not resubmit unchanged pages.",
+          "executionPolicy": {
+            "maxAttempts": 3,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 1000,
+            "hasCustomShouldRetry": false,
+            "timeoutMs": 60000
+          }
+        }
+      },
+      {
+        "id": "node-1",
+        "label": "IndexNow submission batches",
+        "parallel": {
+          "groupId": "indexnow-batches",
+          "step": {
+            "stepIdTemplate": "submit-indexnow-batch-{index}",
+            "description": "Sends one batch of changed public URLs to IndexNow.\n- Includes new, updated, and removed pages only.\n- Sends no customer data.\n- Accepts at most 10,000 URLs per batch.",
+            "executionPolicy": {
+              "maxAttempts": 3,
+              "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+              "retryBaseMs": 2000,
+              "hasCustomShouldRetry": false,
+              "timeoutMs": 60000
+            }
+          }
+        }
+      },
+      {
+        "id": "node-2",
+        "label": "The first scan or a sitemap change requires a new snapshot",
+        "branch": {
+          "branchId": "snapshot-save-required",
+          "condition": "snapshot.isBaseline || snapshot.changedUrls.length > 0",
+          "description": "The first scan or a sitemap change requires a new snapshot"
+        }
+      },
+      {
+        "id": "node-3",
+        "label": "Save sitemap snapshot",
+        "step": {
+          "stepId": "save-indexnow-snapshot",
+          "description": "Saves current URL markers after the first scan or a successful IndexNow submission so the next hourly run does not resubmit unchanged pages.",
+          "executionPolicy": {
+            "maxAttempts": 1,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 500,
+            "hasCustomShouldRetry": false
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "node-0",
+        "target": "node-1",
+        "order": {}
+      },
+      {
+        "source": "node-1",
+        "target": "node-2",
+        "order": {}
+      },
+      {
+        "source": "node-2",
+        "target": "node-3",
+        "branch": {
+          "outcome": true
+        }
+      }
+    ],
+    "diagnostics": []
+  },
+  "current": true,
+  "routePath": "/api/workflows"
+}

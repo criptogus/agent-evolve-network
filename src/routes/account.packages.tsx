@@ -71,12 +71,14 @@ function AccountPackagesPage() {
   const [phrase, setPhrase] = useState("");
   const [price, setPrice] = useState<string>("0");
   const [acknowledged, setAcknowledged] = useState(false);
+  const [assignsIp, setAssignsIp] = useState(false);
 
   const closeDialog = () => {
     setTarget(null);
     setPhrase("");
     setPrice("0");
     setAcknowledged(false);
+    setAssignsIp(false);
   };
 
   const pubMut = useMutation({
@@ -85,6 +87,7 @@ function AccountPackagesPage() {
       publish: boolean;
       confirm_phrase?: string;
       price_credits?: number;
+      accept_ip_assignment?: boolean;
     }) => setPub({ data: input }),
     onSuccess: (r) => {
       if (r.submitted_for_review) {
@@ -106,7 +109,7 @@ function AccountPackagesPage() {
   const phraseMatches = phrase.trim() === expectedPhrase;
   const priceNum = Number(price);
   const priceValid = Number.isFinite(priceNum) && priceNum >= 0 && priceNum <= 100000;
-  const canConfirmPublish = phraseMatches && acknowledged && priceValid;
+  const canConfirmPublish = phraseMatches && acknowledged && assignsIp && priceValid;
 
   return (
     <SitePage>
@@ -335,6 +338,24 @@ function AccountPackagesPage() {
               </span>
             </label>
 
+            <label className="flex items-start gap-2 rounded-md border border-primary/30 bg-primary/5 p-3 text-sm">
+              <input
+                type="checkbox"
+                checked={assignsIp}
+                onChange={(e) => setAssignsIp(e.target.checked)}
+                className="mt-1"
+              />
+              <span className="text-muted-foreground">
+                I assign <strong className="text-foreground">{target?.name}</strong> and the
+                versions I submit for this listing to Super Agent Skill, Inc. under the{" "}
+                <Link to="/terms" hash="contributor-ip" className="text-primary hover:underline">
+                  Contributor IP Assignment (§6.1)
+                </Link>
+                . It may use, improve, sublicense and sell it, and I keep the right to use my
+                original text elsewhere. My other drafts and agents stay mine.
+              </span>
+            </label>
+
             <div className="space-y-2">
               <Label htmlFor="phrase">
                 Type{" "}
@@ -366,6 +387,7 @@ function AccountPackagesPage() {
                   publish: true,
                   confirm_phrase: phrase.trim(),
                   price_credits: priceNum,
+                  accept_ip_assignment: assignsIp,
                 });
               }}
             >

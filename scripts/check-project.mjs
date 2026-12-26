@@ -32,6 +32,12 @@ for (const check of checks) {
   console.log(`${check}: ${run.status === 0 ? "PASS" : "FAIL"} (${log})`);
 }
 const failed = results.filter((result) => result.code !== 0).length;
+// Show why a check failed in the job log itself, not only in the uploaded receipts.
+for (const result of results.filter((r) => r.code !== 0)) {
+  const text = readFileSync(result.log, "utf8");
+  console.log(`--- ${result.check} (last 6000 characters of ${result.log}) ---`);
+  console.log(text.slice(-6000));
+}
 writeFileSync(
   "artifacts/validation/results.json",
   JSON.stringify({ results, passed: results.length - failed, failed }, null, 2),

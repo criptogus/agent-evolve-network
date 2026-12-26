@@ -16,19 +16,20 @@ import { SecurityPromise } from "@/components/site/home/SecurityPromise";
 import { PlansTeaser } from "@/components/site/home/PlansTeaser";
 import { Faq } from "@/components/site/home/Faq";
 import { CtaSection } from "@/components/site/home/CtaSection";
+import { MidCta } from "@/components/site/home/MidCta";
 import { SKILLS_LABEL } from "@/lib/site-stats";
 import { getLiveSiteStats } from "@/lib/site-stats.functions";
 import { canonicalLink } from "@/lib/seo/canonical";
 
 // Kept under 60 chars so Google renders the full title.
-const TITLE = "AI Agent Skills Marketplace — Super Agent Skill";
+const TITLE = "Super Agent Skill — Tested AI Agent Skills Marketplace";
 
 // Static branded share card in public/ — bump the filename when artwork changes.
 const OG_IMAGE = "https://superagentskill.com/og-2026-07-31.jpg";
 
 // Kept between 50 and 160 chars.
 function buildDescription(skillsLabel: string) {
-  return `${skillsLabel} agent skills — inspect available evaluation evidence and version-specific trust reports. Install with the open skills CLI (skills.sh), our CLI or MCP.`;
+  return `Super agent skills for Claude, Codex and Cursor: ${skillsLabel} skills with trust reports you can check before installing. Free to start, one command.`;
 }
 
 export const Route = createFileRoute("/")({
@@ -188,12 +189,14 @@ function Home() {
       <Hero />
       <Problem />
       <LabSteps />
+      <MidCta id="mid_after_lab" line="See the trust report for a skill before your agent runs it." />
       <OpenSkills />
 
       <AgentFactory />
       <University />
       <FounderLetter />
       <SecurityPromise />
+      <MidCta id="mid_after_security" line="Free to start. Connect your agent in one step." />
       <PlansTeaser />
       <Faq />
       <CtaSection />

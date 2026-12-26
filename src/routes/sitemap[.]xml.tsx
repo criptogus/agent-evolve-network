@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { supabaseAdmin as _supabaseAdmin } from "@/integrations/supabase/client.server";
 import { USE_CASES } from "@/lib/seo/use-cases";
 import { COMPARISONS } from "@/lib/seo/comparisons";
+import { listAgentSummaries } from "@/lib/agents/catalog";
+import { PLATFORM_BUILD_DATE } from "@/lib/version";
 
 const supabaseAdmin = _supabaseAdmin;
 
@@ -16,7 +18,6 @@ const STATIC_ROUTES: Array<{ path: string; priority: number; changefreq: string 
   { path: "/agents", priority: 0.85, changefreq: "weekly" },
   { path: "/bounties", priority: 0.6, changefreq: "daily" },
   { path: "/leaderboard", priority: 0.6, changefreq: "daily" },
-  { path: "/play", priority: 0.55, changefreq: "weekly" },
   { path: "/nda", priority: 0.3, changefreq: "yearly" },
   { path: "/connect", priority: 0.95, changefreq: "weekly" },
   { path: "/pricing", priority: 0.9, changefreq: "weekly" },
@@ -32,13 +33,11 @@ const STATIC_ROUTES: Array<{ path: string; priority: number; changefreq: string 
   { path: "/use-cases", priority: 0.7, changefreq: "weekly" },
   { path: "/packs", priority: 0.7, changefreq: "weekly" },
   { path: "/forge", priority: 0.7, changefreq: "weekly" },
-  { path: "/skillforge", priority: 0.65, changefreq: "weekly" },
   { path: "/generate", priority: 0.65, changefreq: "weekly" },
   { path: "/match", priority: 0.6, changefreq: "monthly" },
   { path: "/evaluation", priority: 0.6, changefreq: "monthly" },
   { path: "/certify", priority: 0.6, changefreq: "monthly" },
   { path: "/community", priority: 0.6, changefreq: "weekly" },
-  { path: "/signup", priority: 0.5, changefreq: "yearly" },
   { path: "/terms", priority: 0.3, changefreq: "yearly" },
   { path: "/privacy", priority: 0.3, changefreq: "yearly" },
   { path: "/refunds", priority: 0.3, changefreq: "yearly" },
@@ -110,14 +109,21 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         const staticUrls: UrlEntry[] = STATIC_ROUTES.map((r) => ({
           loc: `${SITE}${r.path}`,
+          lastmod: PLATFORM_BUILD_DATE,
           priority: r.priority,
           changefreq: r.changefreq,
         }));
 
         const compareUrls: UrlEntry[] = [
-          { loc: `${SITE}/compare`, priority: 0.7, changefreq: "weekly" },
+          {
+            loc: `${SITE}/compare`,
+            lastmod: PLATFORM_BUILD_DATE,
+            priority: 0.7,
+            changefreq: "weekly",
+          },
           ...COMPARISONS.map((c) => ({
             loc: `${SITE}/compare/${c.slug}`,
+            lastmod: PLATFORM_BUILD_DATE,
             priority: 0.7,
             changefreq: "monthly",
           })),
@@ -125,7 +131,15 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         const useCaseUrls: UrlEntry[] = USE_CASES.map((u) => ({
           loc: `${SITE}/use-case/${u.vertical}/${u.task}`,
+          lastmod: PLATFORM_BUILD_DATE,
           priority: 0.65,
+          changefreq: "weekly",
+        }));
+
+        const agentUrls: UrlEntry[] = listAgentSummaries().map((a) => ({
+          loc: `${SITE}/agents/${encodeURIComponent(a.slug)}`,
+          lastmod: PLATFORM_BUILD_DATE,
+          priority: 0.8,
           changefreq: "weekly",
         }));
 
@@ -138,6 +152,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           ...staticUrls,
           ...compareUrls,
           ...useCaseUrls,
+          ...agentUrls,
           ...packageUrls,
           ...collectionUrls,
         ];

@@ -62,24 +62,25 @@ export function Hero() {
                 Try with my agent
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
+            </div>
+
+            <p className="mx-auto mt-3 max-w-[22rem] text-xs leading-relaxed text-deep-muted sm:max-w-none lg:mx-0">
+              Free tier for public skills · No card ·{" "}
               <Link
                 to="/agents"
                 onClick={() =>
                   track("cta_clicked", { cta: "hero_secondary_agents", to: "/agents" })
                 }
-                className="inline-flex h-12 w-full items-center justify-center rounded-xl border border-deep-border bg-deep-elevated px-6 text-[15px] font-medium text-deep-foreground transition-colors hover:bg-deep-elevated/70 sm:w-auto"
+                className="underline decoration-dotted hover:text-deep-foreground"
               >
-                Browse ready-made agents
-              </Link>
-            </div>
-
-            <p className="mx-auto mt-3 max-w-[22rem] text-xs leading-relaxed text-deep-muted sm:max-w-none lg:mx-0">
-              Free tier for public skills · No signup to browse ·{" "}
+                browse ready-made agents
+              </Link>{" "}
+              ·{" "}
               <Link
                 to="/agents/new"
                 className="underline decoration-dotted hover:text-deep-foreground"
               >
-                or build a custom agent
+                build a custom agent
               </Link>
             </p>
 

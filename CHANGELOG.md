@@ -11,6 +11,145 @@ Component artifacts are versioned and released independently via git tags:
 - **`super-agent` CLI** — `cli-v*` tags publish cross-platform binaries.
 - **`@superagentskill/sdk`** — versioned in `packages/sdk-ts/package.json`.
 
+## [0.10.0] — 2026-12-20 — *Genesis* (alpha) — Feature update
+
+### Changed
+
+- Add an hourly IndexNow App Workflow that submits only new, changed, and removed sitemap URLs
+- Connect Bing Webmaster Tools and IndexNow
+- Catalog search tool returns the real package page paths
+- Agent readiness: Link headers, API catalog, OpenAPI, MCP server card, skills index, ARD catalog, Content Signals and a WebMCP catalog search tool
+
+## [0.9.27] — 2026-12-16 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- Billing page shows Manage subscription only for plans with a billing account; complimentary plans get a note instead
+
+## [0.9.26] — 2026-12-16 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- Checkout shows an unavailable notice instead of crashing when the payments token is missing; builds keep test and live payment tokens separate
+
+## [0.9.25] — 2026-12-16 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- one Stripe customer per buyer, portal opens the account holding Pro, billing page waits for the plan before showing it
+
+## [0.9.24] — 2026-12-16 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- Count Google and GitHub sign-ups as a sign-up milestone when the visitor returns with a newly created account
+
+## [0.9.23] — 2026-12-16 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- Traffic-data improvements: clear next step on package and agent pages, one primary homepage button, conversion milestones, visit-source split in the admin funnel, /play out of search, new search titles, mobile fix on package pages
+
+## [0.9.22] — 2026-12-16 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- Housekeeping and minor improvements.
+
+## [0.9.21] — 2026-12-11 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- align agent route fallback with formatter
+
+## [0.9.20] — 2026-12-11 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- lighter first render with an A–Z index linking every package; agent titles; sitemap test covers agents
+- Agent pages and Marketplace list load their content on first render; agents added to the sitemap
+
+## [0.9.19] — 2026-12-11 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- satisfy lint gate without changing generated schema contracts
+- format sitemap regression to repository conventions
+- Fix sub-pages that showed their parent page: bounty details, new bounty, MCP docs, impact report, pack customizer, admin new package
+- synchronize lockfile with current platform config
+- Fix Quick connect and per-tool Connect pages showing the main Connect page instead of their own content
+
+## [0.9.18] — 2026-12-04 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- keep main's formatting of the Supabase types with the live is_verified column
+- print the tail of each failed check in the job log
+- format the Lovable preview auth storage file for the lint gate
+
+## [0.9.17] — 2026-12-04 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- Contributor IP Assignment only when a skill is submitted for listing (#96)
+
+## [0.9.16] — 2026-12-04 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- Get Pro and Agent Pass open checkout right after signup (#95)
+
+## [0.9.15] — 2026-12-01 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- resolve npm audit advisories (1 critical, 10 moderate) (#94)
+
+## [0.9.14] — 2026-12-01 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- install the super-agent CLI from the repository, not npm (#93)
+
+## [0.9.13] — 2026-11-30 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- add offers and real ratings to marketplace Product JSON-LD
+
+## [0.9.12] — 2026-11-23 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- preserve generated schema relationships on main
+- close advanced audit authorization and trust gaps
+- lock CRM jobs to scheduler secret, owner checks for diagnoses/reports/favorites, checkout guards, private package content, DB function grants and RLS hardening
+
+## [0.9.11] — 2026-11-23 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- restrict privileged RPCs and public plan access
+
+## [0.9.10] — 2026-11-23 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- resolve existing formatting failures in project checks
+- make package audits fail closed and record artifact evidence
+
+## [0.9.9] — 2026-11-09 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- SEO #6 version A title/meta on mcp-skills-vs-rag (#85)
+
+## [0.9.8] — 2026-11-09 — *Genesis* (alpha) — Maintenance release
+
+### Changed
+
+- Add /connect/quick: one-click free token + auth-injected MCP configs
+
 ## [0.9.7] — 2026-10-28 — *Genesis* (alpha) — Maintenance release
 
 ### Changed
@@ -135,7 +274,7 @@ Component artifacts are versioned and released independently via git tags:
 - Bind approval writes to the evaluated version and confirm the returned reviewer/status; reject errors and no-op writes.
 - Keep failed server responses from being reported as successful review decisions.
 
-## [0.6.4] — 2026-10-23 — *Genesis* (alpha) — Maintenance release
+## [0.6.4] — 2026-10-23 — *Genesis* (alpha) — Optional Jev selection for Agent Match
 
 ### Changed
 

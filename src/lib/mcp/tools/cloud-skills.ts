@@ -1,8 +1,10 @@
+import { hasProSubscription } from "@/lib/auth/pro-subscription.server";
 import type { ToolExecutionContext } from "mcp-tanstack-start";
 import { defineTool } from "mcp-tanstack-start";
 import { z } from "zod";
 import { supabaseAdmin as _supabaseAdmin } from "@/integrations/supabase/client.server";
 import { hashToken } from "@/lib/account/tokens.server";
+import { touchMcpToken } from "@/lib/auth/token-activity.server";
 
 const supabaseAdmin = _supabaseAdmin;
 const json = (v: unknown) => JSON.stringify(v, null, 2);
@@ -10,14 +12,11 @@ const json = (v: unknown) => JSON.stringify(v, null, 2);
 async function resolveUserFromToken(token: string): Promise<string | null> {
   const { data } = await supabaseAdmin
     .from("mcp_tokens")
-    .select("user_id,id")
+    .select("user_id,id,last_used_at")
     .eq("token_hash", hashToken(token))
     .maybeSingle();
   if (!data) return null;
-  await supabaseAdmin
-    .from("mcp_tokens")
-    .update({ last_used_at: new Date().toISOString() })
-    .eq("id", data.id);
+  await touchMcpToken(supabaseAdmin, data);
   return data.user_id;
 }
 
@@ -33,23 +32,12 @@ export async function requirePaidUser(ctx: ToolExecutionContext): Promise<string
     );
   }
 
-  const { data: sub } = await supabaseAdmin
-    .from("subscriptions")
-    .select("status, current_period_end")
-    .eq("user_id", userId)
-    .in("status", ["active", "trialing", "past_due"])
-    .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-
-  const isActive =
-    !!sub && (!sub.current_period_end || new Date(sub.current_period_end) > new Date());
+  const isActive = await hasProSubscription(supabaseAdmin, userId);
   if (!isActive) {
     throw new Error(
       json({
         error: "subscription_required",
-        message:
-          "Cloud Skill Manager requires Agent Pass or Enterprise. Upgrade at superagentskill.com/pricing.",
+        message: "Cloud Skill Manager requires Pro. Upgrade at superagentskill.com/pricing.",
       }),
     );
   }
