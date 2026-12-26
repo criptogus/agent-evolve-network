@@ -1,6 +1,6 @@
 {
   "manifestVersion": 1,
-  "sdkVersion": "1.1.0",
+  "sdkVersion": "1.4.0",
   "workflowId": "indexnow-sync",
   "description": "Submits only new, changed, and removed public sitemap URLs to IndexNow.",
   "workflowVersion": "v1",
@@ -56,7 +56,7 @@
   "graph": {
     "source": "inferred",
     "scope": "handler",
-    "complete": false,
+    "complete": true,
     "nodes": [
       {
         "id": "node-0",
@@ -75,11 +75,6 @@
       },
       {
         "id": "node-1",
-        "label": "Helper calls and dynamic expressions are not followed",
-        "unknown": {}
-      },
-      {
-        "id": "node-2",
         "label": "IndexNow submission batches",
         "parallel": {
           "groupId": "indexnow-batches",
@@ -97,7 +92,7 @@
         }
       },
       {
-        "id": "node-3",
+        "id": "node-2",
         "label": "The first scan or a sitemap change requires a new snapshot",
         "branch": {
           "branchId": "snapshot-save-required",
@@ -106,7 +101,7 @@
         }
       },
       {
-        "id": "node-4",
+        "id": "node-3",
         "label": "Save sitemap snapshot",
         "step": {
           "stepId": "save-indexnow-snapshot",
@@ -118,11 +113,6 @@
             "hasCustomShouldRetry": false
           }
         }
-      },
-      {
-        "id": "node-5",
-        "label": "Helper calls and dynamic expressions are not followed",
-        "unknown": {}
       }
     ],
     "edges": [
@@ -139,31 +129,12 @@
       {
         "source": "node-2",
         "target": "node-3",
-        "order": {}
-      },
-      {
-        "source": "node-3",
-        "target": "node-4",
         "branch": {
           "outcome": true
         }
-      },
-      {
-        "source": "node-4",
-        "target": "node-5",
-        "order": {}
-      },
-      {
-        "source": "node-3",
-        "target": "node-5",
-        "branch": {
-          "outcome": false
-        }
       }
     ],
-    "diagnostics": [
-      "Helper calls and dynamic expressions are not followed"
-    ]
+    "diagnostics": []
   },
   "current": true,
   "routePath": "/api/workflows"
