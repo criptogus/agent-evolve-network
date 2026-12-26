@@ -61,12 +61,15 @@ const payload = {
 if (dryRun) {
   console.log(`Validated ${urls.length} URLs for ${KEY_LOCATION}; nothing was sent.`);
 } else {
-  const response = await fetch(INDEXNOW_ENDPOINT, {
-    method: "POST",
-    headers: { "Content-Type": "application/json; charset=utf-8" },
-    body: JSON.stringify(payload),
-  });
-  const body = await response.text();
-  if (!response.ok) throw new Error(`IndexNow submission failed [${response.status}]: ${body}`);
-  console.log(`IndexNow accepted ${urls.length} URLs [${response.status}].`);
+  for (const [position, singleUrl] of urls.entries()) {
+    if (position > 0) await new Promise(resolve => setTimeout(resolve, 500));
+    const response = await fetch(INDEXNOW_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify({ ...payload, urlList: [singleUrl] }),
+    });
+    const body = await response.text();
+    if (![200, 202].includes(response.status)) throw new Error(`IndexNow submission failed [${response.status}]: ${body}`);
+  }
+  console.log(`IndexNow accepted ${urls.length} URLs.`);
 }

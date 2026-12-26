@@ -43,19 +43,22 @@ export async function submitIndexNowBatch(urls: string[]): Promise<number> {
     }
   }
 
-  const response = await fetch(INDEXNOW_ENDPOINT, {
-    method: "POST",
-    headers: { "Content-Type": "application/json; charset=utf-8" },
-    body: JSON.stringify({
-      host: new URL(SITE_ORIGIN).hostname,
-      key: INDEXNOW_KEY,
-      keyLocation: INDEXNOW_KEY_LOCATION,
-      urlList: urls,
-    }),
-  });
-  if (!response.ok) {
-    const body = await response.text();
-    throw new Error(`IndexNow submission failed [${response.status}]: ${body.slice(0, 500)}`);
+  for (const [position, singleUrl] of urls.entries()) {
+    if (position > 0) await new Promise(resolve => setTimeout(resolve, 500));
+    const response = await fetch(INDEXNOW_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify({
+        host: new URL(SITE_ORIGIN).hostname,
+        key: INDEXNOW_KEY,
+        keyLocation: INDEXNOW_KEY_LOCATION,
+        urlList: [singleUrl],
+      }),
+    });
+    if (![200, 202].includes(response.status)) {
+      const body = await response.text();
+      throw new Error(`IndexNow submission failed [${response.status}]: ${body.slice(0, 500)}`);
+    }
   }
   return urls.length;
 }
