@@ -1,5 +1,10 @@
 # Roadmap
 
+## IndexNow reliability (2026-12-26)
+
+- [x] Replace per-URL pauses with one bounded bulk request, preserving published v1 runs.
+- [x] Test release-sized and maximum batches, failure handling, and compilation; do not publish.
+
 ## MCP reliability (2026-12-26)
 
 - [x] Reject unsupported GET notification streams without hanging; preserve POST and discovery GET.

@@ -20,7 +20,7 @@ Append `--dry-run` to validate the request without sending it. The command accep
 
 ## Automatic submissions
 
-The published app runs the `indexnow-sync` App Workflow hourly. Its first run saves a baseline without resubmitting the catalog. Later runs compare each sitemap URL and `lastmod` marker with that baseline, submit only new, changed, or removed URLs, and save the new snapshot after a successful submission. Unchanged pages are not sent again.
+The published app runs the `indexnow-sync` App Workflow hourly. Its first run saves a baseline without resubmitting the catalog. Later runs compare each sitemap URL and `lastmod` marker with that baseline, submit only new, changed, or removed URLs, and save the new snapshot after a successful submission. Unchanged pages are not sent again. Version v2 sends each batch of up to 10,000 URLs in a single request with a 45-second request deadline, within the 60-second step deadline. Failed submissions do not advance the snapshot. Published v1 runs retain their original implementation until they finish.
 
 Schedules run only on the published app. Project editors can inspect or test the workflow under **More → Workflows**; a manual test uses the same live sitemap and internal snapshot.
 

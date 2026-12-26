@@ -2,10 +2,11 @@ import { createWorkflow } from "@lovable.dev/workflows-sdk";
 import { z } from "zod";
 import { loadIndexNowDiff, saveIndexNowSnapshot, submitIndexNowBatch } from "./indexnow.server";
 import { chunkUrls } from "./shared";
+import { indexnowSyncV1 } from "./v1";
 
 export const indexnowSync = createWorkflow({
   id: "indexnow-sync",
-  version: "v1",
+  version: "v2",
   description: "Submits only new, changed, and removed public sitemap URLs to IndexNow.",
   input: z.object({}),
   output: z.object({
@@ -14,7 +15,7 @@ export const indexnowSync = createWorkflow({
     submitted: z.number(),
     removed: z.number(),
   }),
-}).handler(async (ctx) => {
+}).previousVersions([indexnowSyncV1]).handler(async (ctx) => {
   const snapshot = await ctx.step("detect-sitemap-changes", () => loadIndexNowDiff(), {
     timeout: 60000,
     retry: { maxAttempts: 3, backoff: "exponential", baseMs: 1000 },
@@ -38,7 +39,7 @@ export const indexnowSync = createWorkflow({
           description: `Sends one batch of changed public URLs to IndexNow.
 - Includes new, updated, and removed pages only.
 - Sends no customer data.
-- Accepts at most 10,000 URLs per batch.`,
+- Sends up to 10,000 URLs together in one request, without per-page pauses.`,
           group: { id: "indexnow-batches", label: "IndexNow submission batches" },
         },
       }),
