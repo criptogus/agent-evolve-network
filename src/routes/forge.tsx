@@ -40,7 +40,7 @@ export const Route = createFileRoute("/forge")({
       {
         name: "description",
         content:
-          "Proprietary AI to author, evaluate and evolve skills, playbooks, souls and guardrails.",
+          "Use SkillForge to write, evaluate and refine AI agent skills, playbooks and guardrails. Turn your workflow into reusable instructions for your agents.",
       },
     ],
   }),

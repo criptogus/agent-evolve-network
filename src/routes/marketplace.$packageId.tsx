@@ -53,13 +53,19 @@ export const Route = createFileRoute("/marketplace/$packageId")({
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [] };
+    const summaries: Record<string, string> = {
+      "commission-modeler": "Compare sales compensation plans against historical quota attainment with Commission Modeler. Explore how different payout rules affect your sales team.",
+      "google-ads-search": "Plan high-intent Google Ads search campaigns with Google Ads Search Strategist. Organize keywords by theme, select match types and build focused ad groups.",
+      "token-cost-profiler": "Track input and output tokens, latency and cost per LLM request with Token Cost Profiler. Find which calls consume the most time and money in your AI workflow."
+    };
+    const description = summaries[params.packageId] ?? loaderData.pkg.description;
     const url = `https://superagentskill.com/marketplace/${params.packageId}`;
     return {
       meta: [
         { title: `${loaderData.pkg.name} — Super Agent Skill` },
-        { name: "description", content: loaderData.pkg.description },
+        { name: "description", content: description },
         { property: "og:title", content: `${loaderData.pkg.name} — Super Agent Skill` },
-        { property: "og:description", content: loaderData.pkg.description },
+        { property: "og:description", content: description },
         { property: "og:url", content: url },
         { property: "og:type", content: "product" },
       ],

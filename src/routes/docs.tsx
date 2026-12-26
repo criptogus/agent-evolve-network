@@ -25,7 +25,7 @@ export const Route = createFileRoute("/docs")({
       {
         name: "description",
         content:
-          "Connect any AI agent to Super Agent Skill through MCP. Quickstart, capabilities, and SkillForge.",
+          "Connect an AI agent to Super Agent Skill through MCP. Follow the quickstart, explore available capabilities and learn how to build skills with SkillForge.",
       },
       { property: "og:title", content: "Docs — Super Agent Skill" },
       {
@@ -44,7 +44,7 @@ export const Route = createFileRoute("/docs")({
           "@type": "Article",
           headline: "Super Agent Skill — Documentation",
           description:
-            "Connect any AI agent to Super Agent Skill through MCP. Quickstart, capabilities, and SkillForge.",
+            "Connect an AI agent to Super Agent Skill through MCP. Follow the quickstart, explore available capabilities and learn how to build skills with SkillForge.",
           url: "https://superagentskill.com/docs",
           author: { "@type": "Organization", name: "Super Agent Skill" },
         }),
