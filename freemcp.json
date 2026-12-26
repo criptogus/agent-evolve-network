@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "name": "Super Agent Skill",
+  "description": "Search published AI agent skills, playbooks and guardrails. Inspect a package and its evaluation evidence before deciding whether to install it.",
+  "repository": "https://github.com/criptogus/agent-evolve-network",
+  "category": "Development",
+  "transport": "http",
+  "installation": {
+    "endpoint": "https://superagentskill.com/api/public/mcp"
+  },
+  "tools": [
+    {
+      "name": "list_packages",
+      "description": "List published packages by type or text filter."
+    },
+    {
+      "name": "search_registry",
+      "description": "Find packages in the registry."
+    },
+    {
+      "name": "get_package",
+      "description": "Read a package before installing it."
+    }
+  ],
+  "prerequisites": [
+    "An MCP client supporting Streamable HTTP."
+  ],
+  "permissions": [
+    "The hosted service receives tool arguments over HTTPS. Keep secrets and private data out of queries.",
+    "Public package discovery is anonymous. Write operations require OAuth authorization."
+  ]
+}
