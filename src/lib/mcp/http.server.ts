@@ -12,6 +12,7 @@ const QuotaSchema = z.object({
 });
 type Quota = z.infer<typeof QuotaSchema>;
 import { responseOutcome } from "./outcome.ts";
+import { statelessMcpGetResponse } from "./stateless-get";
 import { createMcpServer } from "mcp-tanstack-start";
 import { MCP_SERVER_NAME, MCP_SERVER_VERSION } from "./server-info";
 import {
@@ -490,6 +491,8 @@ async function handle(request: Request): Promise<Response> {
  * mirror gives those clients an identical, fully-featured MCP endpoint.
  */
 export async function handleMcpHttp(request: Request): Promise<Response> {
+  const getResponse = statelessMcpGetResponse(request, CORS_HEADERS);
+  if (getResponse) return getResponse;
   return handle(request);
 }
 

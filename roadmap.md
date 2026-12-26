@@ -1,5 +1,11 @@
 # Roadmap
 
+## MCP reliability (2026-12-26)
+
+- [x] Reject unsupported GET notification streams without hanging; preserve POST and discovery GET.
+- [x] Throttle personal-token activity writes consistently across verification paths, without changing authentication.
+- [x] Run regression tests and preview endpoint checks; publication remains a separate action.
+
 ## Search engine setup (2026-12-20)
 
 - [x] Google Search Console: `https://superagentskill.com/` is verified; the existing sitemap was downloaded with 750 submitted URLs and no errors or warnings.

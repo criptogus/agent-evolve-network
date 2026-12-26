@@ -1,6 +1,7 @@
 import { supabaseAdmin as _supabaseAdmin } from "@/integrations/supabase/client.server";
 import { sha256 } from "@/lib/oauth/mcp-oauth.server";
 import { hashToken } from "@/lib/account/tokens.server";
+import { touchMcpToken } from "./token-activity.server";
 
 const supabaseAdmin = _supabaseAdmin;
 
@@ -50,14 +51,11 @@ export async function verifyBearerDetailed(token: string): Promise<BearerResult>
   if (token.startsWith("sas_")) {
     const { data } = await supabaseAdmin
       .from("mcp_tokens")
-      .select("user_id,id")
+      .select("user_id,id,last_used_at")
       .eq("token_hash", hashToken(token))
       .maybeSingle();
     if (data?.user_id) {
-      await supabaseAdmin
-        .from("mcp_tokens")
-        .update({ last_used_at: new Date().toISOString() })
-        .eq("id", data.id);
+      await touchMcpToken(supabaseAdmin, data);
       return { ok: true, auth: { user_id: data.user_id, source: "pat" } };
     }
     return { ok: false, reason: "pat-rejected" };

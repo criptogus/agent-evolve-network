@@ -4,6 +4,7 @@ import { defineTool } from "mcp-tanstack-start";
 import { z } from "zod";
 import { supabaseAdmin as _supabaseAdmin } from "@/integrations/supabase/client.server";
 import { hashToken } from "@/lib/account/tokens.server";
+import { touchMcpToken } from "@/lib/auth/token-activity.server";
 
 const supabaseAdmin = _supabaseAdmin;
 const json = (v: unknown) => JSON.stringify(v, null, 2);
@@ -11,14 +12,11 @@ const json = (v: unknown) => JSON.stringify(v, null, 2);
 async function resolveUserFromToken(token: string): Promise<string | null> {
   const { data } = await supabaseAdmin
     .from("mcp_tokens")
-    .select("user_id,id")
+    .select("user_id,id,last_used_at")
     .eq("token_hash", hashToken(token))
     .maybeSingle();
   if (!data) return null;
-  await supabaseAdmin
-    .from("mcp_tokens")
-    .update({ last_used_at: new Date().toISOString() })
-    .eq("id", data.id);
+  await touchMcpToken(supabaseAdmin, data);
   return data.user_id;
 }
 
