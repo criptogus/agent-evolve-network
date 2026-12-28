@@ -24,7 +24,11 @@ export async function webResearch(topic: string, kind: string): Promise<Research
     try {
       const r = await fetch("https://api.perplexity.ai/chat/completions", {
         method: "POST",
-        headers: { Authorization: `Bearer ${ppx}`, "Content-Type": "application/json" },
+        headers: {
+          Authorization: `Bearer ${ppx}`,
+          "Content-Type": "application/json",
+          "X-Pplx-Integration": "agent-evolve-network",
+        },
         body: JSON.stringify({
           model: "sonar-pro",
           messages: [
