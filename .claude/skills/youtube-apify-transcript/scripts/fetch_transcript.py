@@ -7,12 +7,16 @@ Usage:
     python3 fetch_transcript.py "https://youtu.be/VIDEO_ID" --json
     python3 fetch_transcript.py "URL" --output transcript.txt
     python3 fetch_transcript.py --batch urls.txt
+    python3 fetch_transcript.py "URL" --provider pintostudio
     python3 fetch_transcript.py --cache-stats
     python3 fetch_transcript.py --clear-cache
 
 Requires:
     - APIFY_API_TOKEN environment variable
     - requests library
+
+Optional:
+    - YT_TRANSCRIPT_PROVIDER environment variable (johnvc or pintostudio)
 """
 
 import argparse
@@ -31,7 +35,13 @@ except ImportError:
     requests = None
 
 
-APIFY_ACTOR_ID = "johnvc~YoutubeTranscripts"
+# Provider name -> Apify Actor. build_actor_input() maps the request fields.
+PROVIDERS = {
+    "johnvc": "johnvc~YoutubeTranscripts",
+    "pintostudio": "pintostudio~youtube-transcript-scraper",
+}
+DEFAULT_PROVIDER = "johnvc"
+PROVIDER_ENV_VAR = "YT_TRANSCRIPT_PROVIDER"
 GOOSEWORKS_API_BASE = os.environ.get("GOOSEWORKS_API_BASE", "https://api.gooseworks.ai")
 GOOSEWORKS_API_KEY = os.environ.get("GOOSEWORKS_API_KEY")
 
@@ -52,6 +62,26 @@ def get_api_token():
         print("Error: Set GOOSEWORKS_API_KEY or APIFY_API_TOKEN env var.", file=sys.stderr)
         sys.exit(1)
     return token
+
+
+def resolve_provider(name=None):
+    """Pick the provider: --provider, then the env var, then the default.
+
+    Args:
+        name: Value of --provider, or None when the flag is not used.
+
+    Returns:
+        A key of PROVIDERS.
+
+    Raises:
+        ValueError: When the name is not a known provider.
+    """
+    provider = name or os.environ.get(PROVIDER_ENV_VAR) or DEFAULT_PROVIDER
+    provider = provider.strip().lower()
+    if provider not in PROVIDERS:
+        choices = ", ".join(sorted(PROVIDERS))
+        raise ValueError(f"unknown provider '{provider}' (choose from: {choices})")
+    return provider
 
 
 def _as_float(value, default=0.0):
@@ -75,7 +105,7 @@ def _normalize_segment(segment):
 
     Args:
         segment: A string cue or a dict from johnvc timestamped rows
-            (start/duration) or cached pintostudio rows (start/dur).
+            (start/duration) or pintostudio rows (start/dur, as strings).
 
     Returns:
         Dict with start, dur, and text.
@@ -92,16 +122,24 @@ def _normalize_segment(segment):
     }
 
 
-def build_actor_input(video_url, language=None):
-    """Build johnvc/YoutubeTranscripts run input.
+def build_actor_input(video_url, language=None, provider=DEFAULT_PROVIDER):
+    """Build the run input for a provider's Actor.
 
     Args:
         video_url: Canonical YouTube watch URL.
         language: Optional ISO 639-1 code from --lang.
+        provider: Key of PROVIDERS.
 
     Returns:
-        Actor input dict with youtube_url and optional languages.
+        johnvc: youtube_url and an optional languages list.
+        pintostudio: videoUrl and an optional targetLanguage string.
     """
+    if provider == "pintostudio":
+        payload = {"videoUrl": video_url}
+        if language:
+            payload["targetLanguage"] = language
+        return payload
+
     payload = {"youtube_url": video_url}
     if language:
         payload["languages"] = [language]
@@ -111,9 +149,8 @@ def build_actor_input(video_url, language=None):
 def normalize_transcript_result(result):
     """Normalize an Apify dataset item to title/language/segments.
 
-    Accepts live johnvc/YoutubeTranscripts rows (timestamped + duration),
-    cached pintostudio rows (data + dur), and already-normalized cache
-    files that store segments.
+    Accepts johnvc rows (timestamped + duration), pintostudio rows
+    (data + dur), and already-normalized cache files that store segments.
 
     Args:
         result: One dataset item or a cached transcript dict.
@@ -294,13 +331,13 @@ def print_cache_stats():
 
 # ============== APIFY FUNCTIONS ==============
 
-def run_apify_actor(video_url, api_token, language=None):
-    """Run the APIFY actor and return results."""
+def run_apify_actor(video_url, api_token, language=None, provider=DEFAULT_PROVIDER):
+    """Run the provider's APIFY actor and return results."""
 
     # Start the actor run
-    run_url = f"{APIFY_API_BASE}/acts/{APIFY_ACTOR_ID}/runs"
+    run_url = f"{APIFY_API_BASE}/acts/{PROVIDERS[provider]}/runs"
 
-    input_data = build_actor_input(video_url, language)
+    input_data = build_actor_input(video_url, language, provider)
 
     headers = {
         "Content-Type": "application/json"
@@ -472,7 +509,7 @@ def format_transcript_json(result, video_id):
 
 # ============== BATCH PROCESSING ==============
 
-def process_batch(batch_file, api_token, use_cache, language, output_json):
+def process_batch(batch_file, api_token, use_cache, language, output_json, provider=DEFAULT_PROVIDER):
     """Process a batch of URLs from a file."""
     if not os.path.exists(batch_file):
         print(f"Error: Batch file not found: {batch_file}", file=sys.stderr)
@@ -514,7 +551,7 @@ def process_batch(batch_file, api_token, use_cache, language, output_json):
         try:
             print(f"[{i}/{len(urls)}] Fetching {video_id}...", file=sys.stderr)
             video_url = f"https://www.youtube.com/watch?v={video_id}"
-            result = run_apify_actor(video_url, api_token, language)
+            result = run_apify_actor(video_url, api_token, language, provider)
 
             # Save to cache
             if use_cache:
@@ -537,7 +574,7 @@ def process_batch(batch_file, api_token, use_cache, language, output_json):
 
 # ============== SINGLE VIDEO PROCESSING ==============
 
-def process_single(url, api_token, use_cache, language):
+def process_single(url, api_token, use_cache, language, provider=DEFAULT_PROVIDER):
     """Process a single video URL. Returns (result, from_cache)."""
     video_id = extract_video_id(url)
     if not video_id:
@@ -554,7 +591,7 @@ def process_single(url, api_token, use_cache, language):
     # Fetch from APIFY
     video_url = f"https://www.youtube.com/watch?v={video_id}"
     print(f"Fetching transcript for: {video_id}", file=sys.stderr)
-    result = run_apify_actor(video_url, api_token, language)
+    result = run_apify_actor(video_url, api_token, language, provider)
 
     # Save to cache
     if use_cache:
@@ -584,6 +621,11 @@ def main():
     parser.add_argument(
         "--lang", "-l",
         help="Preferred transcript language (e.g., 'en', 'de')"
+    )
+    parser.add_argument(
+        "--provider", "-p",
+        choices=sorted(PROVIDERS),
+        help=f"Apify Actor to use (default: {PROVIDER_ENV_VAR} or {DEFAULT_PROVIDER})"
     )
 
     # Cache options
@@ -627,13 +669,19 @@ def main():
         print("\nError: Provide a URL or use --batch <file>", file=sys.stderr)
         sys.exit(1)
 
+    try:
+        provider = resolve_provider(args.provider)
+    except ValueError as exc:
+        print(f"Error: {PROVIDER_ENV_VAR}: {exc}", file=sys.stderr)
+        sys.exit(1)
+
     # Get API token
     api_token = get_api_token()
     use_cache = not args.no_cache
 
     # Batch mode
     if args.batch:
-        results = process_batch(args.batch, api_token, use_cache, args.lang, args.json)
+        results = process_batch(args.batch, api_token, use_cache, args.lang, args.json, provider)
 
         if args.json and results:
             # Output all results as JSON array
@@ -650,7 +698,7 @@ def main():
         return
 
     # Single URL mode
-    result, from_cache = process_single(args.url, api_token, use_cache, args.lang)
+    result, from_cache = process_single(args.url, api_token, use_cache, args.lang, provider)
     video_id = extract_video_id(args.url)
 
     # Format output

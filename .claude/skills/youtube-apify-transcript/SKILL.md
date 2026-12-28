@@ -1,6 +1,6 @@
 ---
 name: youtube-apify-transcript
-description: Fetch YouTube transcripts via APIFY API. Works from cloud IPs (Hetzner, AWS, etc.) by bypassing YouTube's bot detection. Uses a live community Actor. No credit card required.
+description: Fetch YouTube transcripts via APIFY API. Works from cloud IPs (Hetzner, AWS, etc.) by bypassing YouTube's bot detection. Choose between two community Actors. No credit card required.
 tags: [research]
 ---
 
@@ -22,7 +22,8 @@ YouTube blocks transcript requests from cloud IPs (AWS, GCP, etc.). APIFY runs t
 
 - [APIFY Pricing](https://apify.com/pricing)
 - [Get API Key](https://console.apify.com/account/integrations)
-- [YouTube Transcripts Actor](https://apify.com/johnvc/YoutubeTranscripts)
+- [johnvc Actor (default)](https://apify.com/johnvc/YoutubeTranscripts)
+- [pintostudio Actor](https://apify.com/pintostudio/youtube-transcript-scraper)
 
 ## Setup
 
@@ -65,6 +66,22 @@ python3 scripts/fetch_transcript.py "URL" --json --output transcript.json
 # Specify language preference
 python3 scripts/fetch_transcript.py "URL" --lang de
 ```
+
+### Choosing a Provider
+
+The script can fetch through either of two Apify Actors. The default is `johnvc`.
+
+```bash
+# One run
+python3 scripts/fetch_transcript.py "URL" --provider pintostudio
+
+# Every run in this shell
+export YT_TRANSCRIPT_PROVIDER=pintostudio
+```
+
+`--provider` wins over `YT_TRANSCRIPT_PROVIDER`. Both providers use the same `APIFY_API_TOKEN` and give the same output format. Prices differ, so check each Actor's page under [Links](#links).
+
+The cache is shared: a cached transcript is reused whichever provider fetched it. Add `--no-cache` to fetch it again with another provider.
 
 ### Caching (saves money!)
 
@@ -111,13 +128,14 @@ python3 scripts/fetch_transcript.py --batch urls.txt --json --output all_transcr
 
 ## APIFY Actor Input
 
-The script sends the following input to the live YouTube transcripts Actor:
+The script maps the video URL and `--lang` to each Actor's own fields:
 
-```json
-{
-  "youtube_url": "https://www.youtube.com/watch?v=VIDEO_ID"
-}
-```
+| Provider | Actor | Video URL | `--lang de` |
+|---|---|---|---|
+| `johnvc` (default) | `johnvc/YoutubeTranscripts` | `youtube_url` | `"languages": ["de"]` |
+| `pintostudio` | `pintostudio/youtube-transcript-scraper` | `videoUrl` | `"targetLanguage": "de"` |
+
+Without `--lang`, no language is sent and both Actors default to English.
 
 **Output fields:**
 
