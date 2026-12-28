@@ -39,20 +39,7 @@
     ],
     "type": "object"
   },
-  "triggers": [
-    {
-      "id": "indexnow-hourly",
-      "schedule": {
-        "cadence": {
-          "hourly": {}
-        },
-        "timeZone": "UTC",
-        "enabled": true,
-        "overlapPolicy": "skip",
-        "input": {}
-      }
-    }
-  ],
+  "triggers": [],
   "graph": {
     "source": "inferred",
     "scope": "handler",
@@ -136,6 +123,6 @@
     ],
     "diagnostics": []
   },
-  "current": true,
+  "current": false,
   "routePath": "/api/workflows"
 }
