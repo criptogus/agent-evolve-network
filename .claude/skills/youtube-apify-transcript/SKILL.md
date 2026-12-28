@@ -1,6 +1,6 @@
 ---
 name: youtube-apify-transcript
-description: Fetch YouTube transcripts via APIFY API. Works from cloud IPs (Hetzner, AWS, etc.) by bypassing YouTube's bot detection. Free tier includes $5/month credits (~714 videos). No credit card required.
+description: Fetch YouTube transcripts via APIFY API. Works from cloud IPs (Hetzner, AWS, etc.) by bypassing YouTube's bot detection. Choose between two community Actors. No credit card required.
 tags: [research]
 ---
 
@@ -14,20 +14,16 @@ YouTube blocks transcript requests from cloud IPs (AWS, GCP, etc.). APIFY runs t
 
 ## Free Tier
 
-- **$5/month free credits** (~714 videos)
+- Apify platform credits apply
 - No credit card required
 - Perfect for personal use
-
-## Cost
-
-- **$0.007 per video** (less than 1 cent!)
-- Track usage at: https://console.apify.com/billing
 
 ## Links
 
 - [APIFY Pricing](https://apify.com/pricing)
 - [Get API Key](https://console.apify.com/account/integrations)
-- [YouTube Transcript Scraper Actor](https://apify.com/pintostudio/youtube-transcript-scraper)
+- [johnvc Actor (default)](https://apify.com/johnvc/YoutubeTranscripts)
+- [pintostudio Actor](https://apify.com/pintostudio/youtube-transcript-scraper)
 
 ## Setup
 
@@ -71,15 +67,31 @@ python3 scripts/fetch_transcript.py "URL" --json --output transcript.json
 python3 scripts/fetch_transcript.py "URL" --lang de
 ```
 
-### Caching (saves money!)
+### Choosing a Provider
 
-Transcripts are cached locally by default. Repeat requests for the same video cost $0.
+The script can fetch through either of two Apify Actors. The default is `johnvc`.
 
 ```bash
-# First request: fetches from APIFY ($0.007)
+# One run
+python3 scripts/fetch_transcript.py "URL" --provider pintostudio
+
+# Every run in this shell
+export YT_TRANSCRIPT_PROVIDER=pintostudio
+```
+
+`--provider` wins over `YT_TRANSCRIPT_PROVIDER`. Both providers use the same `APIFY_API_TOKEN` and give the same output format. Prices differ, so check each Actor's page under [Links](#links).
+
+The cache is shared: a cached transcript is reused whichever provider fetched it. Add `--no-cache` to fetch it again with another provider.
+
+### Caching (saves money!)
+
+Transcripts are cached locally by default. Repeat requests for the same video skip a new Actor run.
+
+```bash
+# First request: fetches from APIFY
 python3 scripts/fetch_transcript.py "URL"
 
-# Second request: uses cache (FREE!)
+# Second request: uses cache
 python3 scripts/fetch_transcript.py "URL"
 # Output: [cached] Transcript for: VIDEO_ID
 
@@ -116,17 +128,18 @@ python3 scripts/fetch_transcript.py --batch urls.txt --json --output all_transcr
 
 ## APIFY Actor Input
 
-The script sends the following input to `pintostudio/youtube-transcript-scraper`:
+The script maps the video URL and `--lang` to each Actor's own fields:
 
-```json
-{
-  "videoUrl": "https://www.youtube.com/watch?v=VIDEO_ID"
-}
-```
+| Provider | Actor | Video URL | `--lang de` |
+|---|---|---|---|
+| `johnvc` (default) | `johnvc/YoutubeTranscripts` | `youtube_url` | `"languages": ["de"]` |
+| `pintostudio` | `pintostudio/youtube-transcript-scraper` | `videoUrl` | `"targetLanguage": "de"` |
+
+Without `--lang`, no language is sent and both Actors default to English.
 
 **Output fields:**
 
-Each result contains a `data` array of transcript segments:
+Each result is normalized to a `segments` array of transcript cues:
 
 | Field   | Type   | Description                        |
 |---------|--------|------------------------------------|

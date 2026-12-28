@@ -7,12 +7,16 @@ Usage:
     python3 fetch_transcript.py "https://youtu.be/VIDEO_ID" --json
     python3 fetch_transcript.py "URL" --output transcript.txt
     python3 fetch_transcript.py --batch urls.txt
+    python3 fetch_transcript.py "URL" --provider pintostudio
     python3 fetch_transcript.py --cache-stats
     python3 fetch_transcript.py --clear-cache
 
 Requires:
     - APIFY_API_TOKEN environment variable
     - requests library
+
+Optional:
+    - YT_TRANSCRIPT_PROVIDER environment variable (johnvc or pintostudio)
 """
 
 import argparse
@@ -28,11 +32,16 @@ from urllib.parse import parse_qs, urlparse
 try:
     import requests
 except ImportError:
-    print("Error: 'requests' library not installed.", file=sys.stderr)
-    sys.exit(1)
+    requests = None
 
 
-APIFY_ACTOR_ID = "pintostudio~youtube-transcript-scraper"
+# Provider name -> Apify Actor. build_actor_input() maps the request fields.
+PROVIDERS = {
+    "johnvc": "johnvc~YoutubeTranscripts",
+    "pintostudio": "pintostudio~youtube-transcript-scraper",
+}
+DEFAULT_PROVIDER = "johnvc"
+PROVIDER_ENV_VAR = "YT_TRANSCRIPT_PROVIDER"
 GOOSEWORKS_API_BASE = os.environ.get("GOOSEWORKS_API_BASE", "https://api.gooseworks.ai")
 GOOSEWORKS_API_KEY = os.environ.get("GOOSEWORKS_API_KEY")
 
@@ -45,11 +54,138 @@ CACHE_DIR = Path(os.environ.get("YT_TRANSCRIPT_CACHE_DIR", os.path.join(os.path.
 
 def get_api_token():
     """Get API token, preferring GooseWorks proxy key."""
+    if requests is None:
+        print("Error: 'requests' library not installed.", file=sys.stderr)
+        sys.exit(1)
     token = GOOSEWORKS_API_KEY or os.environ.get("APIFY_API_TOKEN")
     if not token:
         print("Error: Set GOOSEWORKS_API_KEY or APIFY_API_TOKEN env var.", file=sys.stderr)
         sys.exit(1)
     return token
+
+
+def resolve_provider(name=None):
+    """Pick the provider: --provider, then the env var, then the default.
+
+    Args:
+        name: Value of --provider, or None when the flag is not used.
+
+    Returns:
+        A key of PROVIDERS.
+
+    Raises:
+        ValueError: When the name is not a known provider.
+    """
+    provider = name or os.environ.get(PROVIDER_ENV_VAR) or DEFAULT_PROVIDER
+    provider = provider.strip().lower()
+    if provider not in PROVIDERS:
+        choices = ", ".join(sorted(PROVIDERS))
+        raise ValueError(f"unknown provider '{provider}' (choose from: {choices})")
+    return provider
+
+
+def _as_float(value, default=0.0):
+    """Coerce a timestamp or duration field to float.
+
+    Args:
+        value: Raw numeric, string, or missing field from an Actor row.
+        default: Fallback when the value cannot be parsed.
+
+    Returns:
+        A float suitable for the skill's start/dur JSON fields.
+    """
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return default
+
+
+def _normalize_segment(segment):
+    """Map one transcript cue onto the skill's start/dur/text shape.
+
+    Args:
+        segment: A string cue or a dict from johnvc timestamped rows
+            (start/duration) or pintostudio rows (start/dur, as strings).
+
+    Returns:
+        Dict with start, dur, and text.
+    """
+    if isinstance(segment, str):
+        return {"start": 0.0, "dur": 0.0, "text": segment}
+    if not isinstance(segment, dict):
+        return {"start": 0.0, "dur": 0.0, "text": ""}
+    duration = segment.get("dur", segment.get("duration", 0))
+    return {
+        "start": _as_float(segment.get("start", 0)),
+        "dur": _as_float(duration),
+        "text": segment.get("text", "") or "",
+    }
+
+
+def build_actor_input(video_url, language=None, provider=DEFAULT_PROVIDER):
+    """Build the run input for a provider's Actor.
+
+    Args:
+        video_url: Canonical YouTube watch URL.
+        language: Optional ISO 639-1 code from --lang.
+        provider: Key of PROVIDERS.
+
+    Returns:
+        johnvc: youtube_url and an optional languages list.
+        pintostudio: videoUrl and an optional targetLanguage string.
+    """
+    if provider == "pintostudio":
+        payload = {"videoUrl": video_url}
+        if language:
+            payload["targetLanguage"] = language
+        return payload
+
+    payload = {"youtube_url": video_url}
+    if language:
+        payload["languages"] = [language]
+    return payload
+
+
+def normalize_transcript_result(result):
+    """Normalize an Apify dataset item to title/language/segments.
+
+    Accepts johnvc rows (timestamped + duration), pintostudio rows
+    (data + dur), and already-normalized cache files that store segments.
+
+    Args:
+        result: One dataset item or a cached transcript dict.
+
+    Returns:
+        Dict with title, language, and segments (start/dur/text).
+
+    Raises:
+        ValueError: When the Actor row reports a failed fetch.
+    """
+    if not isinstance(result, dict):
+        return {"title": "Unknown", "language": "unknown", "segments": []}
+
+    if result.get("success") is False or result.get("error") is True:
+        message = result.get("error_message") or "transcript fetch failed"
+        if isinstance(message, bool):
+            message = "transcript fetch failed"
+        raise ValueError(str(message))
+
+    if isinstance(result.get("segments"), list):
+        raw_segments = result["segments"]
+    elif isinstance(result.get("timestamped"), list):
+        raw_segments = result["timestamped"]
+    elif isinstance(result.get("data"), list):
+        raw_segments = result["data"]
+    else:
+        raw_segments = []
+
+    language = result.get("language") or result.get("language_code") or "unknown"
+    title = result.get("title") or "Unknown"
+    return {
+        "title": title,
+        "language": language,
+        "segments": [_normalize_segment(item) for item in raw_segments],
+    }
 
 
 def extract_video_id(url):
@@ -195,18 +331,13 @@ def print_cache_stats():
 
 # ============== APIFY FUNCTIONS ==============
 
-def run_apify_actor(video_url, api_token, language=None):
-    """Run the APIFY actor and return results."""
+def run_apify_actor(video_url, api_token, language=None, provider=DEFAULT_PROVIDER):
+    """Run the provider's APIFY actor and return results."""
 
     # Start the actor run
-    run_url = f"{APIFY_API_BASE}/acts/{APIFY_ACTOR_ID}/runs"
+    run_url = f"{APIFY_API_BASE}/acts/{PROVIDERS[provider]}/runs"
 
-    input_data = {
-        "videoUrl": video_url
-    }
-
-    if language:
-        input_data["preferredLanguage"] = language
+    input_data = build_actor_input(video_url, language, provider)
 
     headers = {
         "Content-Type": "application/json"
@@ -285,14 +416,18 @@ def run_apify_actor(video_url, api_token, language=None):
             sys.exit(1)
 
         result = results[0]
+        try:
+            normalized = normalize_transcript_result(result)
+        except ValueError as exc:
+            print(f"Error: {exc}", file=sys.stderr)
+            sys.exit(1)
 
-        # Normalize output: extract segments from the `data` field
-        segments = result.get("data", [])
-        return {
-            "title": result.get("title", "Unknown"),
-            "language": result.get("language", "unknown"),
-            "segments": segments
-        }
+        if not normalized["segments"]:
+            print("Error: No transcript found for this video.", file=sys.stderr)
+            print("The video might not have captions available.", file=sys.stderr)
+            sys.exit(1)
+
+        return normalized
 
     except requests.exceptions.RequestException as e:
         print(f"Error fetching results: {e}", file=sys.stderr)
@@ -374,7 +509,7 @@ def format_transcript_json(result, video_id):
 
 # ============== BATCH PROCESSING ==============
 
-def process_batch(batch_file, api_token, use_cache, language, output_json):
+def process_batch(batch_file, api_token, use_cache, language, output_json, provider=DEFAULT_PROVIDER):
     """Process a batch of URLs from a file."""
     if not os.path.exists(batch_file):
         print(f"Error: Batch file not found: {batch_file}", file=sys.stderr)
@@ -416,7 +551,7 @@ def process_batch(batch_file, api_token, use_cache, language, output_json):
         try:
             print(f"[{i}/{len(urls)}] Fetching {video_id}...", file=sys.stderr)
             video_url = f"https://www.youtube.com/watch?v={video_id}"
-            result = run_apify_actor(video_url, api_token, language)
+            result = run_apify_actor(video_url, api_token, language, provider)
 
             # Save to cache
             if use_cache:
@@ -433,15 +568,13 @@ def process_batch(batch_file, api_token, use_cache, language, output_json):
     # Print summary
     print(f"\n{'='*40}", file=sys.stderr)
     print(f"Batch complete: {fetched} fetched, {cached} cached, {failed} failed", file=sys.stderr)
-    if fetched > 0:
-        print(f"[Cost: ~${fetched * 0.007:.3f} for {fetched} API call(s)]", file=sys.stderr)
 
     return results
 
 
 # ============== SINGLE VIDEO PROCESSING ==============
 
-def process_single(url, api_token, use_cache, language):
+def process_single(url, api_token, use_cache, language, provider=DEFAULT_PROVIDER):
     """Process a single video URL. Returns (result, from_cache)."""
     video_id = extract_video_id(url)
     if not video_id:
@@ -458,7 +591,7 @@ def process_single(url, api_token, use_cache, language):
     # Fetch from APIFY
     video_url = f"https://www.youtube.com/watch?v={video_id}"
     print(f"Fetching transcript for: {video_id}", file=sys.stderr)
-    result = run_apify_actor(video_url, api_token, language)
+    result = run_apify_actor(video_url, api_token, language, provider)
 
     # Save to cache
     if use_cache:
@@ -488,6 +621,11 @@ def main():
     parser.add_argument(
         "--lang", "-l",
         help="Preferred transcript language (e.g., 'en', 'de')"
+    )
+    parser.add_argument(
+        "--provider", "-p",
+        choices=sorted(PROVIDERS),
+        help=f"Apify Actor to use (default: {PROVIDER_ENV_VAR} or {DEFAULT_PROVIDER})"
     )
 
     # Cache options
@@ -531,13 +669,19 @@ def main():
         print("\nError: Provide a URL or use --batch <file>", file=sys.stderr)
         sys.exit(1)
 
+    try:
+        provider = resolve_provider(args.provider)
+    except ValueError as exc:
+        print(f"Error: {PROVIDER_ENV_VAR}: {exc}", file=sys.stderr)
+        sys.exit(1)
+
     # Get API token
     api_token = get_api_token()
     use_cache = not args.no_cache
 
     # Batch mode
     if args.batch:
-        results = process_batch(args.batch, api_token, use_cache, args.lang, args.json)
+        results = process_batch(args.batch, api_token, use_cache, args.lang, args.json, provider)
 
         if args.json and results:
             # Output all results as JSON array
@@ -554,7 +698,7 @@ def main():
         return
 
     # Single URL mode
-    result, from_cache = process_single(args.url, api_token, use_cache, args.lang)
+    result, from_cache = process_single(args.url, api_token, use_cache, args.lang, provider)
     video_id = extract_video_id(args.url)
 
     # Format output
@@ -570,9 +714,6 @@ def main():
         print(f"Transcript saved to: {args.output}", file=sys.stderr)
     else:
         print(output)
-
-    if not from_cache:
-        print("\n[Cost: ~$0.007 per video]", file=sys.stderr)
 
 
 if __name__ == "__main__":

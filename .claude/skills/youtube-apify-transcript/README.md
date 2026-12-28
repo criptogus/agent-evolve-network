@@ -10,13 +10,12 @@ Fetch YouTube video transcripts from anywhere — even cloud servers where YouTu
 - **Batch mode** — process multiple videos at once
 - Text or JSON output with timestamps
 - Language preference support
+- **Two providers** — switch Apify Actors with `--provider`
 - Simple Python script, no SDK needed
 
 ## 💰 Free Tier
 
-APIFY offers **$5/month free credits** — that's approximately **714 videos per month** at $0.007 each!
-
-No credit card required. [Sign up here](https://apify.com/)
+APIFY offers a monthly free-credit allowance. No credit card required. [Sign up here](https://apify.com/)
 
 ## 🚀 Quick Start
 
@@ -26,6 +25,9 @@ export APIFY_API_TOKEN="apify_api_YOUR_TOKEN"
 
 # 2. Fetch a transcript
 python3 scripts/fetch_transcript.py "https://youtube.com/watch?v=VIDEO_ID"
+
+# Optional: use the other Actor (the default is johnvc)
+python3 scripts/fetch_transcript.py "https://youtube.com/watch?v=VIDEO_ID" --provider pintostudio
 ```
 
 ## 📖 Documentation
@@ -34,9 +36,10 @@ See [SKILL.md](skills/youtube-apify-transcript/SKILL.md) for full documentation,
 
 ## 🔗 Links
 
-- [APIFY Free Tier](https://apify.com/pricing) - $5/month free
+- [APIFY Free Tier](https://apify.com/pricing)
 - [Get API Key](https://console.apify.com/account/integrations)
-- [YouTube Transcripts Actor](https://apify.com/karamelo/youtube-transcripts)
+- [johnvc Actor (default)](https://apify.com/johnvc/YoutubeTranscripts)
+- [pintostudio Actor](https://apify.com/pintostudio/youtube-transcript-scraper)
 
 ## ⚙️ Requirements
 
