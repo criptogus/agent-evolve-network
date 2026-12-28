@@ -21,6 +21,20 @@ const requireStub = (name: string) => {
   if (name.includes("client.server")) return { supabaseAdmin: db };
   if (name.includes("use-cases")) return { USE_CASES: [] };
   if (name.includes("comparisons")) return { COMPARISONS: [] };
+  if (name.includes("connect-clients"))
+    return {
+      CONNECT_SITEMAP_SLUGS: [
+        "claude",
+        "claude-code",
+        "cursor",
+        "codex",
+        "vscode",
+        "lovable",
+        "hermes",
+        "openclaw",
+      ],
+    };
+  if (name.includes("version")) return { PLATFORM_BUILD_DATE: "2026-12-28" };
   if (name.includes("agents/catalog"))
     return { listAgentSummaries: () => [{ slug: "cto" }, { slug: "cmo" }] };
   throw new Error(name);

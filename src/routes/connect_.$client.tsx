@@ -1,9 +1,16 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { ArrowLeft, Check, Copy, Terminal } from "lucide-react";
 import { SitePage } from "@/components/site/SitePage";
 import { CodeBlock } from "@/components/site/CodeBlock";
 import { InstallButtons } from "@/components/site/InstallButtons";
+import { canonicalLink } from "@/lib/seo/canonical";
+import {
+  CONNECT_SEO,
+  REVIEW_LOCAL_SKILL_PROMPT,
+  SKILLS_CLI_COMMAND,
+  connectCanonicalPath,
+} from "@/lib/seo/connect-clients";
 
 const ENDPOINT = "https://superagentskill.com/api/public/mcp";
 
@@ -79,7 +86,7 @@ const PROFILES: Record<string, Profile> = {
     "super-agent-skill": { "url": "${ENDPOINT}" }
   }
 }`,
-        notes: "Global path: ~/.cursor/mcp.json — same shape.",
+        notes: "Global path: ~/.cursor/mcp.json, same shape.",
       },
     ],
     test_prompt:
@@ -88,7 +95,7 @@ const PROFILES: Record<string, Profile> = {
   vscode: {
     id: "vscode",
     name: "VS Code",
-    tagline: "Copilot Chat, Cline, Continue — same MCP shape.",
+    tagline: "Copilot Chat, Cline, Continue: same MCP shape.",
     install: [
       { kind: "deeplink" },
       {
@@ -146,7 +153,7 @@ transport = "http"`,
   hermes: {
     id: "hermes",
     name: "Hermes",
-    tagline: "OAuth is flaky on Hermes builds — paste a token.",
+    tagline: "OAuth is flaky on Hermes builds, so paste a token.",
     install: [
       {
         kind: "manual",
@@ -163,7 +170,7 @@ transport = "http"`,
   openclaw: {
     id: "openclaw",
     name: "OpenClaw",
-    tagline: "Generic MCP runtime — point + paste.",
+    tagline: "Generic MCP runtime: point and paste.",
     install: [
       {
         kind: "manual",
@@ -188,22 +195,35 @@ const ALIASES: Record<string, string> = {
 
 export const Route = createFileRoute("/connect_/$client")({
   loader: ({ params }) => {
-    const id = (ALIASES[params.client] ?? params.client).toLowerCase();
+    const requested = params.client.toLowerCase();
+    const id = (ALIASES[requested] ?? requested).toLowerCase();
     const profile = PROFILES[id];
     if (!profile) throw notFound();
-    return profile;
+    return { profile, canonicalPath: connectCanonicalPath(requested) };
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      { title: `Connect ${loaderData?.name ?? "MCP client"} — Super Agent Skill` },
-      {
-        name: "description",
-        content: loaderData
-          ? `Plug Super Agent Skill into ${loaderData.name} in under 30 seconds. ${loaderData.tagline}`
-          : "Connect any MCP client to Super Agent Skill.",
-      },
-    ],
-  }),
+  head: ({ loaderData, params }) => {
+    const profile = loaderData?.profile;
+    const seo = CONNECT_SEO[profile?.id ?? ""];
+    const canonicalPath = loaderData?.canonicalPath ?? connectCanonicalPath(params?.client ?? "");
+    const canonical = canonicalLink(canonicalPath);
+    return {
+      meta: [
+        {
+          title: seo?.title ?? `Connect ${profile?.name ?? "MCP client"} | Super Agent Skill`,
+        },
+        {
+          name: "description",
+          content:
+            seo?.description ??
+            (profile
+              ? `Plug Super Agent Skill into ${profile.name} in under 30 seconds. ${profile.tagline}`
+              : "Connect any MCP client to Super Agent Skill."),
+        },
+        { property: "og:url", content: canonical.href },
+      ],
+      links: [canonical],
+    };
+  },
   component: ConnectClientPage,
 });
 
@@ -230,7 +250,8 @@ function CopyButton({ value }: { value: string }) {
 }
 
 function ConnectClientPage() {
-  const profile = Route.useLoaderData();
+  const { profile } = Route.useLoaderData();
+  const seo = CONNECT_SEO[profile.id];
 
   return (
     <SitePage>
@@ -242,8 +263,15 @@ function ConnectClientPage() {
           <ArrowLeft className="h-3.5 w-3.5" /> All clients
         </Link>
         <h1 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
-          Connect {profile.name}
+          {seo?.h1 ?? `Connect ${profile.name}`}
         </h1>
+        {profile.id === "lovable" || profile.id === "claude-code" ? (
+          <p className="mt-4 text-base leading-relaxed text-foreground/90">
+            {profile.id === "lovable"
+              ? "To connect Super Agent Skill to Lovable, open your Lovable workspace, go to Connectors, choose Add MCP Server, and paste https://superagentskill.com/api/public/mcp. Save, and the tools appear on the next agent message. You can also use Quick connect: sign in once to get a free token and configs with auth already injected."
+              : "To connect Super Agent Skill to Claude Code, run claude mcp add --transport http super-agent-skill https://superagentskill.com/api/public/mcp in your terminal, then verify with claude mcp list. Setup is one command and reuses your Claude account auth. Quick connect is another route: sign in once to get a free token and configs with auth already injected."}
+          </p>
+        ) : null}
         <p className="mt-2 text-base text-muted-foreground">{profile.tagline}</p>
 
         <div className="mt-6 flex items-center gap-3 rounded-xl border border-border bg-surface p-4">
@@ -256,8 +284,8 @@ function ConnectClientPage() {
           className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-primary/40 bg-primary/10 px-4 py-3 text-sm font-medium transition-colors hover:border-primary/60"
         >
           <span>
-            <span className="text-primary">⚡ Quick connect</span> — sign in once, get a free token
-            and configs with auth already injected.
+            <span className="text-primary">Quick connect</span>: sign in once, get a free token and
+            configs with auth already injected.
           </span>
           <ArrowLeft className="h-4 w-4 rotate-180 text-muted-foreground" />
         </Link>
@@ -334,13 +362,16 @@ function ConnectClientPage() {
             <Link to="/account/tokens" className="text-primary hover:underline">
               /account/tokens
             </Link>{" "}
-            and add it as a Bearer header — or run{" "}
+            and add it as a Bearer header, or run{" "}
             <code className="rounded bg-background px-1.5 py-0.5 font-mono text-xs">
               npx -y super-agent login
             </code>{" "}
             to do OAuth in your browser.
           </p>
         </section>
+
+        {profile.id === "lovable" ? <LovableGuide /> : null}
+        {profile.id === "claude-code" ? <ClaudeCodeGuide /> : null}
 
         <div className="mt-12 flex items-center justify-between text-sm">
           <Link to="/connect" className="text-muted-foreground hover:text-foreground">
@@ -352,5 +383,241 @@ function ConnectClientPage() {
         </div>
       </main>
     </SitePage>
+  );
+}
+
+function GuideSection({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="mt-10">
+      <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
+      <div className="mt-3 space-y-3 text-sm leading-relaxed text-foreground/90">{children}</div>
+    </section>
+  );
+}
+
+function FaqList({ items }: { items: Array<{ q: string; a: ReactNode }> }) {
+  return (
+    <section className="mt-10">
+      <h2 className="text-xl font-semibold tracking-tight">FAQ</h2>
+      <dl className="mt-4 space-y-4">
+        {items.map((item) => (
+          <div key={item.q}>
+            <dt className="text-sm font-semibold">{item.q}</dt>
+            <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+function RelatedLinks({ links }: { links: Array<{ href: string; label: string }> }) {
+  return (
+    <nav aria-label="Related pages" className="mt-10 flex flex-wrap gap-3 text-sm">
+      {links.map((link) => (
+        <a key={link.href} href={link.href} className="text-primary hover:underline">
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+function LovableGuide() {
+  return (
+    <div className="mt-4">
+      <GuideSection title="How do I add Super Agent Skill to Lovable?">
+        <ol className="list-decimal space-y-2 pl-5">
+          <li>Open your Lovable workspace, then Connectors, then Add MCP Server.</li>
+          <li>Paste the URL: https://superagentskill.com/api/public/mcp</li>
+          <li>Save. Tools appear on the next agent message.</li>
+        </ol>
+        <p>
+          Quick connect is the other route: sign in once, get a free token and configs with auth
+          already injected.
+        </p>
+      </GuideSection>
+
+      <GuideSection title="How do I check that the Lovable connection works?">
+        <p>Paste this in your Lovable chat:</p>
+        <CodeBlock
+          filename="Lovable chat"
+          lang="txt"
+          code="Use the Super Agent Skill MCP to find the best `design review` skill in the registry and show me its system_prompt."
+        />
+      </GuideSection>
+
+      <GuideSection title="How do I find and review a skill from Lovable?">
+        <p>
+          Once connected, ask Lovable to search the registry. You can browse skills, playbooks and
+          agents, inspect the available evidence, and check each version&apos;s trust report before
+          installing. Packages without evidence are clearly marked as not evaluated.
+        </p>
+      </GuideSection>
+
+      <GuideSection title="Do I need a token to use write tools from Lovable?">
+        <p>
+          Read tools work without a token. For write tools, generate a Personal Access Token at{" "}
+          <a href="/account/tokens" className="text-primary hover:underline">
+            /account/tokens
+          </a>{" "}
+          and add it as a Bearer header, or run{" "}
+          <code className="rounded bg-background px-1.5 py-0.5 font-mono text-xs">
+            npx -y super-agent login
+          </code>{" "}
+          to do OAuth in your browser.
+        </p>
+      </GuideSection>
+
+      <FaqList
+        items={[
+          {
+            q: "What is the MCP URL for Lovable?",
+            a: "https://superagentskill.com/api/public/mcp",
+          },
+          {
+            q: "Do I need an account to connect?",
+            a: "No. Adding the MCP URL in Lovable Connectors works for read tools without a Super Agent Skill account. Quick connect is optional and asks you to sign in once to get a token. Write tools need a Personal Access Token.",
+          },
+          {
+            q: "Where is the full MCP reference?",
+            a: (
+              <a href="/docs/mcp" className="text-primary hover:underline">
+                /docs/mcp
+              </a>
+            ),
+          },
+        ]}
+      />
+
+      <div className="mt-8">
+        <Link
+          to="/connect/quick"
+          className="inline-flex rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+        >
+          Quick connect
+        </Link>
+      </div>
+
+      <RelatedLinks
+        links={[
+          { href: "/connect", label: "Connect" },
+          { href: "/docs/mcp", label: "MCP reference" },
+          { href: "/marketplace", label: "Marketplace" },
+          { href: "/how-it-works", label: "How it works" },
+        ]}
+      />
+    </div>
+  );
+}
+
+function ClaudeCodeGuide() {
+  return (
+    <div className="mt-4">
+      <GuideSection title="How do I add an MCP server to Claude Code?">
+        <p>In your terminal:</p>
+        <CodeBlock
+          filename="terminal"
+          lang="bash"
+          code="claude mcp add --transport http super-agent-skill https://superagentskill.com/api/public/mcp"
+        />
+        <p>
+          Verify with{" "}
+          <code className="rounded bg-background px-1.5 py-0.5 font-mono text-xs">
+            claude mcp list
+          </code>
+          .
+        </p>
+      </GuideSection>
+
+      <GuideSection title="How do I check that Super Agent Skill works in Claude Code?">
+        <p>Paste this in your Claude Code chat:</p>
+        <CodeBlock
+          filename="Claude Code chat"
+          lang="txt"
+          code={'Call the super-agent-skill MCP tool `search_registry` with query "code review".'}
+        />
+      </GuideSection>
+
+      <GuideSection title="How do I use skills from Super Agent Skill in Claude Code?">
+        <p>
+          After connecting, search the registry from the chat. Before installing, check each
+          version&apos;s trust report. Packages without evidence are clearly marked as not
+          evaluated.
+        </p>
+        <p>You can also install without MCP, using the open skills CLI:</p>
+        <CodeBlock filename="terminal" lang="bash" code={SKILLS_CLI_COMMAND} />
+        <p>
+          The CLI copies a snapshot of files, while MCP gives access to current graded versions,
+          Trust Score checks and review tools.
+        </p>
+      </GuideSection>
+
+      <GuideSection title="How do I review a local Claude Code skill?">
+        <p>Use this example prompt:</p>
+        <CodeBlock filename="Claude Code chat" lang="txt" code={REVIEW_LOCAL_SKILL_PROMPT} />
+      </GuideSection>
+
+      <GuideSection title="Do I need a token for write tools in Claude Code?">
+        <p>
+          Read tools work without a token. For write tools, generate a Personal Access Token at{" "}
+          <a href="/account/tokens" className="text-primary hover:underline">
+            /account/tokens
+          </a>{" "}
+          and add it as a Bearer header, or run{" "}
+          <code className="rounded bg-background px-1.5 py-0.5 font-mono text-xs">
+            npx -y super-agent login
+          </code>{" "}
+          to do OAuth in your browser.
+        </p>
+      </GuideSection>
+
+      <FaqList
+        items={[
+          {
+            q: "What is the MCP URL for Claude Code?",
+            a: "https://superagentskill.com/api/public/mcp",
+          },
+          {
+            q: "Is this the same as Claude Desktop?",
+            a: (
+              <>
+                No. Claude Desktop has its own setup page,{" "}
+                <a href="/connect/claude" className="text-primary hover:underline">
+                  /connect/claude
+                </a>
+                , which uses a config file.
+              </>
+            ),
+          },
+          {
+            q: "Where is the full MCP reference?",
+            a: (
+              <a href="/docs/mcp" className="text-primary hover:underline">
+                /docs/mcp
+              </a>
+            ),
+          },
+        ]}
+      />
+
+      <div className="mt-8">
+        <Link
+          to="/connect/quick"
+          className="inline-flex rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+        >
+          Quick connect
+        </Link>
+      </div>
+
+      <RelatedLinks
+        links={[
+          { href: "/connect", label: "Connect" },
+          { href: "/connect/claude", label: "Claude Desktop" },
+          { href: "/docs/mcp", label: "MCP reference" },
+          { href: "/marketplace", label: "Marketplace" },
+        ]}
+      />
+    </div>
   );
 }

@@ -8,9 +8,15 @@
 // SkillForge re-testing, offline verification (npm run trust:verify),
 // MCP one-URL install, and the npx CLI. No invented numbers or customers.
 
+export interface ComparisonTable {
+  headers: string[];
+  rows: string[][];
+}
+
 export interface ComparisonSection {
   heading: string;
   paragraphs: string[];
+  table?: ComparisonTable;
 }
 
 export interface ComparisonFaq {
@@ -279,30 +285,62 @@ export const COMPARISONS: Comparison[] = [
   },
   {
     slug: "mcp-skills-vs-rag",
-    title: "MCP skills vs RAG for domain expertise",
-    documentTitle: "Skills vs RAG vs MCP: when to use each for AI agents | Super Agent Skill",
+    title: "RAG vs skills vs MCP: when to use each",
+    documentTitle: "RAG vs Skills vs MCP: When to Use Each for AI Agents",
     metaDescription:
-      "RAG retrieves knowledge. Skills encode procedure. MCP connects tools. A side-by-side on when to use each, how they combine, and how to test a skill before you trust it.",
-    lede: "RAG and skills both make an agent 'know' your domain, but they carry different cargo. RAG delivers facts at query time; a skill delivers procedure — how to reason, what to check, which tools to call, what to refuse. Most production agents need both, in different places.",
+      "RAG brings facts, skills bring procedure, and MCP connects tools. See when to use each, how they work together, and how to test a skill first.",
+    lede: "Use RAG for what an agent should know, skills for how it should act, and MCP to connect the agent to tools. RAG delivers facts from a document collection at query time. A skill delivers procedure: how to reason, what to check, which tools to call, and what to refuse. Most production agents use both, in different places.",
     sections: [
       {
-        heading: "Knowledge vs procedure",
+        heading: "What is the difference between RAG and skills?",
         paragraphs: [
-          "RAG excels when the answer lives in a corpus: product docs, tickets, contracts, research. Its failure mode is procedural — retrieval can hand a model the right document and still get a wrong process, because 'how to conduct a compliance review' is not a paragraph to retrieve, it's a discipline to follow.",
-          "A skill encodes that discipline directly: steps, constraints, output schemas, tool-use order, refusal conditions. It behaves the same on every run instead of depending on which chunks the retriever surfaced today.",
+          "RAG and skills both make an agent know your domain, but they carry different cargo. RAG excels when the answer lives in a collection of documents, such as product docs, tickets, contracts or research. Its weak point is procedure: retrieval can hand a model the right document and still get a wrong process. A skill encodes the procedure directly: steps, constraints, output schemas, tool-use order and refusal conditions.",
         ],
       },
       {
-        heading: "Testability and trust",
+        heading: "Where does MCP fit in?",
         paragraphs: [
-          "A RAG pipeline's quality shifts with its index, embeddings, and chunking; evaluating it is a bespoke project, and it carries its own injection risk — retrieved documents can contain hostile instructions. Skills on Super Agent Skill are adversarially tested against exactly that class of attack by attacker and judge LLMs, with the pass rate published, and re-tested over time via SkillForge.",
-          "Each skill is Ed25519-signed and scored by the public Trust Score formula (adversarial 45%, real success 20%, signing 10%, age 15%, schema 10%), verifiable offline with npm run trust:verify. Your retrieval corpus has no equivalent tamper-evidence unless you build it.",
+          "MCP connects tools. On Super Agent Skill, the agent connects through one MCP URL, https://superagentskill.com/api/public/mcp, so a skill can be added on top of an existing RAG setup.",
         ],
       },
       {
-        heading: "Using them together",
+        heading: "RAG vs skills vs MCP: side by side",
+        paragraphs: [],
+        table: {
+          headers: ["", "RAG", "Skills", "MCP"],
+          rows: [
+            [
+              "Main job",
+              "Bring facts from documents at query time",
+              "Define procedure: steps, constraints, tool order, refusals",
+              "Connect the agent to tools",
+            ],
+            [
+              "Best when",
+              "The answer lives in docs, tickets, contracts or research",
+              "The task needs a repeatable process",
+              "The agent needs access to a registry or service",
+            ],
+            [
+              "Weak point",
+              "Can return the right document and still get the process wrong",
+              "Does not replace a large, changing knowledge base",
+              "Does not decide what the agent knows or how it acts",
+            ],
+            ["Works with", "Skills and MCP", "RAG and MCP", "RAG and skills"],
+          ],
+        },
+      },
+      {
+        heading: "Can I use skills and RAG together?",
         paragraphs: [
-          "The strongest pattern: a signed, tested skill defines the procedure and safety rails, and RAG supplies the facts the procedure operates on. The skill tells the agent how to treat retrieved content — including how not to obey instructions found inside it. Install is one MCP URL, so adding the procedural layer to an existing RAG stack is an afternoon, not a migration.",
+          "Yes. A signed, tested skill defines the procedure and safety rails, and RAG supplies the facts the procedure works on. The skill tells the agent how to treat retrieved content, including how not to follow instructions found inside it.",
+        ],
+      },
+      {
+        heading: "How do I test a skill before I trust it?",
+        paragraphs: [
+          "Check each version's trust report before installing. Packages without evidence are clearly marked as not evaluated. When a version has adversarial test results, its trust report shows the pass rate. Not every listing has that evidence.",
         ],
       },
     ],
@@ -310,12 +348,12 @@ export const COMPARISONS: Comparison[] = [
       {
         question: "Does a skill replace my vector database?",
         answer:
-          "No. Skills encode procedure and constraints; RAG serves fresh, large-scale knowledge. Replace RAG only if your 'knowledge' was actually procedure all along — checklists, policies, workflows — which fits naturally in a skill.",
+          "No. Skills encode procedure and constraints; RAG serves fresh, large-scale knowledge. Replace RAG only if your knowledge was actually procedure, such as checklists, policies or workflows.",
       },
       {
         question: "Can skills reduce prompt-injection risk from retrieved documents?",
         answer:
-          "That is one of the main things adversarial testing measures: an attacker LLM plants hostile instructions and a judge LLM scores whether the skill's constraints held. The pass rate is on the listing.",
+          "Adversarial testing measures this: an attacker LLM plants hostile instructions and a judge LLM scores whether the skill's constraints held. When a version has adversarial runs, the pass rate is on its trust report. This reduces risk; it does not remove it.",
       },
       {
         question: "How do I add a skill to an existing RAG agent?",
@@ -324,7 +362,7 @@ export const COMPARISONS: Comparison[] = [
       },
     ],
     verdict:
-      "Use RAG for what the agent should know, and signed, adversarially tested skills for how it should act. Domain expertise is both.",
+      "Use RAG for what the agent should know, skills for how it should act, and MCP to connect the agent to tools.",
   },
   {
     slug: "super-agent-skill-vs-langchain-hub",

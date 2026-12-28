@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { supabaseAdmin as _supabaseAdmin } from "@/integrations/supabase/client.server";
 import { USE_CASES } from "@/lib/seo/use-cases";
 import { COMPARISONS } from "@/lib/seo/comparisons";
+import { CONNECT_SITEMAP_SLUGS } from "@/lib/seo/connect-clients";
 import { listAgentSummaries } from "@/lib/agents/catalog";
 import { PLATFORM_BUILD_DATE } from "@/lib/version";
 
@@ -37,6 +38,8 @@ const STATIC_ROUTES: Array<{ path: string; priority: number; changefreq: string 
   { path: "/match", priority: 0.6, changefreq: "monthly" },
   { path: "/evaluation", priority: 0.6, changefreq: "monthly" },
   { path: "/certify", priority: 0.6, changefreq: "monthly" },
+  { path: "/tools/skill-md-checker", priority: 0.7, changefreq: "monthly" },
+  { path: "/alternatives/skills-sh", priority: 0.7, changefreq: "monthly" },
   { path: "/community", priority: 0.6, changefreq: "weekly" },
   { path: "/terms", priority: 0.3, changefreq: "yearly" },
   { path: "/privacy", priority: 0.3, changefreq: "yearly" },
@@ -114,6 +117,13 @@ export const Route = createFileRoute("/sitemap.xml")({
           changefreq: r.changefreq,
         }));
 
+        const connectClientUrls: UrlEntry[] = CONNECT_SITEMAP_SLUGS.map((slug) => ({
+          loc: `${SITE}/connect/${slug}`,
+          lastmod: PLATFORM_BUILD_DATE,
+          priority: 0.7,
+          changefreq: "monthly",
+        }));
+
         const compareUrls: UrlEntry[] = [
           {
             loc: `${SITE}/compare`,
@@ -150,6 +160,7 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         const urls = [
           ...staticUrls,
+          ...connectClientUrls,
           ...compareUrls,
           ...useCaseUrls,
           ...agentUrls,

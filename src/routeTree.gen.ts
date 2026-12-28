@@ -98,6 +98,7 @@ import { Route as AgentsIndexRouteImport } from './routes/agents.index'
 import { Route as AgentsSlugRouteImport } from './routes/agents.$slug'
 import { Route as AgentsMdRouteImport } from './routes/agents.md'
 import { Route as AgentsNewRouteImport } from './routes/agents.new'
+import { Route as AlternativesSkillsShRouteImport } from './routes/alternatives.skills-sh'
 import { Route as ApiMcpRouteImport } from './routes/api/mcp'
 import { Route as ApiReviewRouteImport } from './routes/api/review'
 import { Route as ApiTelemetryRouteImport } from './routes/api/telemetry'
@@ -123,6 +124,7 @@ import { Route as PacksIndexRouteImport } from './routes/packs.index'
 import { Route as PacksSlugRouteImport } from './routes/packs.$slug'
 import { Route as RunSlugRouteImport } from './routes/run.$slug'
 import { Route as SoulsSlugRouteImport } from './routes/souls.$slug'
+import { Route as ToolsSkillMdCheckerRouteImport } from './routes/tools.skill-md-checker'
 import { Route as UHandleRouteImport } from './routes/u.$handle'
 import { Route as DotwellKnownAgentSkillsIndexDotjsonRouteImport } from './routes/[.]well-known.agent-skills.index[.]json'
 import { Route as DotwellKnownMcpServerCardDotjsonRouteImport } from './routes/[.]well-known.mcp.server-card[.]json'
@@ -649,6 +651,11 @@ const AgentsNewRoute = AgentsNewRouteImport.update({
   path: '/agents/new',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AlternativesSkillsShRoute = AlternativesSkillsShRouteImport.update({
+  id: '/alternatives/skills-sh',
+  path: '/alternatives/skills-sh',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiMcpRoute = ApiMcpRouteImport.update({
   id: '/api/mcp',
   path: '/api/mcp',
@@ -772,6 +779,11 @@ const RunSlugRoute = RunSlugRouteImport.update({
 const SoulsSlugRoute = SoulsSlugRouteImport.update({
   id: '/souls/$slug',
   path: '/souls/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsSkillMdCheckerRoute = ToolsSkillMdCheckerRouteImport.update({
+  id: '/tools/skill-md-checker',
+  path: '/tools/skill-md-checker',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UHandleRoute = UHandleRouteImport.update({
@@ -1273,6 +1285,7 @@ export interface FileRoutesByFullPath {
   '/agents/$slug': typeof AgentsSlugRoute
   '/agents/md': typeof AgentsMdRoute
   '/agents/new': typeof AgentsNewRoute
+  '/alternatives/skills-sh': typeof AlternativesSkillsShRoute
   '/api/mcp': typeof ApiMcpRouteWithChildren
   '/api/review': typeof ApiReviewRoute
   '/api/telemetry': typeof ApiTelemetryRoute
@@ -1294,6 +1307,7 @@ export interface FileRoutesByFullPath {
   '/packs/$slug': typeof PacksSlugRoute
   '/run/$slug': typeof RunSlugRoute
   '/souls/$slug': typeof SoulsSlugRoute
+  '/tools/skill-md-checker': typeof ToolsSkillMdCheckerRoute
   '/u/$handle': typeof UHandleRoute
   '/admin/': typeof AdminIndexRoute
   '/agents/': typeof AgentsIndexRoute
@@ -1464,6 +1478,7 @@ export interface FileRoutesByTo {
   '/agents/$slug': typeof AgentsSlugRoute
   '/agents/md': typeof AgentsMdRoute
   '/agents/new': typeof AgentsNewRoute
+  '/alternatives/skills-sh': typeof AlternativesSkillsShRoute
   '/api/mcp': typeof ApiMcpRouteWithChildren
   '/api/review': typeof ApiReviewRoute
   '/api/telemetry': typeof ApiTelemetryRoute
@@ -1485,6 +1500,7 @@ export interface FileRoutesByTo {
   '/packs/$slug': typeof PacksSlugRoute
   '/run/$slug': typeof RunSlugRoute
   '/souls/$slug': typeof SoulsSlugRoute
+  '/tools/skill-md-checker': typeof ToolsSkillMdCheckerRoute
   '/u/$handle': typeof UHandleRoute
   '/admin': typeof AdminIndexRoute
   '/agents': typeof AgentsIndexRoute
@@ -1657,6 +1673,7 @@ export interface FileRoutesById {
   '/agents/$slug': typeof AgentsSlugRoute
   '/agents/md': typeof AgentsMdRoute
   '/agents/new': typeof AgentsNewRoute
+  '/alternatives/skills-sh': typeof AlternativesSkillsShRoute
   '/api/mcp': typeof ApiMcpRouteWithChildren
   '/api/review': typeof ApiReviewRoute
   '/api/telemetry': typeof ApiTelemetryRoute
@@ -1678,6 +1695,7 @@ export interface FileRoutesById {
   '/packs/$slug': typeof PacksSlugRoute
   '/run/$slug': typeof RunSlugRoute
   '/souls/$slug': typeof SoulsSlugRoute
+  '/tools/skill-md-checker': typeof ToolsSkillMdCheckerRoute
   '/u/$handle': typeof UHandleRoute
   '/admin/': typeof AdminIndexRoute
   '/agents/': typeof AgentsIndexRoute
@@ -1851,6 +1869,7 @@ export interface FileRouteTypes {
     | '/agents/$slug'
     | '/agents/md'
     | '/agents/new'
+    | '/alternatives/skills-sh'
     | '/api/mcp'
     | '/api/review'
     | '/api/telemetry'
@@ -1872,6 +1891,7 @@ export interface FileRouteTypes {
     | '/packs/$slug'
     | '/run/$slug'
     | '/souls/$slug'
+    | '/tools/skill-md-checker'
     | '/u/$handle'
     | '/admin/'
     | '/agents/'
@@ -2042,6 +2062,7 @@ export interface FileRouteTypes {
     | '/agents/$slug'
     | '/agents/md'
     | '/agents/new'
+    | '/alternatives/skills-sh'
     | '/api/mcp'
     | '/api/review'
     | '/api/telemetry'
@@ -2063,6 +2084,7 @@ export interface FileRouteTypes {
     | '/packs/$slug'
     | '/run/$slug'
     | '/souls/$slug'
+    | '/tools/skill-md-checker'
     | '/u/$handle'
     | '/admin'
     | '/agents'
@@ -2234,6 +2256,7 @@ export interface FileRouteTypes {
     | '/agents/$slug'
     | '/agents/md'
     | '/agents/new'
+    | '/alternatives/skills-sh'
     | '/api/mcp'
     | '/api/review'
     | '/api/telemetry'
@@ -2255,6 +2278,7 @@ export interface FileRouteTypes {
     | '/packs/$slug'
     | '/run/$slug'
     | '/souls/$slug'
+    | '/tools/skill-md-checker'
     | '/u/$handle'
     | '/admin/'
     | '/agents/'
@@ -2408,6 +2432,7 @@ export interface RootRouteChildren {
   AgentsSlugRoute: typeof AgentsSlugRoute
   AgentsMdRoute: typeof AgentsMdRoute
   AgentsNewRoute: typeof AgentsNewRoute
+  AlternativesSkillsShRoute: typeof AlternativesSkillsShRoute
   ApiMcpRoute: typeof ApiMcpRouteWithChildren
   ApiReviewRoute: typeof ApiReviewRoute
   ApiTelemetryRoute: typeof ApiTelemetryRoute
@@ -2429,6 +2454,7 @@ export interface RootRouteChildren {
   PacksSlugRoute: typeof PacksSlugRoute
   RunSlugRoute: typeof RunSlugRoute
   SoulsSlugRoute: typeof SoulsSlugRoute
+  ToolsSkillMdCheckerRoute: typeof ToolsSkillMdCheckerRoute
   UHandleRoute: typeof UHandleRoute
   AgentsIndexRoute: typeof AgentsIndexRoute
   CollectionsIndexRoute: typeof CollectionsIndexRoute
@@ -3124,6 +3150,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AgentsNewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/alternatives/skills-sh': {
+      id: '/alternatives/skills-sh'
+      path: '/alternatives/skills-sh'
+      fullPath: '/alternatives/skills-sh'
+      preLoaderRoute: typeof AlternativesSkillsShRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/mcp': {
       id: '/api/mcp'
       path: '/api/mcp'
@@ -3297,6 +3330,13 @@ declare module '@tanstack/react-router' {
       path: '/souls/$slug'
       fullPath: '/souls/$slug'
       preLoaderRoute: typeof SoulsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/skill-md-checker': {
+      id: '/tools/skill-md-checker'
+      path: '/tools/skill-md-checker'
+      fullPath: '/tools/skill-md-checker'
+      preLoaderRoute: typeof ToolsSkillMdCheckerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/u/$handle': {
@@ -4045,6 +4085,7 @@ const rootRouteChildren: RootRouteChildren = {
   AgentsSlugRoute: AgentsSlugRoute,
   AgentsMdRoute: AgentsMdRoute,
   AgentsNewRoute: AgentsNewRoute,
+  AlternativesSkillsShRoute: AlternativesSkillsShRoute,
   ApiMcpRoute: ApiMcpRouteWithChildren,
   ApiReviewRoute: ApiReviewRoute,
   ApiTelemetryRoute: ApiTelemetryRoute,
@@ -4066,6 +4107,7 @@ const rootRouteChildren: RootRouteChildren = {
   PacksSlugRoute: PacksSlugRoute,
   RunSlugRoute: RunSlugRoute,
   SoulsSlugRoute: SoulsSlugRoute,
+  ToolsSkillMdCheckerRoute: ToolsSkillMdCheckerRoute,
   UHandleRoute: UHandleRoute,
   AgentsIndexRoute: AgentsIndexRoute,
   CollectionsIndexRoute: CollectionsIndexRoute,
