@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "run_id": "01a2c323-ed73-7f30-aef1-e3949901ea89",
+  "refreshed_at": "2026-12-29T18:54:15.263577618Z",
+  "nudged_at": "2026-12-29T18:22:57.341Z",
+  "title": "Próximos passos: mais skills instalados via MCP",
+  "period": "22 a 29 de dezembro de 2026",
+  "window": {
+    "from": "2026-12-22",
+    "to": "2026-12-29",
+    "visits": 1009
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "crash-196e1c952d6765621acc4011631f3aeb",
+      "lane": "fix",
+      "title": "Mostre uma mensagem clara quando uma página não consegue carregar dados",
+      "status": "open",
+      "why": "O erro apareceu 2 vezes nos registros do site publicado, a última em 29 de dezembro.",
+      "problem": "Quem pede o token ou abre a conta pode cair numa página quebrada",
+      "cause": "Quando algo falha ao criar o token ou carregar pacotes, a página quebra em branco em vez de mostrar o aviso de erro, e a pessoa não sabe como seguir.",
+      "kind": "change",
+      "source": "project-monitoring",
+      "cta": "Corrigir páginas quebradas",
+      "change": "Faça falhas ao criar token ou carregar pacotes mostrarem um aviso, para a pessoa tentar de novo.",
+      "message": "Try to fix: Server pages crash with a blank error instead of showing a proper message when a data request fails\n\nContext:\nSummary: On the published site, when a page's server-side data call hits an error (for example a database error, a \"not found\" package, or a permission denial), the app tries to send that error back to the browser and the send itself fails. Instead of the intended friendly error or redirect, the page errors out server-side, so visitors can see a broken/blank page. This showed up twice in the log window and…\nSeverity: high\nSource: error_logs\nAffected paths: src/lib/account/packages.functions.ts, src/lib/account/tokens.functions.ts, src/lib/admin/accounts.functions.ts, src/lib/admin/funnel.functions.ts",
+      "finding_id": "error_log_finding_196e1c952d6765621acc4011631f3aeb",
+      "context": "Lovable records this step done when Project monitoring marks the error fixed, so leave it in place"
+    },
+    {
+      "id": "sign-in-on-quick-connect",
+      "lane": "drop-off",
+      "title": "Deixe entrar com Google ou GitHub na própria conexão rápida",
+      "status": "open",
+      "why": "Das 15 visitas que abriram a conexão rápida e foram mandadas para criar conta, nenhuma clicou nessa página nem voltou para receber o token.",
+      "problem": "Quem abre a conexão rápida para no cadastro e não recebe o token",
+      "cause": "A causa provável é o desvio imediato para uma página genérica de criar conta, que não fala mais do token prometido em \"Token + config in 10 seconds.\"",
+      "kind": "change",
+      "source": "user-behavior",
+      "target": {
+        "metric": "Skills instalados em agentes via MCP a cada semana",
+        "window_days": 14
+      },
+      "cta": "Entrar na conexão rápida",
+      "change": "Mostre os botões Google e GitHub na própria conexão rápida, para receber o token sem sair dela.",
+      "message": "Quero que a conexão rápida mostre os botões de entrar com Google e GitHub na própria página, em vez de mandar para a página de criar conta: das 15 visitas mandadas para lá, nenhuma voltou com o token. É o passo sign-in-on-quick-connect de .lovable/north-star/next-steps.json.",
+      "journey_step": "Página de criar conta",
+      "context": "Visitas de 2026-12-22 a 2026-12-29, sem as 638 visitas automáticas de página única (rajada de 26/12 17h a 27/12 8h UTC). 15 visitas seguiram o caminho /connect/quick > /signup e pararam ali; nenhum clique registrado em /signup em 18 visitas; nenhuma visita a /login nem retorno a /connect/quick. A conexão rápida redireciona logo quem não está logado (src/routes/connect_.quick.tsx) e /signup diz \"Create your account\". Manter o retorno com o token depois de entrar e o cadastro por email como opção. Todo texto do app continua em inglês."
+    },
+    {
+      "id": "faster-skill-pages",
+      "lane": "speed",
+      "title": "Faça as páginas de skill carregarem mais rápido",
+      "status": "open",
+      "why": "Nas páginas de skill, 16 de 29 medições do conteúdo principal foram lentas, e um quarto delas passou de 6 segundos.",
+      "problem": "Quem abre a página de uma skill espera demais para vê-la",
+      "cause": "O servidor demora a responder nessas páginas: 122 de 132 respostas foram lentas, e a tela fica vazia antes de mostrar a skill.",
+      "kind": "change",
+      "source": "user-behavior",
+      "target": {
+        "metric": "Skills instalados em agentes via MCP a cada semana",
+        "window_days": 14
+      },
+      "cta": "Acelerar páginas de skill",
+      "change": "Faça a página de cada skill responder e mostrar nome e botão de instalar logo, para a pessoa seguir.",
+      "message": "Quero que as páginas de skill carreguem mais rápido: 16 de 29 medições do conteúdo principal foram lentas e 122 de 132 respostas do servidor também. É o passo faster-skill-pages de .lovable/north-star/next-steps.json.",
+      "context": "Medições reais de 2026-12-22 a 2026-12-29 nas páginas /marketplace/<slug> (sem as de Trust Report): maior conteúdo p75 6196 ms, 16 de 29 lentas; primeira resposta do servidor p75 3914 ms, 122 de 132 lentas; primeira pintura p75 5046 ms, 110 de 126 lentas. Para comparação, /connect responde em p75 1087 ms. 134 visitas abriram uma página de skill e 1 seguiu para conectar ou criar conta. Olhar as buscas do servidor dessa rota (src/routes/marketplace.$packageId.tsx)."
+    },
+    {
+      "id": "list-in-mcp-directories",
+      "lane": "reach",
+      "title": "Liste o servidor nos diretórios de servidores MCP",
+      "status": "open",
+      "why": "Das 1009 visitas da semana, só 28 vieram do Google e quase todas as outras chegaram sem origem conhecida.",
+      "problem": "Poucos builders com agentes chegam ao site por onde procuram MCPs",
+      "cause": "A causa provável é que o servidor não aparece nos diretórios onde builders procuram servidores MCP para ligar no agente.",
+      "kind": "change",
+      "source": "growth",
+      "target": {
+        "metric": "Skills instalados em agentes via MCP a cada semana",
+        "window_days": 28
+      },
+      "cta": "Listar nos diretórios MCP",
+      "change": "Publique o servidor nos principais diretórios de MCP, para builders o acharem e instalarem skills.",
+      "message": "Quero listar o servidor MCP nos principais diretórios de servidores MCP; hoje quase nenhuma visita chega de fora além de 28 do Google. Me ajude a escolher os diretórios e a preparar cada listagem. É o passo list-in-mcp-directories de .lovable/north-star/next-steps.json.",
+      "context": "Nenhuma menção a diretórios de MCP no README nem nos documentos. Usar a skill marketing para escolher e preparar as listagens; o app já publica o cartão do servidor em /.well-known/mcp/server-card.json. Não há pasta de marketing em Files."
+    },
+    {
+      "id": "home-demo-video",
+      "lane": "reach",
+      "title": "Mostre na página inicial um vídeo curto de um agente instalando uma skill",
+      "status": "open",
+      "why": "Das 48 visitas à página inicial, 5 seguiram para conectar ou criar conta.",
+      "problem": "Quem chega à página inicial não vê um agente usando uma skill",
+      "cause": "A página inicial só descreve em texto o que acontece no agente; nada mostra uma skill sendo instalada e funcionando.",
+      "kind": "feature",
+      "source": "video",
+      "target": {
+        "metric": "Skills instalados em agentes via MCP a cada semana",
+        "window_days": 28
+      },
+      "cta": "Criar vídeo de demonstração",
+      "change": "Crie um vídeo de 30 segundos de um agente instalando e usando uma skill, no topo da página inicial.",
+      "message": "Quero um vídeo curto de um agente instalando e usando uma skill pelo MCP, para o topo da página inicial: das 48 visitas à página inicial, só 5 seguiram para conectar. É o passo home-demo-video de .lovable/north-star/next-steps.json.",
+      "context": "Página inicial: 48 visitas de 2026-12-22 a 2026-12-29, 5 seguiram para /connect ou /signup. Nenhum vídeo no app hoje. Usar a skill video-router; o vídeo gasta créditos. Texto do vídeo e da página em inglês."
+    }
+  ]
+}
