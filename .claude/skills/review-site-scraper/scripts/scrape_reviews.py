@@ -30,7 +30,7 @@ else:
 
 # Platform-specific actor IDs
 ACTORS = {
-    "g2": "focused_vanguard~g2-reviews-scraper",
+    "g2": "khadinakbar~g2-product-reviews-scraper",
     "capterra": "getdataforme~capterra-reviews-scraper-bulk",
     "trustpilot": "agents~trustpilot-reviews",
 }
@@ -63,8 +63,8 @@ def build_input(platform, url, company_name, max_reviews):
             print("Error: --url is required for G2.", file=sys.stderr)
             sys.exit(1)
         return {
-            "url": url,
-            "maxItems": max_reviews,
+            "startUrls": [{"url": url}],
+            "maxReviewsPerProduct": min(max_reviews, 20),
         }
     elif platform == "capterra":
         if company_name:
@@ -172,21 +172,24 @@ def normalize_review(review, platform):
         Normalized review dict
     """
     if platform == "g2":
+        reviewer = review.get("reviewer")
+        if not isinstance(reviewer, dict):
+            reviewer = {"name": reviewer or ""}
         return {
             "platform": "g2",
             "id": review.get("id", ""),
-            "product_name": review.get("product_name", ""),
-            "title": None,
-            "text": review.get("text") or review.get("reviewText", ""),
+            "product_name": review.get("product_name") or review.get("productName", ""),
+            "title": review.get("reviewTitle") or None,
+            "text": review.get("text") or review.get("reviewText") or review.get("reviewBody", ""),
             "rating": review.get("rating"),
-            "author": review.get("author", ""),
-            "author_title": review.get("author_title", ""),
-            "author_company": review.get("author_company", ""),
-            "author_company_size": review.get("author_company_size", ""),
-            "author_industry": review.get("author_industry", ""),
-            "date": review.get("date") or review.get("publishedAt", ""),
+            "author": review.get("author") or reviewer.get("name", ""),
+            "author_title": review.get("author_title") or reviewer.get("title", ""),
+            "author_company": review.get("author_company") or reviewer.get("companyName", ""),
+            "author_company_size": review.get("author_company_size") or reviewer.get("companySize", ""),
+            "author_industry": review.get("author_industry") or reviewer.get("industry", ""),
+            "date": review.get("date") or review.get("publishedAt") or review.get("reviewDate", ""),
             "source": review.get("source", ""),
-            "url": review.get("url", ""),
+            "url": review.get("url") or review.get("reviewUrl", ""),
         }
     elif platform == "capterra":
         return {
@@ -321,8 +324,12 @@ Examples:
     # Run actor
     raw_reviews = run_apify_actor(token, args.platform, actor_input, timeout=args.timeout)
 
-    # Normalize to common schema
-    reviews = [normalize_review(r, args.platform) for r in raw_reviews]
+    # Normalize to common schema (skip product summary rows)
+    reviews = [
+        normalize_review(r, args.platform)
+        for r in raw_reviews
+        if r.get("recordType", "review") == "review"
+    ]
 
     # Filter
     keywords = None

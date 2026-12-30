@@ -38,7 +38,7 @@ python3 skills/review-scraper/scripts/scrape_reviews.py \
 | Platform | Actor | Cost |
 |----------|-------|------|
 | G2 | `zen-studio/g2-reviews-scraper` | Free tier available |
-| Capterra | `imadjourney/capterra-reviews-scraper` | Pay-per-result |
+| Capterra | `khadinakbar/capterra-reviews-scraper` | Pay-per-result |
 | Trustpilot | `agents/trustpilot-reviews` | ~$0.20/1k reviews |
 
 ## CLI Reference

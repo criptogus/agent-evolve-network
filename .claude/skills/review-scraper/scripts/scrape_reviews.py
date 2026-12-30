@@ -29,7 +29,7 @@ else:
 # Platform-specific actor IDs
 ACTORS = {
     "g2": "zen-studio~g2-reviews-scraper",
-    "capterra": "imadjourney~capterra-reviews-scraper",
+    "capterra": "khadinakbar~capterra-reviews-scraper",
     "trustpilot": "agents~trustpilot-reviews",
 }
 
@@ -63,7 +63,7 @@ def build_input(platform, url, max_reviews):
     elif platform == "capterra":
         return {
             "startUrls": [{"url": url}],
-            "maxReviews": max_reviews,
+            "maxReviewsPerProduct": max_reviews,
         }
     elif platform == "trustpilot":
         return {
@@ -162,15 +162,18 @@ def normalize_review(review, platform):
             "url": review.get("url") or review.get("reviewUrl", ""),
         }
     elif platform == "capterra":
+        reviewer = review.get("reviewer")
+        if isinstance(reviewer, dict):
+            reviewer = reviewer.get("name", "")
         return {
             "platform": "capterra",
             "title": review.get("title") or review.get("reviewTitle", ""),
-            "text": review.get("text") or review.get("reviewText", ""),
+            "text": review.get("text") or review.get("reviewText") or review.get("reviewBody", ""),
             "rating": review.get("rating") or review.get("overallRating"),
-            "author": review.get("author") or review.get("reviewerName", ""),
-            "date": review.get("date") or review.get("datePublished", ""),
-            "pros": review.get("pros") or review.get("prosText", ""),
-            "cons": review.get("cons") or review.get("consText", ""),
+            "author": review.get("author") or review.get("reviewerName") or reviewer or "",
+            "date": review.get("date") or review.get("datePublished") or review.get("reviewDate", ""),
+            "pros": join_text(review.get("pros") or review.get("prosText", "")),
+            "cons": join_text(review.get("cons") or review.get("consText", "")),
             "url": review.get("url") or review.get("reviewUrl", ""),
         }
     elif platform == "trustpilot":
@@ -186,6 +189,13 @@ def normalize_review(review, platform):
             "url": review.get("url") or review.get("reviewUrl", ""),
         }
     return review
+
+
+def join_text(value):
+    """Pros and cons can arrive as a list of strings; join them into one string."""
+    if isinstance(value, list):
+        return " ".join(str(v) for v in value if v)
+    return value or ""
 
 
 def filter_reviews(reviews, keywords=None, days=None):
@@ -283,8 +293,12 @@ Examples:
     # Run actor
     raw_reviews = run_apify_actor(token, args.platform, actor_input, timeout=args.timeout)
 
-    # Normalize to common schema
-    reviews = [normalize_review(r, args.platform) for r in raw_reviews]
+    # Normalize to common schema (skip product summary and report rows)
+    reviews = [
+        normalize_review(r, args.platform)
+        for r in raw_reviews
+        if r.get("recordType", "review") == "review"
+    ]
 
     # Filter
     keywords = None

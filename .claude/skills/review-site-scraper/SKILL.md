@@ -38,7 +38,7 @@ python3 skills/capabilities/review-site-scraper/scripts/scrape_reviews.py \
 
 | Platform | Actor | Input | Cost |
 |----------|-------|-------|------|
-| G2 | `focused_vanguard/g2-reviews-scraper` | `--url` (G2 product page URL) | Free tier available |
+| G2 | `khadinakbar/g2-product-reviews-scraper` | `--url` (G2 product page URL) | Free tier available |
 | Capterra | `getdataforme/capterra-reviews-scraper-bulk` | `--company-name` (company name, not a URL) | Pay-per-result |
 | Trustpilot | `agents/trustpilot-reviews` | `--url` (Trustpilot review page URL) | ~$0.20/1k reviews |
 
