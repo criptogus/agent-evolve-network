@@ -268,6 +268,32 @@ function EditorialCompare({ comparison: c }: { comparison: Comparison }) {
                 {p}
               </p>
             ))}
+            {s.table ? (
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[520px] border-collapse text-sm">
+                  <thead>
+                    <tr className="border-b">
+                      {s.table.headers.map((h, i) => (
+                        <th key={i} className="py-2 pr-3 text-left font-medium">
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {s.table.rows.map((row, i) => (
+                      <tr key={i} className="border-b align-top">
+                        {row.map((cell, j) => (
+                          <td key={j} className="py-2 pr-3 text-foreground/90">
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
           </section>
         ))}
 
@@ -292,8 +318,9 @@ function EditorialCompare({ comparison: c }: { comparison: Comparison }) {
           <a href="/marketplace" className="border rounded-lg p-5 hover:bg-accent">
             <div className="font-semibold mb-1">Browse verified skills →</div>
             <p className="text-sm text-muted-foreground">
-              Every listing shows its Trust Score, adversarial pass rate, and Ed25519 signing
-              status.
+              {c.slug === "mcp-skills-vs-rag"
+                ? "Check each version's trust report before installing. Packages without evidence are marked as not evaluated."
+                : "Every listing shows its Trust Score, adversarial pass rate, and Ed25519 signing status."}
             </p>
           </a>
           <a href="/connect" className="border rounded-lg p-5 hover:bg-accent">

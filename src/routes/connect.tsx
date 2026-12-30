@@ -18,6 +18,7 @@ import { SitePage } from "@/components/site/SitePage";
 import { CodeBlock } from "@/components/site/CodeBlock";
 import { McpTester } from "@/components/site/McpTester";
 import { InstallButtons } from "@/components/site/InstallButtons";
+import { CONNECT_GUIDE_LINKS } from "@/lib/seo/connect-clients";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export const Route = createFileRoute("/connect")({
@@ -881,6 +882,24 @@ function ConnectPage() {
               )}
             </article>
           </div>
+        </section>
+
+        <section className="mt-10" aria-labelledby="client-guides">
+          <h2 id="client-guides" className="text-lg font-semibold tracking-tight">
+            Setup guides by client
+          </h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {CONNECT_GUIDE_LINKS.map((guide) => (
+              <li key={guide.slug}>
+                <a
+                  href={`/connect/${guide.slug}`}
+                  className="inline-flex rounded-full border border-border bg-card px-3 py-1.5 text-sm text-primary hover:border-primary/40"
+                >
+                  {guide.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* ============ POWER PROMPTS — once connected ============ */}
